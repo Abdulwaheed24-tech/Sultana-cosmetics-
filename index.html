@@ -4,92 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sultana's Cosmetics - Nature's Touch, Pure as You</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:#fff;color:#222;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-/* TOP BAR */
-.topbar{background:#c0392b;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;padding:8px 0}
-.topbar span{display:inline-block;padding:0 25px;animation:scroll 18s linear infinite}
+.topbar{background:#c0392b;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;padding:9px 0}
+.topbar span{display:inline-block;animation:scroll 20s linear infinite}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-/* HEADER */
-header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 4%;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.logo{text-align:center;font-family:'Playfair Display',serif;font-size:26px;line-height:1}
 .logo b{color:#a83232}
-.logo small{display:block;font-family:'Poppins';font-size:10px;letter-spacing:4px;color:#888;font-weight:600}
-.head-icons{display:flex;gap:18px;font-size:22px;align-items:center}
+.logo small{display:block;font-family:'Poppins';font-size:9px;letter-spacing:3px;color:#888}
+.head-icons{display:flex;gap:16px;font-size:22px;align-items:center}
 .cart-btn{position:relative;cursor:pointer}
-#cartCount{position:absolute;top:-8px;right:-10px;background:#c0392b;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-/* HERO SLIDER */
+#cartCount{position:absolute;top:-8px;right:-10px;background:#c0392b;color:#fff;font-size:11px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .slider{position:relative;overflow:hidden;background:#fdf2e9}
 .slides{display:flex;transition:.6s}
-.slide{min-width:100%;padding:0}
-.slide img{width:100%;height:420px;object-fit:cover;display:block}
-.slide-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6%}
-.slide-content h2{font-family:'Playfair Display',serif;font-size:42px;line-height:1.1;color:#2b0a0a;max-width:340px}
+.slide{min-width:100%;position:relative}
+.slide img{width:100%;height:460px;object-fit:cover;display:block}
+.slide-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6%;background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.55) 55%,transparent 100%)}
+.slide-content h2{font-family:'Playfair Display',serif;font-size:38px;line-height:1.1;color:#2b0a0a;max-width:360px}
 .slide-content p{max-width:340px;font-size:14px;color:#555;margin:12px 0;line-height:1.6}
-.badge{background:#a83232;color:#fff;display:inline-block;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:700}
+.badge{background:#a83232;color:#fff;display:inline-block;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:700;width:fit-content}
 .dots{text-align:center;padding:10px}
 .dot{width:10px;height:10px;border-radius:50%;background:#ddd;display:inline-block;margin:0 4px;cursor:pointer}
-.dot.active{background:#c0392b}
-/* SECTION */
+.dot.active{background:#c0392b;width:22px;border-radius:10px}
 .sec{padding:45px 5%}
 .sec h2{text-align:center;font-size:30px;font-family:'Playfair Display',serif}
 .sec p.sub{text-align:center;color:#777;font-size:14px;margin:8px 0 30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .card{background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.06)}
-.card img{width:100%;height:300px;object-fit:cover}
+.card img{width:100%;height:310px;object-fit:cover}
 .card-body{padding:18px;text-align:center}
-.off{background:#fde8e8;color:#c0392b;display:inline-block;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700}
-.card-body h3{font-size:18px;margin:10px 0 4px}
+.off{background:#fde8e8;color:#c0392b;display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:700}
+.card-body h3{font-size:18px;margin:10px 0 4px;line-height:1.4}
 .card-body small{color:#888;font-size:13px}
 .price{margin:10px 0}
-.price b{font-size:20px;color:#c0392b}
+.price b{font-size:21px;color:#c0392b}
 .price s{color:#999;font-size:14px}
-.save{color:green;font-size:13px;font-weight:600;display:block}
+.save{color:#1e8449;font-size:13px;font-weight:600;display:block;margin-top:3px}
 .add{background:#c0392b;color:#fff;border:none;width:100%;padding:13px;border-radius:30px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
-.add:hover{background:#96281b}
-/* BANNER */
-.banner{background:#fdecea;text-align:center;padding:28px 15px;font-weight:700;color:#a83232;font-size:15px}
-.banner span{margin:0 8px}
-/* WHY */
-.why-list{max-width:600px;margin:0 auto;line-height:2.2;font-size:15px}
+.banner{background:#fdecea;text-align:center;padding:26px 10px;font-weight:700;color:#a83232;font-size:15px;line-height:1.8}
+.why-list{max-width:600px;margin:0 auto;line-height:2.3;font-size:15px}
 .buy{background:#c0392b;color:#fff;border:none;padding:13px 35px;border-radius:30px;font-weight:700;cursor:pointer;margin-top:15px}
-/* TABLE */
 table{width:100%;max-width:650px;margin:20px auto;border-collapse:collapse;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.06);border-radius:12px;overflow:hidden}
-th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
+th,td{padding:14px 10px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
 th{background:#fff5f5}
-/* FAQ */
 .faq{max-width:650px;margin:0 auto}
-.faq-item{background:#c0392b;color:#fff;padding:15px;border-radius:10px;margin-bottom:10px;cursor:pointer}
-.faq-item div{display:none;background:#fff;color:#333;padding:12px;border-radius:8px;margin-top:10px;font-size:14px;line-height:1.6}
+.faq-item{background:#c0392b;color:#fff;padding:15px;border-radius:10px;margin-bottom:10px;cursor:pointer;font-size:14px;font-weight:600}
+.faq-item div{display:none;background:#fff;color:#333;padding:12px;border-radius:8px;margin-top:10px;font-size:14px;line-height:1.6;font-weight:400}
 .faq-item.open div{display:block}
-/* REVIEWS */
-.rev-box{background:#f9f9f9;border-radius:18px;padding:20px;max-width:500px;margin:0 auto;text-align:center}
+.rev-box{background:#f9f9f9;border-radius:18px;padding:20px;max-width:520px;margin:0 auto;text-align:center}
 .rev-box img{width:100%;border-radius:12px}
-/* FEATURES */
 .feat{background:#fff8f0;border:1px solid #fdebd0;border-radius:16px;padding:22px;text-align:center;margin-bottom:14px}
-.feat b{font-size:28px}
-/* FOOTER */
+.feat b{font-size:30px}
 footer{background:#111;color:#ddd;padding:40px 6%}
-footer h3{color:#fff;margin:20px 0 12px}
+footer h3{color:#fff;margin:22px 0 12px}
 footer p,footer a{display:block;color:#bbb;font-size:14px;margin:8px 0}
-.copy{text-align:center;font-size:12px;color:#888;margin-top:25px}
-/* CART DRAWER */
+.copy{text-align:center;font-size:12px;color:#888;margin-top:25px;border-top:1px solid #222;padding-top:15px}
 #drawer{position:fixed;right:-100%;top:0;width:92%;max-width:380px;height:100%;background:#fff;z-index:200;box-shadow:-5px 0 20px rgba(0,0,0,.2);transition:.4s;padding:20px;overflow-y:auto}
 #drawer.open{right:0}
-#drawer h3{margin-bottom:15px}
-.cart-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
-.checkout{background:#25D366;color:#fff;border:none;width:100%;padding:14px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:15px}
-/* WHATSAPP FLOAT */
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.checkout{background:#25D366;color:#fff;border:none;width:100%;padding:14px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:15px;font-size:15px}
 .wa{position:fixed;right:15px;bottom:15px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:150;box-shadow:0 5px 15px rgba(0,0,0,.25)}
-@media(max-width:600px){.slide img{height:360px}.slide-content h2{font-size:32px}}
+@media(max-width:600px){.slide img{height:380px}.slide-content h2{font-size:30px}.slide-content{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.75))}}
 </style>
 </head>
 <body>
-
-<div class="topbar"><span>🚚 Delivery Within 3-5 Working Days &nbsp; • &nbsp; ✅ 100% Organic Products &nbsp; • &nbsp; 💵 Cash on Delivery Available &nbsp; • &nbsp; 🔄 7-Days Easy Return &nbsp; • &nbsp; 🚚 Delivery Within 3-5 Working Days &nbsp; • &nbsp; ✅ 100% Organic Products</span></div>
+  <div class="topbar"><span>🚚 Delivery Within 3-5 Working Days &nbsp; • &nbsp; ✅ 100% Organic Products &nbsp; • &nbsp; 💵 Cash on Delivery &nbsp; • &nbsp; 🔄 7-Days Easy Return &nbsp; • &nbsp; 🚚 Delivery Within 3-5 Working Days &nbsp; • &nbsp; ✅ 100% Organic Products &nbsp; • &nbsp; 💵 Cash on Delivery &nbsp; • &nbsp; 🔄 7-Days Easy Return &nbsp; • &nbsp;</span></div>
 
 <header>
   <div style="font-size:24px">☰</div>
@@ -97,26 +80,31 @@ footer p,footer a{display:block;color:#bbb;font-size:14px;margin:8px 0}
   <div class="head-icons"><span>🔍</span><div class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></div></div>
 </header>
 
-<!-- HERO SLIDER -->
 <div class="slider">
   <div class="slides" id="slides">
-    <div class="slide"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=900&q=80"><div class="slide-content"><span class="badge">COMPLETE CARE • Hair & Skin</span><h2>SILK SENSATION SHOWER GEL</h2><p>Indulge in the luxury of soft, silky smooth and beautifully nourished skin.</p><button class="buy" onclick="add('Silk Sensation Shower Gel',480)">Shop Now - Rs.480</button></div></div>
-    <div class="slide"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=80"><div class="slide-content"><span class="badge">100% HERBAL</span><h2>SULTANA'S HAIR OIL</h2><p>Nourished Hair, Naturally Beautiful. Promotes thick, strong hair & improves scalp health.</p><button class="buy" onclick="add('Herbal Hair Oil 200ML',1100)">Shop Now - Rs.1100</button></div></div>
-    <div class="slide"><img src="https://images.unsplash.com/photo-1585232561287-1a528a06b1f4?w=900&q=80"><div class="slide-content"><span class="badge">COMPLETE BUNDLE</span><h2>PURE INGREDIENTS. BEAUTIFUL YOU.</h2><p>A perfect blend of nature and science for healthy hair and glowing skin.</p><button class="buy" onclick="document.getElementById('shop').scrollIntoView()">View All Products</button></div></div>
+    <!-- SLIDE 1 - SHOWER GEL -->
+    <div class="slide"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=900&q=80"><div class="slide-content"><span class="badge">COMPLETE CARE • Hair & Skin</span><h2>SILK SENSATION<br>SHOWER GEL</h2><p>Indulge in the luxury of soft, silky smooth and beautifully nourished skin.<br>✔ Deep Cleansing & Freshness<br>✔ Leaves Skin Soft & Smooth<br>✔ Delicate Floral Fragrance<br>✔ Safe, Gentle & Effective</p><button class="buy" onclick="add('Silk Sensation Shower Gel 300ML',480)">Shop Now - Rs.480</button></div></div>
+    <!-- SLIDE 2 - HAIR OIL -->
+    <div class="slide"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=80"><div class="slide-content"><span class="badge">100% HERBAL • COMPLETE CARE</span><h2>SULTANA'S<br>HAIR OIL<br><small style="font-size:16px;background:#c0392b;color:#fff;padding:3px 10px;border-radius:10px">100% HERBAL</small></h2><p>NOURISHED HAIR, NATURALLY BEAUTIFUL<br>✔ Nourishes & Deeply Hydrates<br>✔ Promotes Thick, Strong Hair<br>✔ Improves Scalp Health & Prevents Dryness<br>✔ Made With Pure Herbs</p><button class="buy" onclick="add('Herbal Hair Oil 200ML',1100)">Shop Now - Rs.1100</button></div></div>
+    <!-- SLIDE 3 - BUNDLE -->
+    <div class="slide"><img src="https://images.unsplash.com/photo-1585232561287-1a528a06b1f4?w=900&q=80"><div class="slide-content"><span class="badge">COMPLETE CARE • Hair & Skin</span><h2>PURE INGREDIENTS.<br>BEAUTIFUL YOU.</h2><p>NATURAL CARE • PURE BEAUTY<br>A perfect blend of nature and science for healthy hair and glowing skin.<br>✔ 100% Natural &nbsp; ✔ Healthy Hair & Skin &nbsp; ✔ Chemical Free</p><button class="buy" onclick="document.getElementById('shop').scrollIntoView()">COMPLETE CARE BUNDLE →</button></div></div>
   </div>
 </div>
 <div class="dots"><span class="dot active" onclick="go(0)"></span><span class="dot" onclick="go(1)"></span><span class="dot" onclick="go(2)"></span></div>
-
-<div class="banner"><span>✦ Stronger Hair Starts Here</span> <span>• Nourish</span> <span>• Strengthen</span> <span>• Shine</span></div>
-
-<!-- PRODUCTS -->
+<div class="banner">✦ Stronger Hair Starts Here &nbsp;•&nbsp; Nourish &nbsp;•&nbsp; Strengthen &nbsp;•&nbsp; Shine &nbsp;•&nbsp; Herbal Care &nbsp;•&nbsp; Strong Roots &nbsp;•&nbsp; Silky Shine</div>
 <section class="sec" id="shop">
 <h2>Our Top Products</h2>
 <p class="sub">Pure Ingredients. Beautiful You.</p>
-<div class="grid" id="products"></div>
+<div class="grid">
+  <div class="card"><img src="https://images.unsplash.com/photo-1585232561287-1a528a06b1f4?w=800&q=80"><div class="card-body"><span class="off">20% OFF</span><h3>Sultana's Desi Shampoo</h3><small>100% Natural & Chemical Free (200ML)</small><div class="price"><s>Rs.438.00 PKR</s><br><b>Rs.350.00 PKR</b><span class="save">Save Rs 88</span></div><button class="add" onclick="add('Sultana Desi Shampoo 200ML',350)">Add to cart</button></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80"><div class="card-body"><span class="off">20% OFF</span><h3>Sultana's Desi Shampoo</h3><small>Chemical Free (900 ML) - JUMBO SIZE</small><div class="price"><s>Rs.1,313.00 PKR</s><br><b>Rs.1,050.00 PKR</b><span class="save">Save Rs 263</span></div><button class="add" onclick="add('Sultana Desi Shampoo 900ML',1050)">Add to cart</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"><div class="card-body"><span class="off">20% OFF</span><h3>Herbal Hair Oil</h3><small>100% Organic & Herbal (120 ML)</small><div class="price"><s>Rs.750.00 PKR</s><br><b>Rs.600.00 PKR</b><span class="save">Save Rs 150</span></div><button class="add" onclick="add('Herbal Hair Oil 120ML',600)">Add to cart</button></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"><div class="card-body"><span class="off">20% OFF</span><h3>Herbal Hair Oil</h3><small>100% Organic & Herbal (200ML)</small><div class="price"><s>Rs.1,375.00 PKR</s><br><b>Rs.1,100.00 PKR</b><span class="save">Save Rs 275</span></div><button class="add" onclick="add('Herbal Hair Oil 200ML',1100)">Add to cart</button></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"><div class="card-body"><span class="off">20% OFF</span><h3>Herbal Hair Oil</h3><small>100% Organic & Herbal (350 ML)</small><div class="price"><s>Rs.1,750.00 PKR</s><br><b>Rs.1,400.00 PKR</b><span class="save">Save Rs 350</span></div><button class="add" onclick="add('Herbal Hair Oil 350ML',1400)">Add to cart</button></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"><div class="card-body"><span class="off">60% OFF</span><h3>Sultana's Lice Treatment Oil 120 ml</h3><small>Juoon Ka Maarne Ka Tail - Pure Ingredients. Beautiful You.</small><div class="price"><s>Rs.1,999.00 PKR</s><br><b>Rs.800.00 PKR</b><span class="save">Save Rs 1,199</span></div><button class="add" onclick="add('Lice Treatment Oil 120ml',800)">Add to cart</button></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80"><div class="card-body"><span class="off">20% OFF</span><h3>Sultana's Silk Sensation Shower Gel</h3><small>300 ML - Soft, Smooth & Fresh Skin</small><div class="price"><s>Rs.600.00 PKR</s><br><b>Rs.480.00 PKR</b><span class="save">Save Rs 120</span></div><button class="add" onclick="add('Silk Sensation Shower Gel 300ML',480)">Add to cart</button></div></div>
+</div>
 </section>
-
-<!-- WHY CHOOSE -->
 <section class="sec" style="background:#fffaf6">
 <h2>Why Choose Us?</h2>
 <div class="why-list">
@@ -129,7 +117,6 @@ footer p,footer a{display:block;color:#bbb;font-size:14px;margin:8px 0}
 </div>
 </section>
 
-<!-- COMPARISON -->
 <section class="sec">
 <h2>Why Sultanas Cosmetics?™</h2>
 <p class="sub">Because we focus on natural care, deep nourishment, and real results — so your hair stays strong, healthy, and beautiful.</p>
@@ -141,32 +128,28 @@ footer p,footer a{display:block;color:#bbb;font-size:14px;margin:8px 0}
 <tr><td>24/7 Support</td><td>✅</td><td>❌</td></tr>
 </table>
 </section>
-
-<!-- FAQ -->
 <section class="sec">
 <h2>FAQ'S</h2><br>
 <div class="faq">
 <div class="faq-item" onclick="this.classList.toggle('open')">❓ How long does delivery take?<div>Delivery within 3-5 working days all over Pakistan. Cash on Delivery available.</div></div>
 <div class="faq-item" onclick="this.classList.toggle('open')">❓ How can I request a return or exchange?<div>WhatsApp us on 0308-0078729 within 7 days, we will arrange easy return / exchange.</div></div>
-<div class="faq-item" onclick="this.classList.toggle('open')">❓ How often should I use your products?<div>Hair Oil 2-3 times a week, Shampoo 2-3 times a week, Shower Gel daily.</div></div>
+<div class="faq-item" onclick="this.classList.toggle('open')">❓ How often should I use your products?<div>Hair Oil 2-3 times a week, Shampoo 2-3 times a week, Shower Gel daily use.</div></div>
 <div class="faq-item" onclick="this.classList.toggle('open')">❓ Is my personal information secure?<div>Yes, 100% secure. We never share your data with anyone.</div></div>
 <div class="faq-item" onclick="this.classList.toggle('open')">❓ What should I do if my order arrives damaged?<div>Take a photo and WhatsApp us immediately, we will replace it.</div></div>
 </div>
 </section>
 
-<!-- REVIEWS -->
 <section class="sec">
 <h2>What Our Customers Say</h2>
 <p class="sub">Real reviews from our happy customers</p>
 <div class="rev-box">
 <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800&q=80">
 <p style="margin-top:12px">⭐⭐⭐⭐⭐</p>
-<p style="font-size:14px;line-height:1.7;margin-top:8px"><b>Ayesha from Gujranwala:</b> "Assalam-o-Alaikum, shampoo use kiya hai, boht acha hai. Baal soft ho gaye hain. Highly recommended!"</p>
-<p style="font-size:13px;color:#888;margin-top:10px">← Swipe / scroll to see more reviews →</p>
+<p style="font-size:14px;line-height:1.7;margin-top:8px"><b>Ayesha - Gujranwala:</b> "Assalam-o-Alaikum, shampoo use kiya hai, boht acha hai. Baal soft ho gaye hain. Highly recommended! 2 weeks me farq nazar aaya."</p>
+<p style="font-size:14px;line-height:1.7;margin-top:10px"><b>Hina - Lahore:</b> "Oil boht acha hai, baal girna kam ho gaya hai. Sister ne bhi mangwaya hai."</p>
+<p style="font-size:13px;color:#888;margin-top:12px">← Swipe / scroll to see more reviews →</p>
 </div>
 </section>
-
-<!-- FEATURES -->
 <section class="sec" style="background:#fff8f0">
 <div class="feat"><b>💵</b><h3>Cash on Delivery</h3><p>Pay when your order arrives at your door</p></div>
 <div class="feat"><b>🚚</b><h3>Delivery in 3-5 Days</h3><p>Fast and safe delivery to your door</p></div>
@@ -186,7 +169,6 @@ footer p,footer a{display:block;color:#bbb;font-size:14px;margin:8px 0}
 <div class="copy">© 2026, Sultana Cosmetics | Designed by Umerashraf</div>
 </footer>
 
-<!-- CART -->
 <div id="drawer">
 <h3>🛒 Your Cart <span style="float:right;cursor:pointer" onclick="toggleCart()">✕</span></h3>
 <div id="cartItems">Cart is empty</div>
@@ -194,26 +176,9 @@ footer p,footer a{display:block;color:#bbb;font-size:14px;margin:8px 0}
 <button class="checkout" onclick="checkout()">Checkout on WhatsApp →</button>
 <p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Cash on Delivery • 3-5 Days Delivery</p>
 </div>
-
 <a class="wa" href="https://wa.me/923080078729" target="_blank">💬</a>
-
 <script>
-const products=[
-{name:"Sultana's Desi Shampoo",desc:"100% Natural & Chemical Free (200ML)",price:350,old:438,save:88,off:"20% OFF",img:"https://images.unsplash.com/photo-1585232561287-1a528a06b1f4?w=800&q=80"},
-{name:"Sultana's Desi Shampoo",desc:"Chemical Free (900 ML) - JUMBO SIZE",price:1050,old:1313,save:263,off:"20% OFF",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80"},
-{name:"Herbal Hair Oil",desc:"100% Organic & Herbal (120 ML)",price:600,old:750,save:150,off:"20% OFF",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"},
-{name:"Herbal Hair Oil",desc:"100% Organic & Herbal (200ML)",price:1100,old:1375,save:275,off:"20% OFF",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"},
-{name:"Herbal Hair Oil",desc:"100% Organic & Herbal (350 ML)",price:1400,old:1750,save:350,off:"20% OFF",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"},
-{name:"Sultana's Lice Treatment Oil 120 ml",desc:"Pure Ingredients. Beautiful You.",price:800,old:1999,save:1199,off:"60% OFF",img:"https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80"},
-{name:"Sultana's Silk Sensation Shower Gel",desc:"300 ML - Soft, Smooth & Fresh Skin",price:480,old:600,save:120,off:"20% OFF",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80"},
-];
 let cart=[];
-let html="";
-products.forEach(p=>{
-html+=`<div class="card"><img src="${p.img}"><div class="card-body"><span class="off">${p.off}</span><h3>${p.name}</h3><small>${p.desc}</small><div class="price"><s>Rs.${p.old}.00 PKR</s><br><b>Rs.${p.price}.00 PKR</b><span class="save">Save Rs ${p.save}</span></div><button class="add" onclick="add('${p.name} - ${p.desc}',${p.price})">Add to cart</button></div></div>`;
-});
-document.getElementById('products').innerHTML=html;
-
 function add(name,price){cart.push({name,price});updateCart();toggleCart(true);alert(name+" added to cart!");}
 function updateCart(){
 document.getElementById('cartCount').innerText=cart.length;
@@ -227,7 +192,7 @@ if(open) d.classList.add('open'); else d.classList.toggle('open');
 }
 function checkout(){
 if(!cart.length){alert("Cart empty hai!");return;}
-let msg="Hi Sultana's Cosmetics! Mujhe order karna hai:\n"+cart.map(c=>"- "+c.name+" Rs."+c.price).join("\n")+"\nTotal: Rs."+cart.reduce((s,i)=>s+i.price,0);
+let msg="Hi Sultana's Cosmetics! Mujhe order karna hai:\n"+cart.map(c=>"- "+c.name+" Rs."+c.price).join("\n")+"\nTotal: Rs."+cart.reduce((s,i)=>s+i.price,0)+"\nName:\nAddress:\nPhone:";
 window.open("https://wa.me/923080078729?text="+encodeURIComponent(msg),"_blank");
 }
 let idx=0;
