@@ -1,1 +1,128 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sultana Cosmetics - Luxury Hair Care</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#fff5f7;color:#2d2d2d}
+  header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;position:sticky;top:0;box-shadow:0 2px 15px rgba(0,0,0,0.05);z-index:10}
+  .logo{font-size:26px;font-weight:800;letter-spacing:2px;color:#c2185b}
+  .logo span{color:#d4a017;font-size:14px;display:block;letter-spacing:4px}
+  nav a{margin:0 15px;text-decoration:none;color:#333;font-weight:600;font-size:15px}
+  .btn{background:#c2185b;color:#fff;padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:700;border:none;cursor:pointer}
+  .hero{display:flex;flex-wrap:wrap;align-items:center;padding:50px 5%;gap:30px;background:linear-gradient(135deg,#fff0f4,#fff9e6)}
+  .hero-text{flex:1;min-width:300px}
+  .hero-text small{background:#ffe3ec;color:#c2185b;padding:6px 14px;border-radius:20px;font-weight:700}
+  .hero-text h1{font-size:52px;line-height:1.1;margin:18px 0;color:#222}
+  .hero-text h1 i{color:#c2185b;font-style:normal}
+  .hero-text p{color:#666;line-height:1.7;margin-bottom:25px;font-size:17px}
+  .hero-img{flex:1;min-width:300px;text-align:center}
+  .hero-img img{width:100%;max-width:480px;border-radius:25px;box-shadow:0 20px 40px rgba(194,24,91,0.18)}
+  .section{padding:60px 5%;text-align:center}
+  .section h2{font-size:36px;margin-bottom:10px}
+  .section p.sub{color:#777;margin-bottom:40px}
+  .products{display:flex;flex-wrap:wrap;gap:25px;justify-content:center}
+  .card{background:#fff;width:340px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:left}
+  .card img{width:100%;height:280px;object-fit:cover}
+  .card-body{padding:22px}
+  .card-body h3{font-size:22px}
+  .card-body p{color:#777;font-size:14px;line-height:1.6;margin:10px 0 15px}
+  .price{font-size:22px;font-weight:800;color:#c2185b}
+  .price s{color:#999;font-size:15px;font-weight:400}
+  .features{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:20px}
+  .feat{background:#fff;padding:25px;border-radius:18px;width:220px;box-shadow:0 5px 20px rgba(0,0,0,0.06)}
+  .feat b{font-size:28px}
+  footer{background:#1a1a1a;color:#fff;padding:40px 5%;text-align:center;margin-top:20px}
+  footer a{color:#ff8ab0;text-decoration:none}
+  @media(max-width:700px){.hero-text h1{font-size:38px} nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SULTANA<span>COSMETICS</span></div>
+  <nav><a href="#">Home</a><a href="#shop">Shop</a><a href="#why">Why Us</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#shop">Shop Now</a>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <small>✨ 100% Natural Hair Care</small>
+    <h1>Luxury Hair Care<br>For <i>Beautiful Hair</i></h1>
+    <p>Sultana ka Nourishing Shampoo aur Revitalizing Hair Oil. Baalon ko silky, strong aur shiny banaye - bilkul salon jaisa feel, ghar par.</p>
+    <a class="btn" href="#shop">Shop Shampoo & Oil →</a>
+    <a class="btn" style="background:#fff;color:#c2185b;border:1px solid #ffc2d4;margin-left:10px" href="https://wa.me/923000000000">WhatsApp Order</a>
+    <p style="margin-top:20px;font-size:14px">⭐ 4.9 Rating | 2000+ Happy Customers | Cash on Delivery</p>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80" alt="Sultana Hair Care">
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <h2>Our Best Sellers</h2>
+  <p class="sub">Sirf 2 products, lekin best quality - jo tumhare baalon ko chahiye.</p>
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1585232561287-1a528a06b1f4?w=800&q=80" alt="Shampoo">
+      <div class="card-body">
+        <small style="color:#c2185b;font-weight:700">BEST SELLER</small>
+        <h3>Sultana Nourishing Shampoo</h3>
+        <p>Argan Oil + Keratin ke saath. Dry, rough baalon ko soft aur silky banaye. Rozana istemal ke liye perfect.</p>
+        <p>✅ Sulphate Free &nbsp; ✅ 400ml &nbsp; ✅ All Hair Types</p>
+        <div><span class="price">Rs. 1,499</span> <s>Rs. 1,999</s></div><br>
+        <button class="btn" style="width:100%" onclick="order('Sultana Nourishing Shampoo')">Add to Cart - Order Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80" alt="Hair Oil">
+      <div class="card-body">
+        <small style="color:#d4a017;font-weight:700">NEW LAUNCH</small>
+        <h3>Sultana Revitalizing Hair Oil</h3>
+        <p>Coconut, Almond aur Rosemary ka powerful mix. Baalon ka girna kam kare aur growth tez kare.</p>
+        <p>✅ 100% Natural &nbsp; ✅ 200ml &nbsp; ✅ Hair Growth</p>
+        <div><span class="price">Rs. 1,299</span> <s>Rs. 1,699</s></div><br>
+        <button class="btn" style="width:100%;background:#222" onclick="order('Sultana Revitalizing Hair Oil')">Add to Cart - Order Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="why" style="background:#fff0f4">
+  <h2>Why Sultana?</h2>
+  <div class="features">
+    <div class="feat"><b>🌿</b><h3>100% Natural</h3><p style="color:#777;font-size:14px">No harmful chemicals</p></div>
+    <div class="feat"><b>🚚</b><h3>Fast Delivery</h3><p style="color:#777;font-size:14px">All over Pakistan</p></div>
+    <div class="feat"><b>💵</b><h3>Cash on Delivery</h3><p style="color:#777;font-size:14px">Pehle product, phir payment</p></div>
+    <div class="feat"><b>💁‍♀️</b><h3>Trusted Brand</h3><p style="color:#777;font-size:14px">2000+ Happy Customers</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Combo Offer - Dono Lo, Bachat Karo!</h2>
+  <p class="sub">Shampoo + Oil Combo sirf <b style="color:#c2185b">Rs. 2,499</b> me (Rs. 2,798 ki jagah) + FREE Delivery</p>
+  <button class="btn" style="font-size:18px;padding:15px 35px" onclick="order('Sultana Shampoo + Oil Combo - Rs.2499')">Get Combo Offer →</button>
+</section>
+
+<footer id="contact">
+  <h2>SULTANA COSMETICS</h2>
+  <p style="margin:15px 0;color:#bbb">Luxury Hair Care - Made with Love in Pakistan</p>
+  <p>WhatsApp: <a href="https://wa.me/923000000000">0300-0000000</a> | Instagram: <a href="#">@sultanascosmetics</a></p>
+  <p style="margin-top:15px;font-size:13px;color:#888">© 2026 Sultana Cosmetics. All Rights Reserved.</p>
+</footer>
+
+<script>
+function order(product){
+  let msg = "Hi Sultana! Mujhe order karna hai: " + product;
+  window.open("https://wa.me/923000000000?text=" + encodeURIComponent(msg), "_blank");
+}
+</script>
+
+</body>
+</html>
