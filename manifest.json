@@ -1,7 +1,7 @@
-
 {
   "name": "Sultana's Cosmetics",
   "short_name": "Sultana's",
+  "id": "/",
   "description": "Sultana's Cosmetics - Herbal Beauty, Hair Oil, Face Wash & Skin Care. 100% Herbal, Made in Pakistan.",
   "start_url": "/",
   "display": "standalone",
