@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sultana's Cosmetics - Natural Hair Care</title>
-  <link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#4B0E4F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%2316110e%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Georgia%27 fill=%27%23d4b06a%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Sultana's Cosmetics - Natural Hair Care">
-<meta property="og:description" content="Chemical-free desi shampoo, herbal hair oil and shower gel. Cash on delivery across Pakistan.">
-<meta name="description" content="Chemical-free desi shampoo, herbal hair oil and shower gel. Cash on delivery across Pakistan.">
+<meta property="og:description" content="Chemical-free desi shampoo, herbal hair oil and shower gel.">
+<meta name="description" content="Chemical-free desi shampoo, herbal hair oil and shower gel.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#16110e;--ivory:#f8f3ea;--paper:#fffdf9;--txt:#16110e;--onink:#fff;--gold:#a8844a;--wine:#6b1d1d;--foot:#16110e;--neon:#ff2bd6;--g:18px;--r:0px;--rc:0px;--hf:'Cormorant Garamond',Georgia,serif;--gr:#25D366;--line:color-mix(in srgb,var(--txt) 14%,var(--paper));--mut:color-mix(in srgb,var(--txt) 62%,var(--paper))}
@@ -73,9 +73,6 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--pape
 .rc{min-width:100%;scroll-snap-align:center;border:1px solid var(--line);background:var(--paper)}.rc img{width:100%;display:block}
 .rc.t{padding:30px 24px;text-align:center;font-family:var(--hf);font-size:22px;line-height:1.4}.rc.t small{display:block;margin-top:14px;font-family:Jost;font-size:12px;letter-spacing:2px;color:var(--gold)}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--paper);border:1px solid var(--line);z-index:2;font-size:14px}.arr.l{left:-10px}.arr.r{right:-10px}
-.svc{display:grid;gap:0;margin-top:64px;border-top:1px solid var(--line)}
-.svc div{padding:28px 20px;text-align:center;border-bottom:1px solid var(--line)}.svc h3{font-family:var(--hf);font-size:22px;font-weight:600}.svc p{font-size:13px;color:var(--mut);margin-top:4px}
-@media(min-width:800px){.svc{grid-template-columns:repeat(3,1fr)}.svc div{border-bottom:none;border-right:1px solid var(--line)}.svc div:last-child{border:none}}
 footer{background:var(--foot);color:#bfb3a2;padding:48px 28px 100px}
 footer h4{font-family:var(--hf);color:#fff;font-size:20px;font-weight:600;margin:0 0 10px}
 footer a,footer p{display:block;color:#bfb3a2;text-decoration:none;font-size:14px;line-height:2.1}
@@ -122,13 +119,20 @@ body[data-anim="lively"] .cta,body[data-anim="lively"] .add{transition:.3s}
 @keyframes flick{0%,18%,22%,62%,100%{opacity:1}20%,60%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rev-el{opacity:1!important;transform:none!important}}
 
+input{color:var(--txt)}
+#ordP{right:0;width:100%;max-width:520px;transform:translateX(100%)}#ordP.open{transform:none}
+.pwin{width:100%;padding:13px;border:1px solid var(--line);margin:10px 0 6px;font-size:14px;background:var(--paper);border-radius:var(--r)}
+.oc{border:1px solid var(--line);padding:14px;margin-bottom:12px;border-radius:var(--rc)}.oh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.oh small{color:var(--mut);font-size:11px}
+.ol{font-size:13px;margin-top:6px;line-height:1.5}.ol a{color:var(--gold)}.oc ul{margin:8px 0 0 18px;font-size:13px}.ot{font-weight:600;color:var(--wine);margin-top:8px}
+.oa{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.ob{border:1px solid var(--ink);padding:8px 12px;font-size:11px;letter-spacing:1px;border-radius:var(--r)}.ob.del{border-color:#c00;color:#c00}
 </style></head>
 <body>
 <header>
 <button class="ib" id="menuBtn" aria-label="Menu">☰</button>
-<div class="logo" onclick="scrollTo(0,0)"><b>Sultana's</b><small>COSMETICS</small></div>
+<div class="logo" id="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><b>Sultana's</b><small>COSMETICS</small></div>
 <div class="hr"><button class="ib" id="srchBtn" aria-label="Search">⌕</button><button class="ib" id="cartBtn" aria-label="Bag">👜<span id="cartCount">0</span></button></div>
 </header>
+
 <section class="hero" id="hero"><div class="track" id="track">
 <div class="sl" style="--bg:linear-gradient(135deg,#2a0f0c,#6b1d1d)"><img id="bn1ImgView" alt=""><div class="txt"><h2 id="bn1TitleView">Up to 20% Off</h2><p id="bn1SubView">Desi Shampoo & Hair Oil</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 <div class="sl" style="--bg:linear-gradient(135deg,#1c1230,#4a2c6b)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Free Delivery</h2><p id="bn2SubView">On the Complete Care Combo</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
@@ -154,30 +158,33 @@ body[data-anim="lively"] .cta,body[data-anim="lively"] .add{transition:.3s}
 <section class="sec"><h2>Our Customers Say</h2><div class="rule"></div><p class="lead">Real reviews from happy customers.</p>
 <div class="rev"><button class="arr l" id="rPrev" aria-label="Previous">❮</button><div class="rv" id="rv"></div><button class="arr r" id="rNext" aria-label="Next">❯</button></div></section>
 
-<section class="svc"><div><h3>Cash on Delivery</h3><p>Pay when your order arrives</p></div><div><h3>Delivery in 3–5 Days</h3><p>Fast and safe, all over Pakistan</p></div><div><h3>7-Day Easy Returns</h3><p>Hassle-free return and exchange</p></div></section>
-
 <footer id="contact">
 <div><h4>Contact Us</h4><p>Gujranwala, Pakistan</p><a href="mailto:Sultanacosmeticspk@gmail.com">Sultanacosmeticspk@gmail.com</a><a href="tel:03080078729">03080078729</a></div>
 <div><h4>Useful Links</h4><a href="#" data-cat="All">Home</a><a href="#" data-cat="Hair Oil">Oil</a><a href="#" data-cat="Shampoo">Shampoo</a></div>
-<p class="cp">© 2026 Sultana's Cosmetics · Developed by Hafiz Samama · <a href="admin.html" style="display:inline;color:#6f6458">Admin</a></p>
+<p class="cp">© 2026 Sultana's Cosmetics · Developed by Hafiz Samama</p>
 </footer>
-
 <a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div id="ov"></div>
 <aside class="pan" id="menu"><button class="xb" id="menuX" aria-label="Close">✕</button><div style="height:46px"></div>
-<a href="#" data-cat="All">Home</a><a href="#" data-cat="Shampoo">Shampoo</a><a href="#" data-cat="Hair Oil">Hair Oil</a><a href="#" data-cat="Shower Gel">Shower Gel</a><a href="#" data-cat="Combo">Combo</a><a href="#" id="mContact">Contact</a></aside>
+<a href="#" data-cat="All">Home</a><a href="#" data-cat="Shampoo">Shampoo</a><a href="#" data-cat="Hair Oil">Hair Oil</a><a href="#" data-cat="Shower Gel">Shower Gel</a><a href="#" data-cat="Combo">Combo</a><a href="#" id="mContact">Contact</a><a href="#" id="mOrders" style="font-size:18px;color:var(--mut)">🔒 Orders</a></aside>
 <div id="srch"><input id="sIn" type="search" placeholder="Search products" autocomplete="off" aria-label="Search"></div>
 <aside class="pan" id="cartP" aria-label="Bag"><button class="xb" id="cartX" aria-label="Close bag">✕</button>
 <h3 class="s" style="font-size:26px">Your Bag (<span id="cc2">0</span>)</h3><div id="cItems" style="margin-top:10px"></div><div id="cTot" style="font-weight:600;margin:12px 0"></div>
 <div class="form"><h4>DELIVERY DETAILS</h4>
 <input id="cn" placeholder="Aapka Naam" autocomplete="name"><input id="cp" type="tel" inputmode="tel" placeholder="WhatsApp 03xxxxxxxxx" autocomplete="tel"><input id="ca" placeholder="Full Address - City, Area" autocomplete="street-address"></div>
 <div id="err" role="alert"></div><button class="ok" id="chk">CONFIRM ORDER ON WHATSAPP</button>
-<p style="font-size:11px;color:#888;text-align:center;margin-top:10px">Cash on Delivery · order admin ko WhatsApp par jayega</p></aside>
+</aside>
+<aside class="pan" id="ordP" aria-label="Orders"><button class="xb" id="ordX" aria-label="Close">✕</button>
+<h3 class="s" style="font-size:26px">Orders</h3>
+<div id="ordLogin"><p style="font-size:13px;color:var(--mut);margin:8px 0">Sirf owner ke liye. Password likho.</p><input class="pwin" id="ordPw" type="password" placeholder="Password" autocomplete="current-password"><div id="ordErr" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="ordGo">UNLOCK</button></div>
+<div id="ordBody" style="display:none"><div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><button class="chip on" id="tNew">NEW</button><button class="chip" id="tDone">DONE</button><button class="chip" id="oRef" aria-label="Refresh">↻</button><button class="chip" id="oLock">🔒 LOCK</button></div><div id="ordList"></div></div></aside>
 <div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">ADD TO BAG</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">BUY NOW</button></div></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
 const ADMIN_WA="923080078729";
+/* Supabase: fill these 3 values (same in admin.html) */
+const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='hsamama023@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const ph=t=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#efe6d6"/><text x="300" y="360" font-family="Georgia,serif" font-size="54" fill="#6b1d1d" text-anchor="middle" font-weight="700">Sultana's</text><text x="300" y="410" font-family="Arial" font-size="18" letter-spacing="7" fill="#a8844a" text-anchor="middle">${esc(t)}</text></svg>`);
@@ -213,7 +220,7 @@ const total=()=>cart.reduce((s,c)=>s+num(c.price)*(c.qty||1),0);
 
 const ov=$('ov');
 function openP(id){$(id).classList.add('open');ov.style.display='block';document.body.style.overflow='hidden'}
-function closeAll(){['menu','cartP'].forEach(i=>$(i).classList.remove('open'));ov.style.display='none';$('srch').style.display='none';$('modal').style.display='none';cur=null;document.body.style.overflow=''}
+function closeAll(){['menu','cartP','ordP'].forEach(i=>$(i).classList.remove('open'));ov.style.display='none';$('srch').style.display='none';$('modal').style.display='none';cur=null;document.body.style.overflow=''}
 ov.onclick=closeAll;$('menuX').onclick=closeAll;$('cartX').onclick=closeAll;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('menuBtn').onclick=()=>openP('menu');
@@ -222,6 +229,51 @@ $('sIn').oninput=e=>{q=e.target.value.trim().toLowerCase();if(q){curCat='All';re
 $('sIn').onkeydown=e=>{if(e.key==='Enter'){closeAll();$('shop').scrollIntoView({behavior:'smooth'})}};
 $('mContact').onclick=e=>{e.preventDefault();closeAll();$('contact').scrollIntoView({behavior:'smooth'})};
 $('waFab').href='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent("Assalam o Alaikum, mujhe Sultana's Cosmetics ke bare me maloomat chahiye.");
+
+
+/* hidden admin: double-tap logo */
+let lastTap=0;$('logo').onclick=()=>{const n=Date.now();if(n-lastTap<450){lastTap=0;location.href='admin.html'}else{lastTap=n;scrollTo(0,0)}};
+
+/* orders */
+const sbOn=()=>!!(SB_URL&&SB_KEY);
+const sbH=(tok,x={})=>({apikey:SB_KEY,...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json',...x});
+const readQ=()=>{try{const v=JSON.parse(localStorage.getItem('sultana_pending')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+const postOrder=o=>fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:sbH(null,{Prefer:'return=minimal'}),body:JSON.stringify(o),keepalive:true}).then(r=>{if(!r.ok)throw r.status});
+function saveOrder(o){if(!sbOn())return;postOrder(o).catch(c=>{if(c>=400&&c<500)return;try{localStorage.setItem('sultana_pending',JSON.stringify([...readQ(),o].slice(-20)))}catch(e){}})}
+async function flushPending(){if(!sbOn())return;const q=readQ(),left=[];for(const o of q){try{await postOrder(o)}catch(c){if(!(c>=400&&c<500))left.push(o)}}try{localStorage.setItem('sultana_pending',JSON.stringify(left))}catch(e){}}
+const oTok=()=>{try{return sessionStorage.getItem('sOrdTok')}catch(e){return null}};
+let oList=[],oTab='new',oFails=0,oLockT=0;
+function oLockUI(){try{sessionStorage.removeItem('sOrdTok')}catch(e){}$('ordLogin').style.display='block';$('ordBody').style.display='none'}
+async function oLogin(){
+  const er=$('ordErr');er.textContent='';
+  if(!sbOn()||!ADMIN_EMAIL){er.textContent='Orders ke liye ADMIN_EMAIL set karna baqi hai.';return}
+  if(Date.now()<oLockT){er.textContent='Thora ruko, phir try karo.';return}
+  try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN_EMAIL,password:$('ordPw').value})});
+    const j=await r.json();if(!r.ok||!j.access_token)throw 0;
+    try{sessionStorage.setItem('sOrdTok',j.access_token)}catch(e){}$('ordPw').value='';oFails=0;showOrders()}
+  catch(e){oFails++;er.textContent='Ghalat password.';if(oFails>=5){oLockT=Date.now()+30000;oFails=0}}
+}
+async function oApi(path,opt={}){const r=await fetch(SB_URL+'/rest/v1/orders'+path,{...opt,headers:sbH(oTok(),opt.headers||{})});if(r.status===401||r.status===403){oLockUI();throw new Error('locked')}if(!r.ok)throw new Error(r.status);return r}
+async function loadOrders(){try{oList=await(await oApi('?select=*&order=created_at.desc&limit=200')).json();renderOrders()}catch(e){if(e.message!=='locked')$('ordList').innerHTML='<p class="empty" style="padding:24px 0">Orders load nahi hue. Internet check karo.</p>'}}
+function showOrders(){$('ordLogin').style.display='none';$('ordBody').style.display='block';loadOrders()}
+const oAct=o=>['new','confirmed','shipped'].includes(o.status);
+function renderOrders(){
+  const a=oList.filter(oAct),d=oList.filter(o=>!oAct(o));
+  $('tNew').textContent='NEW ('+a.length+')';$('tDone').textContent='DONE ('+d.length+')';
+  $('tNew').classList.toggle('on',oTab==='new');$('tDone').classList.toggle('on',oTab==='done');
+  $('ordList').innerHTML=(oTab==='new'?a:d).map(o=>{const id=esc(o.id);return `<div class="oc"><div class="oh"><b>${esc(o.name)}</b><small>${esc(new Date(o.created_at).toLocaleString('en-PK'))}</small></div><div class="ol"><a href="tel:+${esc(o.phone)}">📞 +${esc(o.phone)}</a> · <a href="https://wa.me/${esc(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="ol">📍 ${esc(o.address)}</div><ul>${(Array.isArray(o.items)?o.items:[]).map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul><div class="ot">Rs.${fmt(num(o.total))}${o.status==='delivered'?' · completed':o.status==='cancelled'?' · cancelled':''}</div><div class="oa">${oAct(o)?`<button class="ob" data-s="delivered" data-id="${id}">✓ COMPLETED</button><button class="ob" data-s="cancelled" data-id="${id}">CANCEL</button>`:''}<button class="ob del" data-del="1" data-id="${id}">DELETE</button></div></div>`}).join('')||'<p class="empty" style="padding:24px 0">Koi order nahi.</p>';
+}
+$('ordList').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;
+  try{
+    if(b.dataset.s){await oApi('?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:b.dataset.s})});const o=oList.find(x=>x.id===id);if(o)o.status=b.dataset.s;toast('Updated ✓')}
+    else if(b.dataset.del){if(!confirm('Ye order hamesha ke liye delete karun?'))return;await oApi('?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});oList=oList.filter(x=>x.id!==id);toast('Deleted ✓')}
+    renderOrders();
+  }catch(err){if(err.message!=='locked')toast('Action fail hua')}};
+$('mOrders').onclick=e=>{e.preventDefault();closeAll();openP('ordP');oTok()?showOrders():oLockUI()};
+$('ordX').onclick=closeAll;$('ordGo').onclick=oLogin;$('ordPw').onkeydown=e=>{if(e.key==='Enter')oLogin()};
+$('tNew').onclick=()=>{oTab='new';renderOrders()};$('tDone').onclick=()=>{oTab='done';renderOrders()};
+$('oRef').onclick=loadOrders;$('oLock').onclick=()=>{oLockUI();$('ordPw').focus()};
+flushPending();
 
 /* theme */
 const HEX=/^#[0-9a-f]{6}$/i;
@@ -238,17 +290,17 @@ function applyTheme(){
   b.classList.toggle('neon',t.neon===true||t.neon==='true');b.dataset.anim=['off','soft','lively'].includes(t.anim)?t.anim:'soft';
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=HEX.test(t.paper)?t.paper:'#fffdf9';
 }
-let io=null;
+  let io=null;
 function observeReveal(){
   const els=[...document.querySelectorAll('.rev-el:not(.in)')];
   if(document.body.dataset.anim==='off'||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   if(!io)io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
   els.forEach(e=>io.observe(e));
 }
-document.querySelectorAll('.sec h2,.sec .lead,.story>*,.svc>div,.fq,.cmp .r').forEach(e=>e.classList.add('rev-el'));
+document.querySelectorAll('.sec h2,.sec .lead,.story>*,.fq,.cmp .r').forEach(e=>e.classList.add('rev-el'));
 
 /* hero */
-  const track=$('track'),N=3;let si=0,st;
+const track=$('track'),N=3;let si=0,st;
 $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i data-i="${i}"></i>`).join('');
 function go(i){si=(i+N)%N;track.style.transform=`translateX(-${si*100}%)`;[...$('dots').children].forEach((b,k)=>b.classList.toggle('on',k===si))}
 function auto(){clearInterval(st);st=setInterval(()=>go(si+1),5000)}
@@ -310,10 +362,11 @@ $('chk').onclick=()=>{
   const p2=normPhone(pr);if(!p2)return fail('Sahi WhatsApp number likho: 03xxxxxxxxx','cp');
   if(addr.length<10)return fail('Pura address likho (City, Area, Ghar number).','ca');
   const items=cart.map(c=>`• ${clean(c.name)}${c.sub?' ('+clean(c.sub)+')':''} x${c.qty||1} = Rs.${fmt(num(c.price)*(c.qty||1))}`).join('\n');
-  const msg=`*🌿 NEW ORDER - Sultana's Cosmetics*\n\n*👤 Customer*\nName: ${name}\nPhone: ${pr}\nAddress: ${addr}\n\n*📦 Order*\n${items}\n\n*💰 Total: Rs.${fmt(total())}*\n🚚 Delivery 3-5 working days\n💵 COD\n\n*👇 Customer Chat:*\nhttps://wa.me/${p2}`;
+  const msg=`*NEW ORDER - Sultana's Cosmetics*\n\nName: ${name}\nPhone: ${pr}\nAddress: ${addr}\n\n*Order*\n${items}\n\n*Total: Rs.${fmt(total())}*`;
   const url='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(msg);
   store.set('lastOrder',String(Date.now()));
   if(!window.open(url,'_blank'))location.href=url;
+  saveOrder({name,phone:p2,address:addr,items:cart.map(c=>({name:clean(c.name),sub:clean(c.sub||''),qty:c.qty||1,price:num(c.price)})),total:total()});
   cart=[];saveCart();['cn','cp','ca'].forEach(x=>$(x).value='');closeAll();renderCart();toast('Order sent on WhatsApp');
 };
 
@@ -334,12 +387,12 @@ window.addEventListener('storage',e=>{
   if(e.key&&(e.key.startsWith('bn')||e.key==='aboutImg'||e.key==='reviewImgs'||e.key==='sultanaTheme'))applySettings();
 });
 applySettings();renderChips();renderProducts();renderCart();observeReveal();
-const RAW_URL='https://raw.githubusercontent.com/hsamama023-crypto/Sultana-cosmetics-/main/shop-data.json';
 async function syncShop(){
-  for(const u of [RAW_URL+'?t='+Date.now(),'shop-data.json?t='+Date.now()]){
-    try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json();
-      if(j&&typeof j==='object'){REMOTE=j;try{localStorage.setItem('sultana_cache',JSON.stringify(j))}catch(e){}return true}}catch(e){}
-  }return false;
+  if(!sbOn())return false;
+  try{const r=await fetch(SB_URL+'/rest/v1/site_settings?select=key,value',{headers:{apikey:SB_KEY},cache:'no-store'});
+    if(!r.ok)return false;const rows=await r.json();if(!Array.isArray(rows))return false;
+    const o={};rows.forEach(x=>o[x.key]=x.value);REMOTE=o;try{localStorage.setItem('sultana_cache',JSON.stringify(o))}catch(e){}return true}
+  catch(e){return false}
 }
 syncShop().then(ok=>{if(ok){loadProducts();syncCart();renderCart();applySettings();renderChips();renderProducts();observeReveal()}});
 </script>
