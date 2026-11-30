@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sultana's Cosmetics - Natural Hair Care</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4B0E4F">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%2316110e%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Georgia%27 fill=%27%23d4b06a%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Sultana's Cosmetics - Natural Hair Care">
 <meta property="og:description" content="Chemical-free desi shampoo, herbal hair oil and shower gel.">
 <meta name="description" content="Chemical-free desi shampoo, herbal hair oil and shower gel.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16110e;--ivory:#f8f3ea;--paper:#fffdf9;--txt:#16110e;--onink:#fff;--gold:#a8844a;--wine:#6b1d1d;--foot:#16110e;--neon:#ff2bd6;--g:18px;--r:0px;--rc:0px;--hf:'Cormorant Garamond',Georgia,serif;--gr:#25D366;--line:color-mix(in srgb,var(--txt) 14%,var(--paper));--mut:color-mix(in srgb,var(--txt) 62%,var(--paper))}
+:root{--ink:#111111;--ivory:#f5f5f5;--paper:#ffffff;--txt:#111111;--onink:#fff;--gold:#f85606;--wine:#f85606;--foot:#000000;--neon:#ff2bd6;--g:18px;--r:0px;--rc:0px;--hf:'Cormorant Garamond',Georgia,serif;--gr:#25D366;--line:color-mix(in srgb,var(--txt) 14%,var(--paper));--mut:color-mix(in srgb,var(--txt) 62%,var(--paper))}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Jost,system-ui,sans-serif}
 html{scroll-behavior:smooth}body{background:var(--paper);color:var(--txt);-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}a{color:inherit}
@@ -120,11 +120,124 @@ body[data-anim="lively"] .cta,body[data-anim="lively"] .add{transition:.3s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rev-el{opacity:1!important;transform:none!important}}
 
 input{color:var(--txt)}
-#ordP{right:0;width:100%;max-width:520px;transform:translateX(100%)}#ordP.open{transform:none}
 .pwin{width:100%;padding:13px;border:1px solid var(--line);margin:10px 0 6px;font-size:14px;background:var(--paper);border-radius:var(--r)}
 .oc{border:1px solid var(--line);padding:14px;margin-bottom:12px;border-radius:var(--rc)}.oh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.oh small{color:var(--mut);font-size:11px}
 .ol{font-size:13px;margin-top:6px;line-height:1.5}.ol a{color:var(--gold)}.oc ul{margin:8px 0 0 18px;font-size:13px}.ot{font-weight:600;color:var(--wine);margin-top:8px}
 .oa{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.ob{border:1px solid var(--ink);padding:8px 12px;font-size:11px;letter-spacing:1px;border-radius:var(--r)}.ob.del{border-color:#c00;color:#c00}
+
+#ordP,#myP{right:0;width:100%;max-width:520px;transform:translateX(100%)}#ordP.open,#myP.open{transform:none}
+.low{color:var(--wine);font-size:12px;font-weight:600;margin-top:6px}
+.rt{font-size:12px;color:var(--mut);margin-top:4px}.rt b{color:var(--gold)}
+.add.soldout,.add.soldout:hover{background:#e5e5e5;color:#888;border-color:#ccc;cursor:not-allowed;box-shadow:none}
+.card.so .cimg img{opacity:.45;filter:grayscale(1)}
+.mbt button:disabled{opacity:.5;cursor:not-allowed}
+.form select{width:100%;padding:13px;border:1px solid var(--line);margin-bottom:8px;font-size:14px;background:var(--paper);color:var(--txt);border-radius:var(--r)}.form select.err{border-color:#c00}
+.sumr{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.sumr.big{font-weight:700;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}.free{color:#0a8a4a;font-weight:600}
+.rvw{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.rvw h4{font-family:var(--hf);font-size:22px;margin-bottom:8px}
+.rvi{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.rvi small{color:var(--mut);margin-left:6px}.rvi .st{color:var(--gold);letter-spacing:2px;display:block;margin:2px 0}
+.rvf{margin-top:14px}.rvf input,.rvf textarea{width:100%;padding:12px;border:1px solid var(--line);margin-bottom:8px;font-size:14px;background:var(--paper);border-radius:var(--r);font-family:inherit;color:var(--txt)}
+.stars{display:flex;gap:4px;margin:2px 0 8px}.stars button{font-size:30px;line-height:1;color:var(--line);padding:0 2px}.stars button.on{color:var(--gold)}
+.steps{display:flex;margin-top:12px}.steps span{flex:1;text-align:center;font-size:10px;letter-spacing:.4px;color:var(--mut);position:relative;padding-top:18px}
+.steps span::before{content:"";position:absolute;top:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--line);z-index:1}
+.steps span::after{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--line)}.steps span:first-child::after{display:none}
+.steps span.on{color:var(--txt);font-weight:600}.steps span.on::before,.steps span.on::after{background:var(--gold)}
+.stt{display:inline-block;padding:2px 9px;font-size:11px;letter-spacing:1px;background:var(--gold);color:#fff;border-radius:var(--r);margin-left:6px}
+
+/* ===== luxury motion ===== */
+  body:not([data-anim="off"]) .sl .txt>*{opacity:0;transform:translateY(20px)}
+body:not([data-anim="off"]) .sl.on .txt>*{animation:txtIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+.sl.on .txt>*:nth-child(2){animation-delay:.14s!important}.sl.on .txt>*:nth-child(3){animation-delay:.28s!important}
+@keyframes txtIn{to{opacity:1;transform:none}}
+body:not([data-anim="off"]) .add,body:not([data-anim="off"]) .ok,body:not([data-anim="off"]) .btn{position:relative;overflow:hidden}
+body:not([data-anim="off"]) .add::after,body:not([data-anim="off"]) .ok::after,body:not([data-anim="off"]) .btn::after{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .8s;pointer-events:none}
+body:not([data-anim="off"]) .add:hover::after,body:not([data-anim="off"]) .ok:hover::after,body:not([data-anim="off"]) .btn:hover::after{left:150%}
+.add:active:not([disabled]),.ok:active{transform:scale(.98)}
+.fly{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);z-index:400;pointer-events:none}
+#cartCount.bump{animation:bump .5s}@keyframes bump{30%{transform:scale(1.6)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.van .g{fill:var(--gold)}.van .gd{fill:color-mix(in srgb,var(--gold) 76%,#000)}
+body.neon .van{filter:drop-shadow(0 0 calc(var(--g)*.5) var(--neon))}
+.dlb{font-size:11px;letter-spacing:1.5px;color:var(--mut);margin:2px 0 8px}
+.dlv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dopt{position:relative;text-align:left;padding:13px 12px 12px;border:1px solid var(--line);background:var(--paper);border-radius:var(--rc);transition:border-color .25s,background .25s,box-shadow .25s,transform .25s;display:flex;flex-direction:column;gap:2px;min-height:118px}
+.dopt:active{transform:scale(.98)}
+.dopt .dic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gold) 12%,var(--paper));color:var(--gold);margin-bottom:8px;transition:.25s}.dopt .dic svg{width:19px;height:19px}
+.dopt b{font-size:14px;font-weight:600}.dopt small{font-size:11px;color:var(--mut);line-height:1.3}
+.dbd{font-style:normal;margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--gold)}.dbd.fr{color:#0a8a4a}
+.dopt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--paper));box-shadow:0 0 0 1px var(--gold)}.dopt.on .dic{background:var(--gold);color:#fff}
+.dck{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.25s}
+.dck svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s .1s}
+.dopt.on .dck{background:var(--gold);border-color:var(--gold)}.dopt.on .dck svg{stroke-dashoffset:0}
+.dlv.err .dopt{border-color:#c00;animation:vShake .4s}
+.vh{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px;margin:0!important;padding:0!important;border:0!important}
+/* order on the way: cute van scene */
+#vanO{position:fixed;inset:0;z-index:500;display:none;overflow:hidden;color:#fff}
+#vanO.show{display:block}
+.v-bg{position:absolute;inset:0;background:linear-gradient(180deg,#0b0705 0%,#1c0d06 55%,#2e1307 100%);animation:vFade .6s both}
+.v-moon{position:absolute;left:50%;top:50%;width:92vmin;height:92vmin;margin:-46vmin 0 0 -46vmin;border-radius:50%;background:radial-gradient(circle,rgba(248,86,6,.30) 0%,rgba(248,86,6,.08) 45%,transparent 68%);animation:vBreath 5s ease-in-out infinite}
+.v-st{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd9bf;opacity:.2;animation:vTw 3s ease-in-out infinite}
+.v-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px;z-index:3;background:rgba(0,0,0,.35)}
+.v-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 20px;overflow-y:auto}
+.v-top{text-align:center;max-width:440px}
+.v-badge{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;animation:vPop .7s .15s both}
+.v-badge svg{width:24px;height:24px}.v-badge path{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:vDraw .45s .6s forwards}
+.v-t1{font-family:var(--hf);font-size:32px;font-weight:600;line-height:1.1;opacity:0;animation:vUp .8s .45s both}
+.v-t2{margin-top:10px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.78);opacity:0;animation:vUp .8s .8s both}
+.v-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;opacity:0;animation:vUp .8s 1.2s both}
+.v-chips span{padding:7px 14px;border:1px solid rgba(248,86,6,.7);border-radius:999px;font-size:11px;letter-spacing:1.6px;color:#ffb48a}
+.v-scene{position:relative;flex:none;width:100vw;height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.v-cl{position:absolute;top:10px;left:-30vw;width:90px;height:24px;border-radius:30px;background:rgba(255,255,255,.045);animation:vCloud 40s linear infinite}.v-cl.c2{top:36px;width:64px;height:18px;animation-duration:62s;animation-delay:-24s}
+.v-hl{position:absolute;left:0;right:0;bottom:34px;background-repeat:repeat-x}
+.v-hl.h1{height:90px;background-size:300px 90px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='90'%3E%3Cpath fill='%23241008' d='M0 90V52C50 20 100 22 150 50S250 78 300 52V90z'/%3E%3C/svg%3E");animation:vHills 36s linear infinite}
+.v-hl.h2{height:62px;opacity:.9;background-size:300px 62px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='62'%3E%3Cpath fill='%23160a04' d='M0 62V34C60 12 110 14 170 34S260 46 300 34V62z'/%3E%3C/svg%3E");animation:vHills 18s linear infinite}
+.v-lamps{position:absolute;left:0;right:0;bottom:34px;height:80px;background-repeat:repeat-x;background-size:240px 80px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80'%3E%3Crect x='58' y='26' width='4' height='54' fill='%23442715'/%3E%3Cpath d='M60 28q14-8 26-1' stroke='%23442715' stroke-width='3' fill='none'/%3E%3Ccircle cx='86' cy='29' r='14' fill='%23ffb070' opacity='.18'/%3E%3Ccircle cx='86' cy='29' r='4.5' fill='%23ffd9a8'/%3E%3C/svg%3E");animation:vLamp 2.4s linear infinite}
+.v-road{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#1b1109,#0a0604);border-top:1px solid rgba(248,86,6,.35)}
+.v-road i{position:absolute;left:0;right:0;top:15px;height:3px;opacity:.85;background:repeating-linear-gradient(90deg,var(--gold) 0 24px,transparent 24px 56px);animation:vRoad .35s linear infinite}
+.v-van{position:absolute;left:50%;bottom:22px;width:min(62vw,250px);margin-left:calc(min(62vw,250px) / -2);animation:vIn 1.5s cubic-bezier(.2,.8,.25,1) both}
+.v-body{transform-origin:50% 100%;animation:vTilt 1.6s ease-out both,vBob .5s ease-in-out 1.6s infinite alternate}
+.v-van .van{width:100%;display:block;overflow:visible}
+.v-van .wh{transform-box:fill-box;transform-origin:center;animation:vSpin .6s linear infinite}
+.v-van .beam{opacity:.38;animation:vBeamP 2s ease-in-out infinite alternate}
+.van .pc{transform-box:fill-box}.v-van .pc1{animation:vHop 1.3s ease-in-out infinite}.v-van .pc2{animation:vHop 1.3s ease-in-out .35s infinite}
+.van .eye{transform-box:fill-box;transform-origin:center;animation:vBlink 4.2s infinite}
+.v-van s{position:absolute;right:100%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6));opacity:0;transform-origin:right;animation:vLine .9s linear infinite}
+.v-van s.a{top:36%;width:44%}.v-van s.b{top:54%;width:58%;animation-delay:.3s}.v-van s.c{top:70%;width:34%;animation-delay:.6s}
+.v-hr{text-decoration:none;position:absolute;left:8%;bottom:40%;font-size:13px;color:var(--gold);opacity:0;animation:vHeart 2.6s ease-out infinite}
+.v-bub{position:absolute;right:-2%;top:-8%;padding:5px 11px;border-radius:14px 14px 14px 3px;background:#fff;color:#1a1a1a;font-size:12px;font-weight:600;opacity:0;transform-origin:0 100%;animation:vBub 2.4s 1.5s both}
+.v-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;animation:vUp .8s 1.9s both}
+.v-act button{padding:13px 24px;font-size:12px;letter-spacing:2px;border:1px solid var(--gold);color:#fff;border-radius:999px}.v-act .p{background:var(--gold);color:#111;font-weight:700}
+#vanO.vs .v-scene{display:none}#vanO.vs *{animation:none!important}#vanO.vs .v-t1,#vanO.vs .v-t2,#vanO.vs .v-chips,#vanO.vs .v-act{opacity:1}#vanO.vs .v-badge path{stroke-dashoffset:0}
+@keyframes vFade{from{opacity:0}to{opacity:1}}@keyframes vUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes vDraw{to{stroke-dashoffset:0}}
+@keyframes vIn{0%{transform:translateX(-120vw)}78%{transform:translateX(10px)}100%{transform:none}}
+@keyframes vTilt{0%{transform:rotate(2.5deg)}60%{transform:rotate(-2deg)}100%{transform:none}}
+@keyframes vBob{to{transform:translateY(-2.5px)}}@keyframes vSpin{to{transform:rotate(360deg)}}@keyframes vBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes vBeamP{to{opacity:.6}}@keyframes vLine{0%{opacity:0;transform:scaleX(.3)}40%{opacity:.8}100%{opacity:0;transform:scaleX(1)}}
+@keyframes vHeart{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.95}100%{opacity:0;transform:translate(-46px,-58px) scale(1.15)}}
+@keyframes vBub{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+@keyframes vRoad{to{background-position:-56px 0}}@keyframes vHills{to{background-position:-300px 0}}@keyframes vLamp{to{background-position:-240px 0}}
+@keyframes vCloud{to{transform:translateX(160vw)}}@keyframes vBreath{50%{transform:scale(1.07);opacity:.85}}@keyframes vTw{50%{opacity:.9}}@keyframes vShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* van: order tracker road */
+.trk{margin:12px 0 2px}.rdw{position:relative;height:76px;margin:0 30px}
+.rd{position:absolute;left:0;right:0;top:34px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--txt) 12%,var(--paper));overflow:hidden}
+.rd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,color-mix(in srgb,var(--txt) 24%,var(--paper)) 10px 18px);opacity:.55}
+.fl{position:absolute;left:0;top:0;height:100%;width:calc(var(--p)*1%);background:var(--gold);transition:width 1.7s cubic-bezier(.2,.7,.2,1);z-index:1}
+.nd{position:absolute;top:36.5px;width:13px;height:13px;border-radius:50%;margin:-6.5px 0 0 -6.5px;background:var(--paper);border:2px solid color-mix(in srgb,var(--txt) 25%,var(--paper));z-index:2;transition:.4s}
+.nd.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent);transition-delay:calc(var(--k)*.55s)}
+.lb{position:absolute;top:52px;transform:translateX(-50%);font-size:10px;letter-spacing:.3px;color:var(--mut);white-space:nowrap}.lb.cur{color:var(--gold);font-weight:600}
+.vn{position:absolute;top:-2px;width:66px;left:calc(var(--p)*1%);margin-left:-33px;transition:left 1.7s cubic-bezier(.2,.7,.2,1);z-index:3}
+.vn .van{width:100%;display:block;overflow:visible}
+.vn s{position:absolute;right:100%;height:2px;width:34px;background:linear-gradient(90deg,transparent,var(--gold));opacity:0;transform-origin:right;top:18px}.vn s.b{top:25px;width:22px}
+.vn u{display:none;position:absolute;left:16px;top:-10px;width:11px;height:11px;background:var(--ink);border:1.5px solid var(--gold);text-decoration:none}
+.vn i.k{position:absolute;left:50%;top:30%;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0}
+.s-new .vn .van{animation:vIdle 2.8s ease-in-out infinite}
+.s-confirmed .vn u{display:block;animation:vHop 1.1s ease-in-out infinite}
+.s-shipped .vn .van{animation:vBob .32s ease-in-out infinite alternate}.s-shipped .vn .wh{transform-box:fill-box;transform-origin:center;animation:vSpin .35s linear infinite}.s-shipped .vn .beam{opacity:.5}
+.s-shipped .vn s{animation:vLine .5s linear infinite}.s-shipped .rd::after{animation:vRoad .5s linear infinite}.s-shipped .lb.cur{animation:vPulse 1.4s ease-in-out infinite}
+.s-delivered .vn i.k{animation:vSpark2 1s 1.8s both}.s-delivered .vn::after{content:"✓";position:absolute;right:-8px;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#000;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:vPop .6s 1.8s both}
+@keyframes vIdle{50%{transform:translateY(-1.5px)}}@keyframes vHop{50%{transform:translateY(-5px)}}@keyframes vPulse{50%{opacity:.45}}@keyframes vPop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes vSpark2{0%{opacity:1;transform:rotate(var(--a)) translateY(-8px)}100%{opacity:0;transform:rotate(var(--a)) translateY(-34px)}}
+body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.sl .txt>*{opacity:1!important;transform:none!important}.trk *{transition:none!important}}
+.tcap{text-align:center;font-size:12px;color:var(--mut);margin-top:2px}.s-shipped .tcap{color:var(--gold);font-weight:600}
 </style></head>
 <body>
 <header>
@@ -132,11 +245,10 @@ input{color:var(--txt)}
 <div class="logo" id="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><b>Sultana's</b><small>COSMETICS</small></div>
 <div class="hr"><button class="ib" id="srchBtn" aria-label="Search">⌕</button><button class="ib" id="cartBtn" aria-label="Bag">👜<span id="cartCount">0</span></button></div>
 </header>
-
 <section class="hero" id="hero"><div class="track" id="track">
-<div class="sl" style="--bg:linear-gradient(135deg,#2a0f0c,#6b1d1d)"><img id="bn1ImgView" alt=""><div class="txt"><h2 id="bn1TitleView">Up to 20% Off</h2><p id="bn1SubView">Desi Shampoo & Hair Oil</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
-<div class="sl" style="--bg:linear-gradient(135deg,#1c1230,#4a2c6b)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Free Delivery</h2><p id="bn2SubView">On the Complete Care Combo</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
-<div class="sl" style="--bg:linear-gradient(135deg,#142014,#3b5a37)"><img id="bn3ImgView" alt=""><div class="txt"><h2 id="bn3TitleView">100% Herbal</h2><p id="bn3SubView">No chemicals. Pure and natural.</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
+<div class="sl" style="--bg:linear-gradient(135deg,#000000,#f85606)"><img id="bn1ImgView" alt=""><div class="txt"><h2 id="bn1TitleView">Up to 20% Off</h2><p id="bn1SubView">Desi Shampoo & Hair Oil</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
+<div class="sl" style="--bg:linear-gradient(135deg,#111111,#b83c00)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Free Delivery</h2><p id="bn2SubView">In Gujranwala - baqi cities Rs.200</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
+<div class="sl" style="--bg:linear-gradient(135deg,#000000,#3a1a0a)"><img id="bn3ImgView" alt=""><div class="txt"><h2 id="bn3TitleView">100% Herbal</h2><p id="bn3SubView">No chemicals. Pure and natural.</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 </div><div class="dots" id="dots"></div></section>
 
 <section class="sec" id="shop"><h2>Our Collection</h2><div class="rule"></div><p class="lead">Natural care for strong, healthy, silky hair.</p>
@@ -163,14 +275,16 @@ input{color:var(--txt)}
 <div><h4>Useful Links</h4><a href="#" data-cat="All">Home</a><a href="#" data-cat="Hair Oil">Oil</a><a href="#" data-cat="Shampoo">Shampoo</a></div>
 <p class="cp">© 2026 Sultana's Cosmetics · Developed by Hafiz Samama</p>
 </footer>
+
 <a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div id="ov"></div>
 <aside class="pan" id="menu"><button class="xb" id="menuX" aria-label="Close">✕</button><div style="height:46px"></div>
-<a href="#" data-cat="All">Home</a><a href="#" data-cat="Shampoo">Shampoo</a><a href="#" data-cat="Hair Oil">Hair Oil</a><a href="#" data-cat="Shower Gel">Shower Gel</a><a href="#" data-cat="Combo">Combo</a><a href="#" id="mContact">Contact</a><a href="#" id="mOrders" style="font-size:18px;color:var(--mut)">🔒 Orders</a></aside>
+<a href="#" data-cat="All">Home</a><a href="#" data-cat="Shampoo">Shampoo</a><a href="#" data-cat="Hair Oil">Hair Oil</a><a href="#" data-cat="Shower Gel">Shower Gel</a><a href="#" data-cat="Combo">Combo</a><a href="#" id="mMy">📦 My Orders</a><a href="#" id="mContact">Contact</a><a href="#" id="mOrders" style="font-size:18px;color:var(--mut)">🔒 Orders</a></aside>
 <div id="srch"><input id="sIn" type="search" placeholder="Search products" autocomplete="off" aria-label="Search"></div>
 <aside class="pan" id="cartP" aria-label="Bag"><button class="xb" id="cartX" aria-label="Close bag">✕</button>
-<h3 class="s" style="font-size:26px">Your Bag (<span id="cc2">0</span>)</h3><div id="cItems" style="margin-top:10px"></div><div id="cTot" style="font-weight:600;margin:12px 0"></div>
+<h3 class="s" style="font-size:26px">Your Bag (<span id="cc2">0</span>)</h3><div id="cItems" style="margin-top:10px"></div><div id="cTot" style="margin:12px 0"></div>
 <div class="form"><h4>DELIVERY DETAILS</h4>
+<div class="dlb">DELIVERY CITY</div><div class="dlv" id="dlv" role="radiogroup" aria-label="Delivery city"><button type="button" class="dopt" data-v="Gujranwala" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Gujranwala</b><small>Same city delivery</small><em class="dbd fr">FREE</em></button><button type="button" class="dopt" data-v="Other" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><b>Baqi Cities</b><small>All over Pakistan</small><em class="dbd">Rs.200</em></button></div><select id="cc" class="vh" aria-label="City" tabindex="-1"></select>
 <input id="cn" placeholder="Aapka Naam" autocomplete="name"><input id="cp" type="tel" inputmode="tel" placeholder="WhatsApp 03xxxxxxxxx" autocomplete="tel"><input id="ca" placeholder="Full Address - City, Area" autocomplete="street-address"></div>
 <div id="err" role="alert"></div><button class="ok" id="chk">CONFIRM ORDER ON WHATSAPP</button>
 </aside>
@@ -178,16 +292,18 @@ input{color:var(--txt)}
 <h3 class="s" style="font-size:26px">Orders</h3>
 <div id="ordLogin"><p style="font-size:13px;color:var(--mut);margin:8px 0">Sirf owner ke liye. Password likho.</p><input class="pwin" id="ordPw" type="password" placeholder="Password" autocomplete="current-password"><div id="ordErr" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="ordGo">UNLOCK</button></div>
 <div id="ordBody" style="display:none"><div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><button class="chip on" id="tNew">NEW</button><button class="chip" id="tDone">DONE</button><button class="chip" id="oRef" aria-label="Refresh">↻</button><button class="chip" id="oLock">🔒 LOCK</button></div><div id="ordList"></div></div></aside>
-<div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">ADD TO BAG</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">BUY NOW</button></div></div></div></div>
+<aside class="pan" id="myP" aria-label="My Orders"><button class="xb" id="myX" aria-label="Close">✕</button><h3 class="s" style="font-size:26px">My Orders</h3><div style="margin:12px 0"><button class="chip" id="myRef">↻ REFRESH</button></div><div id="myList"></div></aside>
+<div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="low" id="mLow"></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">ADD TO BAG</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">BUY NOW</button></div><div class="rvw" id="rvw"><h4>Reviews</h4><div id="rvList"></div><div class="rvf"><input id="rvName" placeholder="Aapka Naam" maxlength="40" autocomplete="name"><div class="stars" id="rvStars" aria-label="Rating"><button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button></div><textarea id="rvText" rows="3" maxlength="400" placeholder="Apna review likho"></textarea><div id="rvErr" role="alert" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="rvSend">SUBMIT REVIEW</button></div></div></div></div></div>
 <div id="toast" role="status"></div>
+<div id="vanO" role="dialog" aria-modal="true" aria-label="Order placed"></div>
 
 <script>
 const ADMIN_WA="923080078729";
 /* Supabase: fill these 3 values (same in admin.html) */
-const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='hsamama023@gmail.com';
+const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='sultanacosmeticspk@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
-const ph=t=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#efe6d6"/><text x="300" y="360" font-family="Georgia,serif" font-size="54" fill="#6b1d1d" text-anchor="middle" font-weight="700">Sultana's</text><text x="300" y="410" font-family="Arial" font-size="18" letter-spacing="7" fill="#a8844a" text-anchor="middle">${esc(t)}</text></svg>`);
+const ph=t=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#f2f2f2"/><text x="300" y="360" font-family="Georgia,serif" font-size="54" fill="#111" text-anchor="middle" font-weight="700">Sultana's</text><text x="300" y="410" font-family="Arial" font-size="18" letter-spacing="7" fill="#f85606" text-anchor="middle">${esc(t)}</text></svg>`);
 const FALL=ph("COSMETICS");
 const defaultProducts=[
 {name:"Sultana's Desi Shampoo",sub:"100% Natural & Chemical Free (200ML)",price:350,oldPrice:438,cat:"Shampoo"},
@@ -197,7 +313,7 @@ const defaultProducts=[
 {name:"Herbal Hair Oil",sub:"100% Organic & Herbal (350ML)",price:1400,oldPrice:1750,cat:"Hair Oil"},
 {name:"Lice Treatment Oil",sub:"Herbal (120ML)",price:800,oldPrice:1999,cat:"Hair Oil"},
 {name:"Silk Sensation Shower Gel",sub:"300ML",price:480,oldPrice:600,cat:"Shower Gel"},
-{name:"Shampoo + Oil Combo",sub:"Complete Care Bundle · Free Delivery",price:2499,oldPrice:2798,cat:"Combo"}
+{name:"Shampoo + Oil Combo",sub:"Complete Care Bundle",price:2499,oldPrice:2798,cat:"Combo"}
 ];
 let REMOTE=(()=>{try{return JSON.parse(localStorage.getItem('sultana_cache')||'{}')||{}}catch(e){return {}}})();
 const LOCAL_ONLY=['sultana_cart','lastOrder'];
@@ -210,6 +326,10 @@ const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(
 const fmt=n=>Number(n).toLocaleString('en-PK');
 const imgOf=p=>(p&&(p.img||(p.imgs&&p.imgs[0])))||ph(String(p&&p.cat||'COSMETICS').toUpperCase());
 const offPct=p=>{const o=num(p.oldPrice),n=num(p.price);return o>n&&n>0?Math.round((1-n/o)*100):0};
+const pkey=p=>(String(p.name||'')+'|'+String(p.sub||'')).trim().toLowerCase();
+let STOCK=REMOTE.__stock||{},RSUM=REMOTE.__rsum||{};
+const stockOf=p=>{const v=STOCK[pkey(p)];return v==null?null:Number(v)};
+const uuid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)});
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 
 let products=[];function syncCart(){cart=cart.map(c=>{const p=products.find(x=>x.name===c.name&&x.sub===c.sub);return p?{...p,qty:c.qty||1}:null}).filter(Boolean);saveCart()}
@@ -217,10 +337,17 @@ function loadProducts(){products=(readJSON('sultanaProducts',null)||defaultProdu
 let cart=readJSON('sultana_cart',[]).filter(c=>c&&c.name),cur=null,curCat='All',q='';
 const saveCart=()=>store.set('sultana_cart',JSON.stringify(cart));
 const total=()=>cart.reduce((s,c)=>s+num(c.price)*(c.qty||1),0);
+const FREE_CITY='Gujranwala',DELIVERY_FEE=200;
+$('cc').innerHTML=`<option value="">City select karo</option><option value="${FREE_CITY}">${FREE_CITY} - FREE Delivery</option><option value="Other">Baqi Cities - Rs.${DELIVERY_FEE} Delivery</option>`;
+const delivery=()=>{const c=$('cc').value;return c===''?null:(c===FREE_CITY?0:DELIVERY_FEE)};
+$('cc').onchange=()=>{$('cc').classList.remove('err');renderCart()};
+function syncDlv(){const v=$('cc').value;document.querySelectorAll('#dlv .dopt').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+document.querySelector('#dlv [data-v=Other] .dbd').textContent='Rs.'+DELIVERY_FEE;
+$('dlv').onclick=e=>{const b=e.target.closest('.dopt');if(!b)return;$('cc').value=b.dataset.v;$('dlv').classList.remove('err');if($('err').textContent.startsWith('City'))$('err').textContent='';renderCart()};
 
 const ov=$('ov');
 function openP(id){$(id).classList.add('open');ov.style.display='block';document.body.style.overflow='hidden'}
-function closeAll(){['menu','cartP','ordP'].forEach(i=>$(i).classList.remove('open'));ov.style.display='none';$('srch').style.display='none';$('modal').style.display='none';cur=null;document.body.style.overflow=''}
+function closeAll(){['menu','cartP','ordP','myP'].forEach(i=>$(i).classList.remove('open'));ov.style.display='none';$('srch').style.display='none';$('modal').style.display='none';cur=null;const vo=$('vanO');if(vo){vo.className='';vo.innerHTML=''}document.body.style.overflow=''}
 ov.onclick=closeAll;$('menuX').onclick=closeAll;$('cartX').onclick=closeAll;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('menuBtn').onclick=()=>openP('menu');
@@ -235,7 +362,7 @@ $('waFab').href='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent("Assalam o
 let lastTap=0;$('logo').onclick=()=>{const n=Date.now();if(n-lastTap<450){lastTap=0;location.href='admin.html'}else{lastTap=n;scrollTo(0,0)}};
 
 /* orders */
-const sbOn=()=>!!(SB_URL&&SB_KEY);
+  const sbOn=()=>!!(SB_URL&&SB_KEY);
 const sbH=(tok,x={})=>({apikey:SB_KEY,...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json',...x});
 const readQ=()=>{try{const v=JSON.parse(localStorage.getItem('sultana_pending')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
 const postOrder=o=>fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:sbH(null,{Prefer:'return=minimal'}),body:JSON.stringify(o),keepalive:true}).then(r=>{if(!r.ok)throw r.status});
@@ -249,9 +376,9 @@ async function oLogin(){
   if(!sbOn()||!ADMIN_EMAIL){er.textContent='Orders ke liye ADMIN_EMAIL set karna baqi hai.';return}
   if(Date.now()<oLockT){er.textContent='Thora ruko, phir try karo.';return}
   try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN_EMAIL,password:$('ordPw').value})});
-    const j=await r.json();if(!r.ok||!j.access_token)throw 0;
+    const j=await r.json();if(!r.ok||!j.access_token)throw new Error(j.error_description||j.msg||'login fail');
     try{sessionStorage.setItem('sOrdTok',j.access_token)}catch(e){}$('ordPw').value='';oFails=0;showOrders()}
-  catch(e){oFails++;er.textContent='Ghalat password.';if(oFails>=5){oLockT=Date.now()+30000;oFails=0}}
+  catch(e){oFails++;er.textContent=(e&&e.message&&e.message!=='login fail')?(/failed to fetch/i.test(e.message)?'Internet ya SB_URL ka masla hai.':e.message):'Ghalat password.';if(oFails>=5){oLockT=Date.now()+30000;oFails=0}}
 }
 async function oApi(path,opt={}){const r=await fetch(SB_URL+'/rest/v1/orders'+path,{...opt,headers:sbH(oTok(),opt.headers||{})});if(r.status===401||r.status===403){oLockUI();throw new Error('locked')}if(!r.ok)throw new Error(r.status);return r}
 async function loadOrders(){try{oList=await(await oApi('?select=*&order=created_at.desc&limit=200')).json();renderOrders()}catch(e){if(e.message!=='locked')$('ordList').innerHTML='<p class="empty" style="padding:24px 0">Orders load nahi hue. Internet check karo.</p>'}}
@@ -261,7 +388,7 @@ function renderOrders(){
   const a=oList.filter(oAct),d=oList.filter(o=>!oAct(o));
   $('tNew').textContent='NEW ('+a.length+')';$('tDone').textContent='DONE ('+d.length+')';
   $('tNew').classList.toggle('on',oTab==='new');$('tDone').classList.toggle('on',oTab==='done');
-  $('ordList').innerHTML=(oTab==='new'?a:d).map(o=>{const id=esc(o.id);return `<div class="oc"><div class="oh"><b>${esc(o.name)}</b><small>${esc(new Date(o.created_at).toLocaleString('en-PK'))}</small></div><div class="ol"><a href="tel:+${esc(o.phone)}">📞 +${esc(o.phone)}</a> · <a href="https://wa.me/${esc(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="ol">📍 ${esc(o.address)}</div><ul>${(Array.isArray(o.items)?o.items:[]).map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul><div class="ot">Rs.${fmt(num(o.total))}${o.status==='delivered'?' · completed':o.status==='cancelled'?' · cancelled':''}</div><div class="oa">${oAct(o)?`<button class="ob" data-s="delivered" data-id="${id}">✓ COMPLETED</button><button class="ob" data-s="cancelled" data-id="${id}">CANCEL</button>`:''}<button class="ob del" data-del="1" data-id="${id}">DELETE</button></div></div>`}).join('')||'<p class="empty" style="padding:24px 0">Koi order nahi.</p>';
+  $('ordList').innerHTML=(oTab==='new'?a:d).map(o=>{const id=esc(o.id);return `<div class="oc"><div class="oh"><b>${esc(o.name)}</b><small>${esc(new Date(o.created_at).toLocaleString('en-PK'))}</small></div><div class="ol"><a href="tel:+${esc(o.phone)}">📞 +${esc(o.phone)}</a> · <a href="https://wa.me/${esc(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="ol">📍 ${esc(o.city?o.city+' · ':'')}${esc(o.address)}</div><ul>${(Array.isArray(o.items)?o.items:[]).map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul><div class="ot">Rs.${fmt(num(o.total))}${o.city!=null?' · Delivery '+(Number(o.delivery)?'Rs.'+fmt(Number(o.delivery)):'FREE'):''}<span class="stt">${SLBL[o.status]||esc(o.status)}</span></div><div class="oa">${oAct(o)?`<button class="ob" data-s="${NEXT[o.status]}" data-id="${id}">▶ ${SLBL[NEXT[o.status]].toUpperCase()}</button><button class="ob" data-s="cancelled" data-id="${id}">CANCEL</button>`:''}<button class="ob del" data-del="1" data-id="${id}">DELETE</button></div></div>`}).join('')||'<p class="empty" style="padding:24px 0">Koi order nahi.</p>';
 }
 $('ordList').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;
   try{
@@ -273,11 +400,55 @@ $('mOrders').onclick=e=>{e.preventDefault();closeAll();openP('ordP');oTok()?show
 $('ordX').onclick=closeAll;$('ordGo').onclick=oLogin;$('ordPw').onkeydown=e=>{if(e.key==='Enter')oLogin()};
 $('tNew').onclick=()=>{oTab='new';renderOrders()};$('tDone').onclick=()=>{oTab='done';renderOrders()};
 $('oRef').onclick=loadOrders;$('oLock').onclick=()=>{oLockUI();$('ordPw').focus()};
+
+/* customer: my orders tracking */
+const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+const MYK='sultana_my_orders';
+const myOrders=()=>{try{const v=JSON.parse(localStorage.getItem(MYK)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+function rememberOrder(o){try{localStorage.setItem(MYK,JSON.stringify([o,...myOrders()].slice(0,20)))}catch(e){}}
+async function loadMy(){
+  const list=myOrders(),el=$('myList');
+  if(!list.length){el.innerHTML='<p class="empty" style="padding:24px 0">Abhi koi order nahi.</p>';return}
+  let rows=[];
+  if(sbOn()){try{const r=await fetch(SB_URL+'/rest/v1/rpc/track_orders',{method:'POST',headers:sbH(null),body:JSON.stringify({ids:list.map(o=>o.id)})});if(r.ok)rows=await r.json()}catch(e){}}
+  el.innerHTML=list.map(o=>{const r=rows.find(x=>x.id===o.id),st=r?r.status:'new',idx=STEPS.indexOf(st);
+    return `<div class="oc"><div class="oh"><b>Order #${esc(String(o.id).slice(-6).toUpperCase())}</b><small>${esc(new Date(o.t).toLocaleDateString('en-PK'))}</small></div>${r&&Array.isArray(r.items)?`<ul>${r.items.map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul>`:''}<div class="ot">Rs.${fmt(num(o.total))}<span class="stt">${SLBL[st]||esc(st)}</span></div>${st==='cancelled'?'':trkHTML(st,r&&r.progress,o.id)}</div>`}).join('');animTrk();
+}
+setInterval(()=>{if($('myP').classList.contains('open')&&document.visibilityState==='visible')loadMy()},15000);
+$('mMy').onclick=e=>{e.preventDefault();closeAll();openP('myP');loadMy()};$('myX').onclick=closeAll;$('myRef').onclick=loadMy;
+
+/* stock + reviews in product modal */
+function modalStock(p){const st=stockOf(p),so=st===0;$('mLow').textContent=(st!==null&&st>0&&st<5)?'Only '+st+' Left - Jaldi Order Karo!':'';$('mAdd').disabled=so;$('mAdd').textContent=so?'OUT OF STOCK':'ADD TO BAG';$('mBuy').style.display=so?'none':''}
+let rvStar=0,rvKey='',rvCache=[];
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function setStars(n){rvStar=n;[...$('rvStars').children].forEach((b,i)=>b.classList.toggle('on',i<n))}
+function renderRv(){$('rvList').innerHTML=rvCache.length?rvCache.map(r=>`<div class="rvi"><b>${esc(r.name)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('en-PK'))}</small><span class="st">${starTxt(r.stars)}</span>${esc(r.comment)}</div>`).join(''):'<p style="color:var(--mut);font-size:13px">Abhi koi review nahi. Pehla review aap likhein!</p>'}
+async function initReviews(p){
+  rvKey=pkey(p);rvCache=[];setStars(0);$('rvName').value='';$('rvText').value='';$('rvErr').textContent='';
+  $('rvw').style.display=sbOn()?'block':'none';if(!sbOn())return;
+  $('rvList').innerHTML='<p style="color:var(--mut);font-size:13px">Loading...</p>';const k=rvKey;
+  try{const r=await fetch(SB_URL+'/rest/v1/reviews?product_key=eq.'+encodeURIComponent(k)+'&select=name,stars,comment,created_at&order=created_at.desc&limit=30',{headers:{apikey:SB_KEY}});if(!r.ok)throw 0;const j=await r.json();if(k===rvKey){rvCache=j;renderRv()}}
+  catch(e){if(k===rvKey)$('rvList').innerHTML='<p style="color:var(--mut);font-size:13px">Reviews load nahi hue.</p>'}
+}
+$('rvStars').onclick=e=>{const b=e.target.closest('button');if(b)setStars(+b.dataset.v)};
+$('rvSend').onclick=async()=>{
+  const er=$('rvErr');er.textContent='';const name=clean($('rvName').value),text=String($('rvText').value).replace(/[<>`]/g,'').replace(/\s+/g,' ').trim().substring(0,400);
+  if(name.length<2)return er.textContent='Apna naam likho.';if(!rvStar)return er.textContent='Stars select karo (1-5).';if(text.length<2)return er.textContent='Comment likho.';
+  if(Date.now()-(parseInt(localStorage.getItem('lastReview')||'0')||0)<30000)return er.textContent='30 second ruko, phir dobara review do.';
+  $('rvSend').disabled=true;
+  try{const r=await fetch(SB_URL+'/rest/v1/reviews',{method:'POST',headers:sbH(null,{Prefer:'return=minimal'}),body:JSON.stringify({product_key:rvKey,name,stars:rvStar,comment:text})});if(!r.ok)throw 0;
+    try{localStorage.setItem('lastReview',String(Date.now()))}catch(e){}
+    rvCache.unshift({name,stars:rvStar,comment:text,created_at:new Date().toISOString()});renderRv();
+    const s=RSUM[rvKey]||(RSUM[rvKey]={n:0,t:0});s.n++;s.t+=rvStar;s.avg=s.t/s.n;
+    $('rvName').value='';$('rvText').value='';setStars(0);toast('Review add ho gaya ✓');renderProducts()}
+  catch(e){er.textContent='Review nahi gaya. Baad me try karo.'}
+  $('rvSend').disabled=false;
+};
 flushPending();
 
 /* theme */
 const HEX=/^#[0-9a-f]{6}$/i;
-const THEME_DEF={paper:'#fffdf9',ivory:'#f8f3ea',txt:'#16110e',ink:'#16110e',onink:'#ffffff',gold:'#a8844a',wine:'#6b1d1d',foot:'#16110e',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
+const THEME_DEF={paper:'#ffffff',ivory:'#f5f5f5',txt:'#111111',ink:'#111111',onink:'#ffffff',gold:'#f85606',wine:'#f85606',foot:'#000000',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
 const FONTS={'Cormorant Garamond':'Cormorant+Garamond:wght@500;600;700','Playfair Display':'Playfair+Display:wght@600;700','Bodoni Moda':'Bodoni+Moda:wght@500;600;700','Marcellus':'Marcellus','Jost':'Jost:wght@500;600'};
 function getTheme(){let t={};try{t=JSON.parse(store.get('sultanaTheme','{}'))||{}}catch(e){}return {...THEME_DEF,...t}}
 function applyTheme(){
@@ -290,7 +461,7 @@ function applyTheme(){
   b.classList.toggle('neon',t.neon===true||t.neon==='true');b.dataset.anim=['off','soft','lively'].includes(t.anim)?t.anim:'soft';
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=HEX.test(t.paper)?t.paper:'#fffdf9';
 }
-  let io=null;
+let io=null;
 function observeReveal(){
   const els=[...document.querySelectorAll('.rev-el:not(.in)')];
   if(document.body.dataset.anim==='off'||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
@@ -302,7 +473,7 @@ document.querySelectorAll('.sec h2,.sec .lead,.story>*,.fq,.cmp .r').forEach(e=>
 /* hero */
 const track=$('track'),N=3;let si=0,st;
 $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i data-i="${i}"></i>`).join('');
-function go(i){si=(i+N)%N;track.style.transform=`translateX(-${si*100}%)`;[...$('dots').children].forEach((b,k)=>b.classList.toggle('on',k===si))}
+function go(i){si=(i+N)%N;[...track.children].forEach((s,k)=>s.classList.toggle('on',k===si));track.style.transform=`translateX(-${si*100}%)`;[...$('dots').children].forEach((b,k)=>b.classList.toggle('on',k===si))}
 function auto(){clearInterval(st);st=setInterval(()=>go(si+1),5000)}
 $('dots').onclick=e=>{if(e.target.dataset.i){go(+e.target.dataset.i);auto()}};
 let tx=0;$('hero').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
@@ -321,7 +492,7 @@ function applySettings(){
 }
 
 /* products */
-function renderChips(){
+  function renderChips(){
   const cs=['All',...new Set(products.map(p=>p.cat).filter(Boolean))];if(!cs.includes(curCat))curCat='All';
   $('chips').innerHTML=cs.map(c=>`<button class="chip ${c===curCat?'on':''}" data-cat="${esc(c)}">${esc(c.toUpperCase())}</button>`).join('');
 }
@@ -331,44 +502,85 @@ document.querySelectorAll('a[data-cat]').forEach(a=>a.onclick=e=>{e.preventDefau
 function renderProducts(){
   const list=products.map((p,i)=>({p,i})).filter(({p})=>(curCat==='All'||p.cat===curCat)&&(p.name+' '+(p.sub||'')).toLowerCase().includes(q));
   $('grid').innerHTML=list.map(({p,i})=>{const off=offPct(p);
-    return `<article class="card"><div class="cimg" data-i="${i}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${off?`<span class="off">${off}% OFF</span>`:''}</div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.sub||p.cat||'')}</div><div class="pr">${off?`<s>Rs.${fmt(num(p.oldPrice))}</s>`:''}<b>Rs.${fmt(num(p.price))}</b></div><button class="add" data-add="${i}">ADD TO BAG</button></article>`}).join('')||'<p class="empty">Koi product nahi mila</p>';$('grid').querySelectorAll('.card').forEach(c=>c.classList.add('rev-el'));observeReveal();
+    const st=stockOf(p),so=st===0,sm=RSUM[pkey(p)];
+    return `<article class="card${so?' so':''}"><div class="cimg" data-i="${i}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${off?`<span class="off">${off}% OFF</span>`:''}</div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.sub||p.cat||'')}</div><div class="pr">${off?`<s>Rs.${fmt(num(p.oldPrice))}</s>`:''}<b>Rs.${fmt(num(p.price))}</b></div>${sm?`<div class="rt"><b>★</b> ${sm.avg.toFixed(1)} (${sm.n})</div>`:''}${st!==null&&st>0&&st<5?`<div class="low">Only ${st} Left - Jaldi Order Karo!</div>`:''}<button class="add${so?' soldout':''}" data-add="${i}"${so?' disabled':''}>${so?'OUT OF STOCK':'ADD TO BAG'}</button></article>`}).join('')||'<p class="empty">Koi product nahi mila</p>';$('grid').querySelectorAll('.card').forEach(c=>c.classList.add('rev-el'));observeReveal();
 }
-$('grid').onclick=e=>{const a=e.target.closest('[data-add]');if(a){addToCart(products[+a.dataset.add]);return}const c=e.target.closest('.cimg');if(c)openModal(+c.dataset.i)};
+$('grid').onclick=e=>{const a=e.target.closest('[data-add]');if(a){addToCart(products[+a.dataset.add],a);return}const c=e.target.closest('.cimg');if(c)openModal(+c.dataset.i)};
 $('grid').addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.src!==FALL)e.target.src=FALL},true);
 
-function openModal(i){const p=products[i];if(!p)return;cur=i;const im=$('mImg');im.onerror=()=>im.src=FALL;im.src=imgOf(p);$('mName').textContent=p.name+(p.sub?' · '+p.sub:'');$('mPrice').textContent='Rs.'+fmt(num(p.price));$('mOld').textContent=offPct(p)?'Rs.'+fmt(num(p.oldPrice)):'';$('modal').style.display='block';document.body.style.overflow='hidden'}
+function openModal(i){const p=products[i];if(!p)return;cur=i;const im=$('mImg');im.onerror=()=>im.src=FALL;im.src=imgOf(p);$('mName').textContent=p.name+(p.sub?' · '+p.sub:'');$('mPrice').textContent='Rs.'+fmt(num(p.price));$('mOld').textContent=offPct(p)?'Rs.'+fmt(num(p.oldPrice)):'';modalStock(p);initReviews(p);$('modal').style.display='block';document.body.style.overflow='hidden'}
 $('mX').onclick=closeAll;$('modal').onclick=e=>{if(e.target===$('modal'))closeAll()};
-$('mAdd').onclick=()=>{if(cur!==null){addToCart(products[cur]);closeAll()}};
+$('mAdd').onclick=()=>{if(cur!==null){addToCart(products[cur],$('mAdd'));closeAll()}};
 $('mBuy').onclick=()=>{if(cur===null)return;cart=[{...products[cur],qty:1}];saveCart();closeAll();openCart()};
 
 /* cart */
-function addToCart(p){const ex=cart.find(c=>c.name===p.name&&c.sub===p.sub);if(ex)ex.qty=(ex.qty||1)+1;else cart.push({...p,qty:1});saveCart();renderCart();toast('Added to bag')}
+function addToCart(p,el){const ex=cart.find(c=>c.name===p.name&&c.sub===p.sub),st=stockOf(p);if(st===0){toast('Out of Stock');return}if(st!==null&&(ex?ex.qty||1:0)+1>st){toast('Sirf '+st+' available hain');return}if(ex)ex.qty=(ex.qty||1)+1;else cart.push({...p,qty:1});saveCart();renderCart();toast('Added to bag');flyToCart(el)}
 function renderCart(){
   const t=cart.reduce((s,c)=>s+(c.qty||1),0);$('cartCount').textContent=t;$('cc2').textContent=t;
   $('cItems').innerHTML=cart.map((c,i)=>`<div class="cr"><img src="${esc(imgOf(c))}" alt=""><div style="flex:1"><div style="font-size:14px;font-weight:500">${esc(c.name)}</div><div style="font-size:11px;color:var(--mut)">${esc(c.sub||'')}</div><div style="font-size:13px;color:var(--wine);margin-top:2px">Rs.${fmt(num(c.price))} × ${c.qty||1}</div><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><button class="qb" data-a="d" data-i="${i}" aria-label="Less">−</button><span>${c.qty||1}</span><button class="qb" data-a="u" data-i="${i}" aria-label="More">+</button><button class="rm" data-a="r" data-i="${i}">Remove</button></div></div></div>`).join('')||'<p style="color:#999;font-size:14px;margin-top:10px">Your bag is empty</p>';
-  $('cTot').textContent=cart.length?'Total: Rs.'+fmt(total()):'';
+  syncDlv();const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'City select karo':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
 }
-$('cItems').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='u')cart[i].qty=(cart[i].qty||1)+1;else if(a==='d'){cart[i].qty=(cart[i].qty||1)-1;if(cart[i].qty<=0)cart.splice(i,1)}else cart.splice(i,1);saveCart();renderCart()};
+$('cItems').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='u'){const st=stockOf(cart[i]);if(st!==null&&(cart[i].qty||1)+1>st){toast('Sirf '+st+' available hain');return}cart[i].qty=(cart[i].qty||1)+1}else if(a==='d'){cart[i].qty=(cart[i].qty||1)-1;if(cart[i].qty<=0)cart.splice(i,1)}else cart.splice(i,1);saveCart();renderCart()};
 function openCart(){renderCart();openP('cartP')}$('cartBtn').onclick=openCart;
 
-function fail(m,id){$('err').textContent=m;['cn','cp','ca'].forEach(x=>$(x).classList.toggle('err',x===id));if(id)$(id).focus()}
+function fail(m,id){$('err').textContent=m;['cn','cp','ca','cc'].forEach(x=>$(x).classList.toggle('err',x===id));$('dlv').classList.toggle('err',id==='cc');if(id==='cc')$('dlv').scrollIntoView({block:'center',behavior:'smooth'});else if(id)$(id).focus()}
 function normPhone(p){let d=p.replace(/[^0-9]/g,'');if(d.startsWith('0092'))d=d.slice(2);if(d.startsWith('92')&&d.length===12)return d;if(d.startsWith('03')&&d.length===11)return '92'+d.slice(1);return null}
 $('chk').onclick=()=>{
   fail('');
   if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 second ruko, phir dobara order karo.');
   if(!cart.length)return fail('Bag khali hai.');
+  const city=$('cc').value;if(city==='')return fail('City select karo.','cc');
+  for(const c of cart){const st=stockOf(c);if(st!==null&&(c.qty||1)>st)return fail(clean(c.name)+' me sirf '+st+' bache hain. Bag me kam karo.')}
   const name=clean($('cn').value),pr=clean($('cp').value),addr=clean($('ca').value);
   if(name.length<3)return fail('Apna sahi naam likho.','cn');
   const p2=normPhone(pr);if(!p2)return fail('Sahi WhatsApp number likho: 03xxxxxxxxx','cp');
   if(addr.length<10)return fail('Pura address likho (City, Area, Ghar number).','ca');
   const items=cart.map(c=>`• ${clean(c.name)}${c.sub?' ('+clean(c.sub)+')':''} x${c.qty||1} = Rs.${fmt(num(c.price)*(c.qty||1))}`).join('\n');
-  const msg=`*NEW ORDER - Sultana's Cosmetics*\n\nName: ${name}\nPhone: ${pr}\nAddress: ${addr}\n\n*Order*\n${items}\n\n*Total: Rs.${fmt(total())}*`;
+  const dv=delivery(),gt=total()+dv;
+  const msg=`*NEW ORDER - Sultana's Cosmetics*\n\nName: ${name}\nPhone: ${pr}\nCity: ${city===FREE_CITY?FREE_CITY:'Other City'}\nAddress: ${addr}\n\n*Order*\n${items}\n\nProducts: Rs.${fmt(total())}\nDelivery: ${dv===0?'FREE':'Rs.'+fmt(dv)}\n*Total: Rs.${fmt(gt)}*`;
   const url='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(msg);
   store.set('lastOrder',String(Date.now()));
   if(!window.open(url,'_blank'))location.href=url;
-  saveOrder({name,phone:p2,address:addr,items:cart.map(c=>({name:clean(c.name),sub:clean(c.sub||''),qty:c.qty||1,price:num(c.price)})),total:total()});
-  cart=[];saveCart();['cn','cp','ca'].forEach(x=>$(x).value='');closeAll();renderCart();toast('Order sent on WhatsApp');
+  const oid=uuid();saveOrder({id:oid,name,phone:p2,city:city===FREE_CITY?FREE_CITY:'Other',address:addr,items:cart.map(c=>({name:clean(c.name),sub:clean(c.sub||''),qty:c.qty||1,price:num(c.price)})),delivery:dv,total:gt});rememberOrder({id:oid,t:Date.now(),total:gt});
+  cart=[];saveCart();['cn','cp','ca','cc'].forEach(x=>$(x).value='');closeAll();renderCart();armVan(oid);toast('Order sent ✓');
 };
+
+
+/* ===== van animations ===== */
+const reduceMo=()=>document.body.dataset.anim==='off'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function vanSVG(pk){
+  const box='<g class="pc pc1"><rect x="26" y="4" width="24" height="20" rx="3" fill="#161616" stroke="#f85606" stroke-width="1.4"/><rect x="35.5" y="4" width="5" height="20" fill="#f85606"/></g><g class="pc pc2"><rect x="56" y="9" width="20" height="16" rx="3" fill="#fff4e6"/><rect x="64.5" y="9" width="4" height="16" fill="#f85606"/></g>';
+  const wheel=x=>`<g transform="translate(${x} 98)"><g class="wh"><circle r="14" fill="#161616"/><circle r="8.5" fill="#d8d8d8"/><circle r="3.4" class="g"/><path d="M0-8.5V8.5M-8.5 0H8.5" stroke="#9b9b9b" stroke-width="1.4"/></g></g>`;
+  return `<svg class="van" viewBox="0 0 200 118" aria-hidden="true">${pk?box:''}<ellipse cx="100" cy="115" rx="84" ry="3.5" fill="#000" opacity=".3"/><path class="beam" d="M186 76l44-11v30l-44-8z" fill="#ffe7a3"/><rect class="g" x="8" y="20" width="118" height="70" rx="16"/><rect x="8" y="20" width="118" height="20" rx="14" fill="#fff" opacity=".14"/><rect x="8" y="60" width="118" height="5" fill="#000" opacity=".16"/><rect x="28" y="38" width="80" height="24" rx="12" fill="#fff"/><path transform="translate(-9 0)" d="M42 50.5c0-3 2.5-4.6 4.5-3 1.1.9 1.5 1.6 1.5 1.6s.4-.7 1.5-1.6c2-1.6 4.5 0 4.5 3 0 3.2-4.7 6-6 7-1.3-1-6-3.8-6-7z" fill="#f85606"/><text x="74" y="55.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#161616">Sultana's</text><path class="gd" d="M126 34h30q10 0 15 8l14 22q3 5 3 10v16h-62z"/><path d="M133 41h22q6 0 9 5l9 15h-40z" fill="#fff4e6"/><circle class="eye" cx="145" cy="51" r="2.8" fill="#1b1b1b"/><circle class="eye" cx="158" cy="51" r="2.8" fill="#1b1b1b"/><path d="M147 56.5q5.2 4.4 10.4 0" stroke="#1b1b1b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="139.5" cy="56.5" r="2.6" fill="#ff9d7a" opacity=".6"/><circle cx="164.5" cy="56.5" r="2.6" fill="#ff9d7a" opacity=".6"/><path d="M150 64v24" stroke="#000" opacity=".15" fill="none"/><rect x="152" y="70" width="7" height="2.4" rx="1.2" fill="#161616" opacity=".5"/><ellipse cx="182" cy="76" rx="3.6" ry="5" fill="#ffe7a3"/><rect x="172" y="86" width="18" height="6" rx="3" fill="#161616"/><rect x="6" y="62" width="4" height="11" rx="2" fill="#ff4d4d"/><rect x="8" y="89" width="180" height="4.5" rx="2.2" fill="#161616"/><path d="M24 90a16 16 0 0 1 32 0zM130 90a16 16 0 0 1 32 0z" fill="#161616"/>${wheel(40)}${wheel(146)}</svg>`;
+}
+function showVan(oid){
+  const o=$('vanO');if(!o)return;const code=esc(String(oid).slice(-6).toUpperCase());
+  const stars=Array.from({length:16},(_,i)=>`<i class="v-st" style="left:${(i*37+11)%97}%;top:${(i*53+7)%46}%;animation-delay:${(i%6)*.5}s"></i>`).join('');
+  o.className='show'+(reduceMo()?' vs':'');
+  o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. Hum aapka order pyar se pack karke bhej rahe hain.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button><button data-v="close">CONTINUE SHOPPING</button></div></div>`;
+  document.body.style.overflow='hidden';
+}
+/* truck plays when the customer comes back from WhatsApp */
+let vanPending=null;
+function playVan(){if(!vanPending)return;const id=vanPending;vanPending=null;try{sessionStorage.removeItem('sultana_van')}catch(e){}showVan(id)}
+function armVan(oid){vanPending=oid;try{sessionStorage.setItem('sultana_van',JSON.stringify({id:oid,t:Date.now()}))}catch(e){}setTimeout(()=>{if(vanPending&&document.visibilityState==='visible')playVan()},5000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vanPending)setTimeout(playVan,350)});
+window.addEventListener('pageshow',()=>{try{const v=JSON.parse(sessionStorage.getItem('sultana_van')||'null');if(v&&v.id&&Date.now()-v.t<20*60000&&!vanPending){vanPending=v.id;setTimeout(playVan,500)}}catch(e){}});
+$('vanO').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='track'){closeAll();openP('myP');loadMy()}else closeAll()};
+const PPOS={};
+function trkHTML(st,prog,id){
+  const i=Math.max(0,STEPS.indexOf(st)),g=Math.max(0,Math.min(95,Number(prog)||0));let p=[0,33.3,66.6,100][i];if(st==='shipped')p=66.6+g/95*30;p=Math.round(p*10)/10;
+  const cap=st==='shipped'?'On the way · '+g+'% of the route':st==='delivered'?'Delivered · thank you!':st==='confirmed'?'Confirmed · being packed with love':'Order received';
+  return `<div class="trk s-${st}" style="--p:${PPOS[id]!=null?PPOS[id]:0}" data-p="${p}" data-id="${esc(id||'')}"><div class="rdw"><div class="rd"><div class="fl"></div></div>${STEPS.map((s,k)=>`<i class="nd${k<=i?' on':''}" style="left:${k*33.3}%;--k:${k}"></i><span class="lb${k===i?' cur':''}" style="left:${k*33.3}%">${SLBL[s]}</span>`).join('')}<div class="vn"><s class="a"></s><s class="b"></s><u></u>${vanSVG(0)}${st==='delivered'?[0,60,120,180,240,300].map(a=>`<i class="k" style="--a:${a}deg"></i>`).join(''):''}</div></div><div class="tcap">${cap}</div></div>`;
+}
+function animTrk(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.trk').forEach(t=>{t.style.setProperty('--p',t.dataset.p);if(t.dataset.id)PPOS[t.dataset.id]=+t.dataset.p})))}
+function flyToCart(el){
+  if(reduceMo()||!el||!el.getBoundingClientRect||!el.animate)return;
+  const a=el.getBoundingClientRect(),b=$('cartBtn').getBoundingClientRect();if(!a.width||!b.width)return;
+  const d=document.createElement('i');d.className='fly';d.style.left=(a.left+a.width/2-7)+'px';d.style.top=(a.top+a.height/2-7)+'px';document.body.appendChild(d);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(1.3)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:.25}],{duration:760,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{d.remove();const c=$('cartCount');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+}
 
 /* FAQ */
 const faqs=[["How long does delivery take?","Delivery takes 3–5 working days all over Pakistan."],["How can I request a return or exchange?","Message us on WhatsApp within 7 days of delivery with your order details and we will arrange it."],["How often should I use your products?","Shampoo 2–3 times a week. Hair oil 1–2 times a week, left on for at least an hour before washing."],["Is my personal information secure?","Yes. Your details are used only to deliver your order and are never shared."],["What if my order arrives damaged?","Send us a photo on WhatsApp within 24 hours and we will replace it."]];
@@ -389,9 +601,13 @@ window.addEventListener('storage',e=>{
 applySettings();renderChips();renderProducts();renderCart();observeReveal();
 async function syncShop(){
   if(!sbOn())return false;
-  try{const r=await fetch(SB_URL+'/rest/v1/site_settings?select=key,value',{headers:{apikey:SB_KEY},cache:'no-store'});
-    if(!r.ok)return false;const rows=await r.json();if(!Array.isArray(rows))return false;
-    const o={};rows.forEach(x=>o[x.key]=x.value);REMOTE=o;try{localStorage.setItem('sultana_cache',JSON.stringify(o))}catch(e){}return true}
+  try{const hd={headers:{apikey:SB_KEY},cache:'no-store'};
+    const [a,b,c]=await Promise.all([fetch(SB_URL+'/rest/v1/site_settings?select=key,value',hd),fetch(SB_URL+'/rest/v1/product_stock?select=product_key,qty',hd).catch(()=>null),fetch(SB_URL+'/rest/v1/reviews?select=product_key,stars&limit=2000',hd).catch(()=>null)]);
+    if(!a.ok)return false;const rows=await a.json();if(!Array.isArray(rows))return false;
+    const o={};rows.forEach(x=>o[x.key]=x.value);
+    if(b&&b.ok){const m={};(await b.json()).forEach(x=>m[x.product_key]=x.qty);o.__stock=m}
+    if(c&&c.ok){const m={};(await c.json()).forEach(x=>{const s=m[x.product_key]||(m[x.product_key]={n:0,t:0});s.n++;s.t+=x.stars});Object.values(m).forEach(s=>s.avg=s.t/s.n);o.__rsum=m}
+    REMOTE=o;STOCK=o.__stock||{};RSUM=o.__rsum||{};try{localStorage.setItem('sultana_cache',JSON.stringify(o))}catch(e){}return true}
   catch(e){return false}
 }
 syncShop().then(ok=>{if(ok){loadProducts();syncCart();renderCart();applySettings();renderChips();renderProducts();observeReveal()}});
