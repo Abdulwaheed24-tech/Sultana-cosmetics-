@@ -40,6 +40,16 @@ label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rg .th img{width:100%;height:110px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.wrap{max-width:1000px}.split{display:grid;grid-template-columns:1fr 410px;gap:16px;align-items:start}.split .phone{position:sticky;top:60px;margin:0}}
+.oc{border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}.oc .oh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.oc small{color:var(--mu)}.oc .ol{font-size:13px;margin-top:6px;line-height:1.5}.oc a{color:var(--ac)}.oc ul{margin:6px 0 0 18px;font-size:13px}.oc .ot{font-weight:600;color:var(--ac);margin-top:8px}
+.stt{display:inline-block;padding:2px 9px;font-size:11px;background:var(--ac);color:#111;border-radius:6px;margin-left:6px}
+.steps{display:flex;margin-top:12px}.steps span{flex:1;text-align:center;font-size:10px;color:var(--mu);position:relative;padding-top:18px}.steps span::before{content:"";position:absolute;top:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ln);z-index:1}.steps span::after{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--ln)}.steps span:first-child::after{display:none}.steps span.on{color:var(--tx);font-weight:600}.steps span.on::before,.steps span.on::after{background:var(--ac)}
+.oa{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tcb{margin-top:12px;padding:12px;border:1px dashed var(--ln);border-radius:12px;background:#0f0f15}
+.tcb h5{font-size:12px;color:var(--ac);letter-spacing:1px;margin-bottom:6px}
+.tbar{position:relative;height:8px;border-radius:4px;background:#232330;margin:22px 8px 8px}
+.tbar i{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:var(--ac);transition:width .4s}
+.tbar b{position:absolute;top:-20px;font-size:19px;font-weight:400;transform:translateX(-50%) scaleX(-1);transition:left .4s}.tbar u{position:absolute;right:-6px;top:-18px;font-size:15px;text-decoration:none}
+.trow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 </style></head>
 <body>
 <div class="wrap">
@@ -49,7 +59,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 
 <div id="app" style="display:none">
 <div class="top"><div><h1>Sultana's</h1><small>Admin Panel</small> <small id="gpill"></small></div><div style="display:flex;gap:8px"><a class="bt g s" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Shop dekho</a><button class="bt g s" id="lgOut">Logout</button></div></div>
-<div class="tabs" id="tabs"><button class="tab on" data-p="prod">Products</button><button class="tab" data-p="design">Design</button><button class="tab" data-p="ban">Banners</button><button class="tab" data-p="cont">Content</button><button class="tab" data-p="set">Settings</button></div>
+<div class="tabs" id="tabs"><button class="tab on" data-p="prod">Products</button><button class="tab" data-p="ord">Orders</button><button class="tab" data-p="design">Design</button><button class="tab" data-p="ban">Banners</button><button class="tab" data-p="cont">Content</button><button class="tab" data-p="set">Settings</button></div>
 
 <section class="pg on" id="p-prod">
 <div class="pn"><h2 id="fTitle">Add Product</h2>
@@ -62,6 +72,8 @@ label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 <div style="display:flex;gap:8px"><button class="bt" id="pSave" style="flex:1">Add product</button><button class="bt g" id="pClear">Clear</button></div></div>
 <div class="pn"><div class="top"><h2 id="cnt" style="margin:0">Products</h2><input id="pSearch" placeholder="Search..." style="max-width:180px;margin:0"></div><div id="list"></div></div>
 </section>
+
+<section class="pg" id="p-ord"><div class="pn"><div class="top"><h2 style="margin:0">Orders</h2><div style="display:flex;gap:6px"><button class="bt s" id="aoNew">NEW</button><button class="bt g s" id="aoDone">DONE</button><button class="bt g s" id="aoRef">↻</button></div></div><div id="aoList"></div></div></section>
 
 <section class="pg" id="p-design"><div class="split"><div>
 <div class="pn"><h2>Ready themes</h2><div class="pre" id="presets"></div></div>
@@ -114,7 +126,7 @@ let started=false;
 function start(){$('login').style.display='none';$('app').style.display='block';if(started)return;started=true;(async()=>{if(gOn())await pullRemote();initProducts();initDesign();initBanners();initContent();$('prev').src=SHOP})()}
 
 
-$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))};
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));if(b.dataset.p==='ord')loadAO()};
 
 /* images */
 function compress(f,max=1000,q=.75){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=e=>{const im=new Image();im.onerror=rej;im.onload=()=>{let w=im.width,h=im.height;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.src=e.target.result};r.readAsDataURL(f)})}
@@ -222,8 +234,44 @@ const KEYS=()=>['sultanaProducts','sultanaTheme','aboutImg','reviewImgs',...[1,2
 function snapshot(){const o={};KEYS().forEach(k=>{const v=store.get(k);if(v!==null)o[k]=v});return o}
 $('rpBtn').onclick=()=>{if(confirm('Saare products hata kar default products wapis laun?')){products=DEFP.map(p=>({...p}));saveP();renderList();toast('Default products wapis aa gaye ✓')}};
 
+/* ===== orders + truck ===== */
+const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+let AO=[],aoTab='new';
+function truckBox(o){
+  if(!aoAct(o))return '';const id=esc(o.id),g=Math.max(0,Math.min(95,Number(o.progress)||0));
+  if(o.status!=='shipped')return `<div class="tcb"><h5>🚚 TRUCK</h5><div class="trow"><button class="bt s" data-start="1" data-id="${id}">▶ START DELIVERY</button></div><small class="mu">Dabate hi truck pending se aage nikal jayega.</small></div>`;
+  return `<div class="tcb"><h5>🚚 TRUCK ROUTE - <span data-pv>${g}</span>%</h5><div class="tbar"><i style="width:${g}%"></i><b style="left:${g}%">🚚</b><u>🏁</u></div><input type="range" min="0" max="95" step="5" value="${g}" data-rng="1" data-id="${id}" aria-label="Truck progress"><div class="trow"><button class="bt g s" data-p="-10" data-id="${id}">−10%</button><button class="bt g s" data-p="10" data-id="${id}">+10%</button><button class="bt g s" data-p="25" data-id="${id}">+25%</button><button class="bt s" data-ok="1" data-id="${id}">✓ DELIVERED - OK</button></div></div>`;
+}
+async function patchOrder(id,body){
+  const o=AO.find(x=>x.id===id),send=b=>tbl('orders','?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(b)});
+  try{await send(body);if(o)Object.assign(o,body)}
+  catch(e){if('progress' in body){const {progress,...rest}=body;if(Object.keys(rest).length){await send(rest);if(o)Object.assign(o,rest);setTimeout(()=>toast('Status save hua, magar truck ke liye naya SQL chalayein'),120)}else{throw e}}else throw e}
+}
+const aoAct=o=>['new','confirmed','shipped'].includes(o.status);
+async function tbl(name,path,opt={}){const t=await token();if(!t)throw new Error('login');const r=await fetch(SB_URL+'/rest/v1/'+name+path,{...opt,headers:sbH(t,{'Content-Type':'application/json',...(opt.headers||{})})});if(!r.ok)throw new Error(r.status);return r}
+async function loadAO(){try{AO=await(await tbl('orders','?select=*&order=created_at.desc&limit=300')).json();renderAO()}catch(e){$('aoList').innerHTML='<p class="mu" style="padding:14px 0">Orders load nahi hue ('+esc(e.message)+'). Naya SQL chalaya? Dobara login karo.</p>'}}
+function renderAO(){
+  const a=AO.filter(aoAct),d=AO.filter(o=>!aoAct(o));
+  $('aoNew').textContent='NEW ('+a.length+')';$('aoDone').textContent='DONE ('+d.length+')';
+  $('aoNew').classList.toggle('g',aoTab!=='new');$('aoDone').classList.toggle('g',aoTab!=='done');
+  $('aoList').innerHTML=(aoTab==='new'?a:d).map(o=>{const id=esc(o.id),idx=STEPS.indexOf(o.status);
+    return `<div class="oc"><div class="oh"><b>${esc(o.name)}</b><small>${esc(new Date(o.created_at).toLocaleString('en-PK'))}</small></div><div class="ol"><a href="tel:+${esc(o.phone)}">📞 +${esc(o.phone)}</a> · <a href="https://wa.me/${esc(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="ol">📍 ${esc(o.city?o.city+' · ':'')}${esc(o.address)}</div><ul>${(Array.isArray(o.items)?o.items:[]).map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul><div class="ot">Rs.${esc(o.total)}${o.city!=null?' · Delivery '+(Number(o.delivery)?'Rs.'+esc(o.delivery):'FREE'):''}<span class="stt">${SLBL[o.status]||esc(o.status)}</span></div>${o.status==='cancelled'?'':`<div class="steps">${STEPS.map((s,k)=>`<span class="${k<=idx?'on':''}">${SLBL[s]}</span>`).join('')}</div>`}${truckBox(o)}<div class="oa">${aoAct(o)?`<button class="bt s" data-s="${NEXT[o.status]}" data-id="${id}">▶ ${SLBL[NEXT[o.status]].toUpperCase()}</button><button class="bt g s" data-s="cancelled" data-id="${id}">CANCEL</button>`:''}<button class="bt d s" data-del="1" data-id="${id}">DELETE</button></div></div>`}).join('')||'<p class="mu" style="padding:14px 0">Koi order nahi.</p>';
+}
+$('aoList').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,o=AO.find(x=>x.id===id);
+  try{
+    if(b.dataset.s){const s=b.dataset.s,body={status:s};if(s==='shipped'&&!(Number(o&&o.progress)>0))body.progress=10;if(s==='delivered')body.progress=100;if(s==='new'||s==='confirmed')body.progress=0;await patchOrder(id,body);toast('Status: '+SLBL[s]+' ✓')}
+    else if(b.dataset.start){await patchOrder(id,{status:'shipped',progress:10});toast('Truck chal pari 🚚')}
+    else if(b.dataset.ok){await patchOrder(id,{status:'delivered',progress:100});toast('Delivered - truck pahunch gayi ✓')}
+    else if(b.dataset.p){const g=Math.max(0,Math.min(95,(Number(o&&o.progress)||0)+Number(b.dataset.p)));await patchOrder(id,{progress:g});toast('Truck: '+g+'%')}
+    else if(b.dataset.del){if(!confirm('Ye order hamesha ke liye delete karun?'))return;await tbl('orders','?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});AO=AO.filter(x=>x.id!==id);toast('Deleted ✓')}
+    renderAO();
+  }catch(err){toast('Action fail hua - dobara try karo')}};
+$('aoList').addEventListener('input',e=>{const r=e.target.closest('[data-rng]');if(!r)return;const box=r.closest('.tcb'),g=r.value;box.querySelector('[data-pv]').textContent=g;box.querySelector('.tbar i').style.width=g+'%';box.querySelector('.tbar b').style.left=g+'%'});
+$('aoList').addEventListener('change',async e=>{const r=e.target.closest('[data-rng]');if(!r)return;try{await patchOrder(r.dataset.id,{progress:Number(r.value)});toast('Truck: '+r.value+'%')}catch(err){toast('Save nahi hua - dobara try karo')}});
+$('aoNew').onclick=()=>{aoTab='new';renderAO()};$('aoDone').onclick=()=>{aoTab='done';renderAO()};$('aoRef').onclick=loadAO;
+
 /* ===== Supabase ===== */
-  const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='hsamama023@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
+const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='sultanacosmeticspk@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
 const sbOn=()=>!!(SB_URL&&SB_KEY&&ADMIN_EMAIL);
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem('sultana_sb')||'null')}catch(e){}
 function saveSes(j){SES=j?{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}:null;try{SES?sessionStorage.setItem('sultana_sb',JSON.stringify(SES)):sessionStorage.removeItem('sultana_sb')}catch(e){}}
