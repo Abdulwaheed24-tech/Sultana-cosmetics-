@@ -7,7 +7,7 @@
 <title>Admin - Sultana's Cosmetics</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@700&family=Bodoni+Moda:wght@600&family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d12;--pn:#16161e;--ln:#272733;--tx:#ececf2;--mu:#8d8da0;--ac:#f85606}
+:root{--bg:#0d0d12;--pn:#16161e;--ln:#272733;--tx:#ececf2;--mu:#8d8da0;--ac:#d4b06a}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Jost,system-ui,sans-serif}
 body{background:var(--bg);color:var(--tx);padding:14px 14px 80px}
 button{font:inherit;cursor:pointer;border:none;color:inherit;background:none}
@@ -40,16 +40,6 @@ label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rg .th img{width:100%;height:110px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.wrap{max-width:1000px}.split{display:grid;grid-template-columns:1fr 410px;gap:16px;align-items:start}.split .phone{position:sticky;top:60px;margin:0}}
-.oc{border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}.oc .oh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.oc small{color:var(--mu)}.oc .ol{font-size:13px;margin-top:6px;line-height:1.5}.oc a{color:var(--ac)}.oc ul{margin:6px 0 0 18px;font-size:13px}.oc .ot{font-weight:600;color:var(--ac);margin-top:8px}
-.stt{display:inline-block;padding:2px 9px;font-size:11px;background:var(--ac);color:#111;border-radius:6px;margin-left:6px}
-.steps{display:flex;margin-top:12px}.steps span{flex:1;text-align:center;font-size:10px;color:var(--mu);position:relative;padding-top:18px}.steps span::before{content:"";position:absolute;top:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ln);z-index:1}.steps span::after{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--ln)}.steps span:first-child::after{display:none}.steps span.on{color:var(--tx);font-weight:600}.steps span.on::before,.steps span.on::after{background:var(--ac)}
-.oa{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.tcb{margin-top:12px;padding:12px;border:1px dashed var(--ln);border-radius:12px;background:#0f0f15}
-.tcb h5{font-size:12px;color:var(--ac);letter-spacing:1px;margin-bottom:6px}
-.tbar{position:relative;height:8px;border-radius:4px;background:#232330;margin:22px 8px 8px}
-.tbar i{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:var(--ac);transition:width .4s}
-.tbar b{position:absolute;top:-20px;font-size:19px;font-weight:400;transform:translateX(-50%) scaleX(-1);transition:left .4s}.tbar u{position:absolute;right:-6px;top:-18px;font-size:15px;text-decoration:none}
-.trow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 </style></head>
 <body>
 <div class="wrap">
@@ -59,14 +49,14 @@ label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 
 <div id="app" style="display:none">
 <div class="top"><div><h1>Sultana's</h1><small>Admin Panel</small> <small id="gpill"></small></div><div style="display:flex;gap:8px"><a class="bt g s" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Shop dekho</a><button class="bt g s" id="lgOut">Logout</button></div></div>
-<div class="tabs" id="tabs"><button class="tab on" data-p="prod">Products</button><button class="tab" data-p="design">Design</button><button class="tab" data-p="ban">Banners</button><button class="tab" data-p="cont">Content</button><button class="tab" data-p="ord">Orders</button><button class="tab" data-p="rev">Reviews</button><button class="tab" data-p="set">Settings</button></div>
+<div class="tabs" id="tabs"><button class="tab on" data-p="prod">Products</button><button class="tab" data-p="design">Design</button><button class="tab" data-p="ban">Banners</button><button class="tab" data-p="cont">Content</button><button class="tab" data-p="set">Settings</button></div>
 
 <section class="pg on" id="p-prod">
 <div class="pn"><h2 id="fTitle">Add Product</h2>
 <input id="pName" placeholder="Name - e.g. Herbal Hair Oil" autocomplete="off">
 <input id="pSub" placeholder="Sub title - e.g. 100% Organic (200ML)" autocomplete="off">
-<div class="g2"><input id="pPrice" type="number" min="0" placeholder="Price" inputmode="numeric"><input id="pOld" type="number" min="0" placeholder="Old price" inputmode="numeric"></div>
-<div class="g2"><input id="pCat" list="cats" placeholder="Category"><datalist id="cats"></datalist><input id="pStock" type="number" min="0" placeholder="Stock (khali = unlimited)" inputmode="numeric"></div><small class="mu">Stock 0 = Out of Stock. 5 se kam = "Only N Left" dikhega.</small>
+<div class="g3"><input id="pPrice" type="number" min="0" placeholder="Price" inputmode="numeric"><input id="pOld" type="number" min="0" placeholder="Old price" inputmode="numeric"><input id="pSold" placeholder="Sold 2k"></div>
+<div class="g3"><input id="pCat" list="cats" placeholder="Category"><datalist id="cats"></datalist><input id="pRate" placeholder="Rating 4.9" inputmode="decimal"><input id="pRev" placeholder="Reviews 850" inputmode="numeric"></div>
 <label>Photos (pehli photo cover hogi, max 5)</label><input type="file" id="pFile" accept="image/*" multiple>
 <div class="thumbs" id="pThumbs"></div>
 <div style="display:flex;gap:8px"><button class="bt" id="pSave" style="flex:1">Add product</button><button class="bt g" id="pClear">Clear</button></div></div>
@@ -91,8 +81,6 @@ label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 <div class="pn"><h2>Story photo ("Why Choose Us" ke saath)</h2><input type="file" id="aboutF" accept="image/*"><div class="thumbs" id="aboutT"></div></div>
 <div class="pn"><h2>Customer review screenshots</h2><input type="file" id="revF" accept="image/*" multiple><div class="rg" id="revT"></div><small>Photo na ho to sample text reviews dikhte hain.</small></div></section>
 
-<section class="pg" id="p-ord"><div class="pn"><div class="top"><h2 style="margin:0">Orders</h2><div style="display:flex;gap:6px"><button class="bt s" id="aoNew">NEW</button><button class="bt g s" id="aoDone">DONE</button><button class="bt g s" id="aoRef">↻</button></div></div><div id="aoList"></div></div></section>
-<section class="pg" id="p-rev"><div class="pn"><div class="top"><h2 style="margin:0">Customer Reviews</h2><button class="bt g s" id="arRef">↻</button></div><div id="arList"></div></div></section>
 <section class="pg" id="p-set">
 <div class="pn"><h2>Supabase LIVE</h2><div id="gst" class="mu" style="margin-bottom:10px">Connected</div><button class="bt g" id="gSync">Abhi sync karo</button><p class="mu" style="margin-top:10px;line-height:1.6">Har change Save hote hi khud Supabase me chala jata hai. Customers ko foran nazar aata hai.</p></div>
 <div class="pn"><h2>Password badlo</h2><input type="password" id="np1" placeholder="Naya password (min 6)" autocomplete="new-password"><input type="password" id="np2" placeholder="Dobara likho" autocomplete="new-password"><button class="bt" id="npBtn">Save password</button></div>
@@ -112,27 +100,27 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
 function put(k,v){if(!store.set(k,v)){alert('Storage full! Photos chhoti karo ya kuch products/photos delete karo.');return false}if(KEYS().includes(k))schedulePush();return true}
 
 /* auth (Supabase) */
-  let fails=0,lockUntil=0;
+let fails=0,lockUntil=0;
 async function login(){
   const er=$('lerr');er.textContent='';
   if(!sbOn()){er.textContent='admin.html me SB_URL, SB_KEY, ADMIN_EMAIL bharna baqi hai.';return}
   if(Date.now()<lockUntil){er.textContent='Thora ruko, '+Math.ceil((lockUntil-Date.now())/1000)+' sec baad try karo.';return}
   try{await authReq('password',{email:ADMIN_EMAIL,password:$('pw').value});try{sessionStorage.setItem('sAuth','1')}catch(e){}$('pw').value='';start()}
-  catch(e){fails++;er.textContent=(e&&e.message&&e.message!=='login fail')?(/failed to fetch/i.test(e.message)?'Internet ya SB_URL ka masla hai.':e.message):'Ghalat password.';if(fails>=5){lockUntil=Date.now()+30000;fails=0}}
+  catch(e){fails++;er.textContent='Ghalat password.';if(fails>=5){lockUntil=Date.now()+30000;fails=0}}
 }
 $('lgBtn').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};
 $('lgOut').onclick=()=>{saveSes(null);try{sessionStorage.removeItem('sAuth')}catch(e){}location.reload()};
 let started=false;
-function start(){$('login').style.display='none';$('app').style.display='block';if(started)return;started=true;(async()=>{if(gOn())await pullRemote();await loadStock();initProducts();initDesign();initBanners();initContent();$('prev').src=SHOP})()}
+function start(){$('login').style.display='none';$('app').style.display='block';if(started)return;started=true;(async()=>{if(gOn())await pullRemote();initProducts();initDesign();initBanners();initContent();$('prev').src=SHOP})()}
 
 
-$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));if(b.dataset.p==='ord')loadAO();if(b.dataset.p==='rev')loadAR();if(b.dataset.p==='prod'&&gOn())refreshStock()};
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))};
 
 /* images */
 function compress(f,max=1000,q=.75){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=e=>{const im=new Image();im.onerror=rej;im.onload=()=>{let w=im.width,h=im.height;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.src=e.target.result};r.readAsDataURL(f)})}
 
 /* products */
-const DEFP=[["Sultana's Desi Shampoo","100% Natural & Chemical Free (200ML)",350,438,"Shampoo"],["Sultana's Desi Shampoo","Chemical Free (900ML)",1050,1313,"Shampoo"],["Herbal Hair Oil","100% Organic & Herbal (120ML)",600,750,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (200ML)",1100,1375,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (350ML)",1400,1750,"Hair Oil"],["Lice Treatment Oil","Herbal (120ML)",800,1999,"Hair Oil"],["Silk Sensation Shower Gel","300ML",480,600,"Shower Gel"],["Shampoo + Oil Combo","Complete Care Bundle",2499,2798,"Combo"]].map(([name,sub,price,oldPrice,cat])=>({name,sub,price,oldPrice,cat,rating:"4.9",reviews:"500",sold:"1k",img:""}));
+  const DEFP=[["Sultana's Desi Shampoo","100% Natural & Chemical Free (200ML)",350,438,"Shampoo"],["Sultana's Desi Shampoo","Chemical Free (900ML)",1050,1313,"Shampoo"],["Herbal Hair Oil","100% Organic & Herbal (120ML)",600,750,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (200ML)",1100,1375,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (350ML)",1400,1750,"Hair Oil"],["Lice Treatment Oil","Herbal (120ML)",800,1999,"Hair Oil"],["Silk Sensation Shower Gel","300ML",480,600,"Shower Gel"],["Shampoo + Oil Combo","Complete Care Bundle · Free Delivery",2499,2798,"Combo"]].map(([name,sub,price,oldPrice,cat])=>({name,sub,price,oldPrice,cat,rating:"4.9",reviews:"500",sold:"1k",img:""}));
 let products=[],editing=-1,imgs=[];
 function loadP(){try{const v=JSON.parse(store.get('sultanaProducts','null'));products=Array.isArray(v)?v:null}catch(e){products=null}if(!products)products=DEFP.map(p=>({...p}))}
 function saveP(){return put('sultanaProducts',JSON.stringify(products))}
@@ -146,35 +134,33 @@ function renderList(){
   $('cats').innerHTML=['Shampoo','Hair Oil','Combo','Shower Gel',...cats()].filter((v,i,a)=>a.indexOf(v)===i).map(c=>`<option value="${esc(c)}">`).join('');
   $('cnt').textContent='Products ('+products.length+')';
   const rows=products.map((p,i)=>({p,i})).filter(({p})=>(p.name+' '+(p.sub||'')).toLowerCase().includes(q));
-  $('list').innerHTML=rows.map(({p,i})=>`<div class="row"><img src="${esc(p.img||(p.imgs&&p.imgs[0])||'')}" alt=""><div class="in"><b>${esc(p.name)}</b><small>${esc(p.sub||'')}</small><div style="font-size:13px;color:var(--ac)">Rs.${esc(p.price)} ${num(p.oldPrice)>num(p.price)?'<s class="mu">Rs.'+esc(p.oldPrice)+'</s>':''} · ${esc(p.cat||'')}${stockLbl(p)}</div></div><div class="acts"><button class="bt g s" data-a="up" data-i="${i}" aria-label="Up">↑</button><button class="bt g s" data-a="dn" data-i="${i}" aria-label="Down">↓</button><button class="bt g s" data-a="ed" data-i="${i}">Edit</button><button class="bt g s" data-a="cp" data-i="${i}">Copy</button><button class="bt d s" data-a="del" data-i="${i}">Delete</button></div></div>`).join('')||'<p class="mu" style="padding:14px 0">Koi product nahi. Upar se add karo - ya Settings me default products wapis lao.</p>';
+  $('list').innerHTML=rows.map(({p,i})=>`<div class="row"><img src="${esc(p.img||(p.imgs&&p.imgs[0])||'')}" alt=""><div class="in"><b>${esc(p.name)}</b><small>${esc(p.sub||'')}</small><div style="font-size:13px;color:var(--ac)">Rs.${esc(p.price)} ${num(p.oldPrice)>num(p.price)?'<s class="mu">Rs.'+esc(p.oldPrice)+'</s>':''} · ${esc(p.cat||'')}</div></div><div class="acts"><button class="bt g s" data-a="up" data-i="${i}" aria-label="Up">↑</button><button class="bt g s" data-a="dn" data-i="${i}" aria-label="Down">↓</button><button class="bt g s" data-a="ed" data-i="${i}">Edit</button><button class="bt g s" data-a="cp" data-i="${i}">Copy</button><button class="bt d s" data-a="del" data-i="${i}">Delete</button></div></div>`).join('')||'<p class="mu" style="padding:14px 0">Koi product nahi. Upar se add karo - ya Settings me default products wapis lao.</p>';
 }
 $('pSearch').oninput=renderList;
 $('list').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
   if(a==='up'&&i>0)[products[i-1],products[i]]=[products[i],products[i-1]];
   else if(a==='dn'&&i<products.length-1)[products[i+1],products[i]]=[products[i],products[i+1]];
   else if(a==='cp')products.splice(i+1,0,{...products[i],name:products[i].name});
-  else if(a==='del'){if(!confirm('Delete karna hai?'))return;const dk=pkey(products[i]);products.splice(i,1);if(editing===i)clearForm();if(!products.some(x=>pkey(x)===dk))syncStock(dk,'','')}
-  else if(a==='ed'){const p=products[i];editing=i;$('pName').value=p.name||'';$('pSub').value=p.sub||'';$('pPrice').value=p.price||'';$('pOld').value=p.oldPrice||'';$('pCat').value=p.cat||'';$('pStock').value=STOCKM[pkey(p)]==null?'':STOCKM[pkey(p)];editKey=pkey(p);imgs=(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[])).slice();renderThumbs();$('fTitle').textContent='Edit Product';$('pSave').textContent='Update product';scrollTo({top:0,behavior:'smooth'});return}
+  else if(a==='del'){if(!confirm('Delete karna hai?'))return;products.splice(i,1);if(editing===i)clearForm()}
+  else if(a==='ed'){const p=products[i];editing=i;$('pName').value=p.name||'';$('pSub').value=p.sub||'';$('pPrice').value=p.price||'';$('pOld').value=p.oldPrice||'';$('pSold').value=p.sold||'';$('pCat').value=p.cat||'';$('pRate').value=p.rating||'';$('pRev').value=p.reviews||'';imgs=(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[])).slice();renderThumbs();$('fTitle').textContent='Edit Product';$('pSave').textContent='Update product';scrollTo({top:0,behavior:'smooth'});return}
   saveP();renderList();toast('Saved ✓')};
-function clearForm(){editing=-1;editKey='';['pName','pSub','pPrice','pOld','pCat','pStock'].forEach(i=>$(i).value='');imgs=[];renderThumbs();$('fTitle').textContent='Add Product';$('pSave').textContent='Add product'}
+function clearForm(){editing=-1;['pName','pSub','pPrice','pOld','pSold','pCat','pRate','pRev'].forEach(i=>$(i).value='');imgs=[];renderThumbs();$('fTitle').textContent='Add Product';$('pSave').textContent='Add product'}
 $('pClear').onclick=clearForm;
 $('pSave').onclick=async()=>{
   const name=clean($('pName').value),price=num($('pPrice').value);
   if(!name||price<=0){alert('Naam aur sahi price lazmi hai.');return}
   $('pSave').disabled=true;toast('Saving...');const urls=[];for(const d of imgs)urls.push(await uploadImg(d));
-  const p={name,sub:clean($('pSub').value),price,oldPrice:num($('pOld').value)||price,cat:clean($('pCat').value)||'Shampoo',img:urls[0]||'',imgs:urls};
+  const p={name,sub:clean($('pSub').value),price,oldPrice:num($('pOld').value)||price,cat:clean($('pCat').value)||'Shampoo',rating:clean($('pRate').value)||'4.9',reviews:clean($('pRev').value)||'100',sold:clean($('pSold').value)||'1k',img:urls[0]||'',imgs:urls};
   const bk=JSON.stringify(products);
   if(editing>=0)products[editing]=p;else products.unshift(p);
   if(!saveP()){products=JSON.parse(bk);$('pSave').disabled=false;return}
-  await syncStock(editKey,pkey(p),$('pStock').value.trim());clearForm();renderList();$('pSave').disabled=false;toast('Saved ✓');
+  clearForm();renderList();$('pSave').disabled=false;toast('Saved ✓');
 };
-
-/* design */
-const DEF={paper:'#ffffff',ivory:'#f5f5f5',txt:'#111111',ink:'#111111',onink:'#ffffff',gold:'#f85606',wine:'#f85606',foot:'#000000',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
+  /* design */
+const DEF={paper:'#fffdf9',ivory:'#f8f3ea',txt:'#16110e',ink:'#16110e',onink:'#ffffff',gold:'#a8844a',wine:'#6b1d1d',foot:'#16110e',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
 const PRE={
-'Black & Orange':{},
-'Ivory Luxury':{paper:'#fffdf9',ivory:'#f8f3ea',txt:'#16110e',ink:'#16110e',onink:'#ffffff',gold:'#a8844a',wine:'#6b1d1d',foot:'#16110e',neon:false},
-'Midnight Gold':{paper:'#0f0d0a',ivory:'#1a1612',txt:'#f3ead8',ink:'#f85606',onink:'#14100a',gold:'#f85606',wine:'#e0765e',foot:'#070605',neon:false},
+'Ivory Luxury':{},
+'Midnight Gold':{paper:'#0f0d0a',ivory:'#1a1612',txt:'#f3ead8',ink:'#d4b06a',onink:'#14100a',gold:'#d4b06a',wine:'#e0765e',foot:'#070605',neon:false},
 'Neon Night':{paper:'#07070f',ivory:'#0f0f1d',txt:'#eef0ff',ink:'#ff2bd6',onink:'#ffffff',gold:'#00e5ff',wine:'#ff2bd6',foot:'#03030a',neon:true,neonColor:'#ff2bd6',glow:70,anim:'lively'},
 'Cyber Teal':{paper:'#050d10',ivory:'#0b1a1f',txt:'#e6fbff',ink:'#00f0c8',onink:'#02201b',gold:'#00f0c8',wine:'#ff4d8d',foot:'#020709',neon:true,neonColor:'#00f0c8',glow:65,anim:'lively'},
 'Rose Blush':{paper:'#fff8f7',ivory:'#fbe9e6',txt:'#3a1f22',ink:'#3a1f22',onink:'#ffffff',gold:'#c47a7a',wine:'#a3283f',foot:'#3a1f22',neon:false},
@@ -190,7 +176,7 @@ function syncT(){
   $('neonTg').classList.toggle('on',!!T.neon);$('neonC').value=HEX.test(T.neonColor)?T.neonColor:DEF.neonColor;$('glow').value=T.glow;$('glowV').textContent=T.glow;
   $('anim').value=T.anim;$('font').value=T.heading;$('radius').value=T.radius;$('fontPrev').style.fontFamily=`'${T.heading}',serif`;
   document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',false));
-  document.documentElement.style.setProperty('--ac',HEX.test(T.gold)&&luma(T.gold)>60?T.gold:'#f85606');
+  document.documentElement.style.setProperty('--ac',HEX.test(T.gold)&&luma(T.gold)>60?T.gold:'#d4b06a');
 }
 function luma(h){const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*((n>>8)&255)+.114*(n&255)}
 function initDesign(){
@@ -211,7 +197,7 @@ $('radius').onchange=e=>{T.radius=e.target.value;saveT()};
 $('thReset').onclick=()=>{if(confirm('Design default par wapis?')){T={...DEF};put('sultanaTheme',JSON.stringify(T));syncT();toast('Reset ✓')}};
 
 /* banners */
-const BDEF=[['UPTO 20% OFF','Desi Shampoo & Hair Oil','#000000','#f85606'],['FREE DELIVERY','Gujranwala me FREE - baqi cities Rs.200','#111111','#b83c00'],['100% HERBAL','No Chemicals - Pure Natural','#000000','#3a1a0a']];
+const BDEF=[['UPTO 20% OFF','Desi Shampoo & Hair Oil','#2a0f0c','#6b1d1d'],['FREE DELIVERY','Combo Rs.2499 par','#1c1230','#4a2c6b'],['100% HERBAL','No Chemicals - Pure Natural','#142014','#3b5a37']];
 function initBanners(){
   $('bns').innerHTML=[1,2,3].map(i=>{const d=BDEF[i-1],im=store.get('bn'+i+'Img');return `<div class="bn pn"><h2>Banner ${i}</h2><input id="bt${i}" placeholder="Title" value="${esc(store.get('bn'+i+'Title',d[0]))}"><input id="bs${i}" placeholder="Sub title" value="${esc(store.get('bn'+i+'Sub',d[1]))}"><div class="g2"><div><label>Color 1</label><input type="color" id="b1${i}" value="${store.get('bn'+i+'C1',d[2])}"></div><div><label>Color 2</label><input type="color" id="b2${i}" value="${store.get('bn'+i+'C2',d[3])}"></div></div><label>Photo (optional)</label><input type="file" id="bf${i}" accept="image/*"><img id="bi${i}" alt="" style="${im?'':'display:none'}" src="${im?esc(im):''}"><button class="bt d s" data-rm="${i}" style="margin-top:8px">Photo hatao</button></div>`}).join('');
   [1,2,3].forEach(i=>{
@@ -237,7 +223,7 @@ function snapshot(){const o={};KEYS().forEach(k=>{const v=store.get(k);if(v!==nu
 $('rpBtn').onclick=()=>{if(confirm('Saare products hata kar default products wapis laun?')){products=DEFP.map(p=>({...p}));saveP();renderList();toast('Default products wapis aa gaye ✓')}};
 
 /* ===== Supabase ===== */
-const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='sultanacosmeticspk@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
+  const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='hsamama023@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
 const sbOn=()=>!!(SB_URL&&SB_KEY&&ADMIN_EMAIL);
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem('sultana_sb')||'null')}catch(e){}
 function saveSes(j){SES=j?{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}:null;try{SES?sessionStorage.setItem('sultana_sb',JSON.stringify(SES)):sessionStorage.removeItem('sultana_sb')}catch(e){}}
@@ -279,68 +265,11 @@ async function uploadImg(d){
     const r=await fetch(SB_URL+'/storage/v1/object/shop-images/'+name,{method:'POST',headers:sbH(t,{'Content-Type':'image/jpeg','Cache-Control':'max-age=31536000'}),body:blob});
     if(!r.ok)throw new Error(r.status);return SB_URL+'/storage/v1/object/public/shop-images/'+name}
   catch(e){toast('Photo upload nahi hui');return d}
-  }
-  $('gSync').onclick=async()=>{try{localStorage.removeItem('sultana_dirty')}catch(e){}if(await pullRemote()){initProducts();initDesign();initBanners();initContent();toast('Synced ✓')}};
+}
+$('gSync').onclick=async()=>{try{localStorage.removeItem('sultana_dirty')}catch(e){}if(await pullRemote()){initProducts();initDesign();initBanners();initContent();toast('Synced ✓')}};
 $('npBtn').onclick=async()=>{const a=$('np1').value;if(a.length<6){alert('Kam az kam 6 characters.');return}if(a!==$('np2').value){alert('Dono password same nahi.');return}
   try{const t=await token(),r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:sbH(t,{'Content-Type':'application/json'}),body:JSON.stringify({password:a})});if(!r.ok)throw 0;$('np1').value=$('np2').value='';toast('Password badal gaya ✓')}catch(e){alert('Password change nahi hua. Dobara login karke try karo.')}};
 if(gOn())gStat('Connected');
-
-/* ===== stock / orders / reviews ===== */
-const pkey=p=>(String(p.name||'')+'|'+String(p.sub||'')).trim().toLowerCase();
-let STOCKM={},editKey='';
-const stockLbl=p=>{const s=STOCKM[pkey(p)];return s==null?'':' · Stock: '+(s===0?'<b style="color:#ff8a8a">OUT</b>':s)};
-async function loadStock(){if(!sbOn())return;try{const r=await fetch(SB_URL+'/rest/v1/product_stock?select=product_key,qty',{headers:sbH(null)});if(r.ok){STOCKM={};(await r.json()).forEach(x=>STOCKM[x.product_key]=x.qty)}}catch(e){}}
-async function refreshStock(){await loadStock();renderList()}
-async function syncStock(oldK,newK,val){
-  const t=await token();if(!t||!sbOn())return;
-  const del=k=>fetch(SB_URL+'/rest/v1/product_stock?product_key=eq.'+encodeURIComponent(k),{method:'DELETE',headers:sbH(t,{Prefer:'return=minimal'})});
-  try{
-    if(oldK&&oldK!==newK&&STOCKM[oldK]!=null){await del(oldK);delete STOCKM[oldK]}
-    if(!newK)return;
-    if(val===''){if(STOCKM[newK]!=null){await del(newK);delete STOCKM[newK]}}
-    else{const q=Math.max(0,parseInt(val)||0);const r=await fetch(SB_URL+'/rest/v1/product_stock?on_conflict=product_key',{method:'POST',headers:sbH(t,{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify([{product_key:newK,qty:q}])});if(!r.ok)throw 0;STOCKM[newK]=q}
-    renderList();
-  }catch(e){toast('Stock save nahi hua - naya SQL chalaya?')}
-}
-const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
-let AO=[],aoTab='new';
-function truckBox(o){
-  if(!aoAct(o))return '';const id=esc(o.id),g=Math.max(0,Math.min(95,Number(o.progress)||0));
-  if(o.status!=='shipped')return `<div class="tcb"><h5>🚚 TRUCK</h5><div class="trow"><button class="bt s" data-start="1" data-id="${id}">▶ START DELIVERY</button></div><small class="mu">Dabate hi truck pending se aage nikal jayega.</small></div>`;
-  return `<div class="tcb"><h5>🚚 TRUCK ROUTE - <span data-pv>${g}</span>%</h5><div class="tbar"><i style="width:${g}%"></i><b style="left:${g}%">🚚</b><u>🏁</u></div><input type="range" min="0" max="95" step="5" value="${g}" data-rng="1" data-id="${id}" aria-label="Truck progress"><div class="trow"><button class="bt g s" data-p="-10" data-id="${id}">−10%</button><button class="bt g s" data-p="10" data-id="${id}">+10%</button><button class="bt g s" data-p="25" data-id="${id}">+25%</button><button class="bt s" data-ok="1" data-id="${id}">✓ DELIVERED - OK</button></div></div>`;
-}
-async function patchOrder(id,body){
-  const o=AO.find(x=>x.id===id),send=b=>tbl('orders','?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(b)});
-  try{await send(body);if(o)Object.assign(o,body)}
-  catch(e){if('progress' in body){const {progress,...rest}=body;if(Object.keys(rest).length){await send(rest);if(o)Object.assign(o,rest);setTimeout(()=>toast('Status save hua, magar truck ke liye naya SQL chalayein'),120)}else{throw e}}else throw e}
-}
-const aoAct=o=>['new','confirmed','shipped'].includes(o.status);
-async function tbl(name,path,opt={}){const t=await token();if(!t)throw new Error('login');const r=await fetch(SB_URL+'/rest/v1/'+name+path,{...opt,headers:sbH(t,{'Content-Type':'application/json',...(opt.headers||{})})});if(!r.ok)throw new Error(r.status);return r}
-async function loadAO(){try{AO=await(await tbl('orders','?select=*&order=created_at.desc&limit=300')).json();renderAO()}catch(e){$('aoList').innerHTML='<p class="mu" style="padding:14px 0">Orders load nahi hue ('+esc(e.message)+'). Naya SQL chalaya? Dobara login karo.</p>'}}
-function renderAO(){
-  const a=AO.filter(aoAct),d=AO.filter(o=>!aoAct(o));
-  $('aoNew').textContent='NEW ('+a.length+')';$('aoDone').textContent='DONE ('+d.length+')';
-  $('aoNew').classList.toggle('g',aoTab!=='new');$('aoDone').classList.toggle('g',aoTab!=='done');
-  $('aoList').innerHTML=(aoTab==='new'?a:d).map(o=>{const id=esc(o.id),idx=STEPS.indexOf(o.status);
-    return `<div class="oc"><div class="oh"><b>${esc(o.name)}</b><small>${esc(new Date(o.created_at).toLocaleString('en-PK'))}</small></div><div class="ol"><a href="tel:+${esc(o.phone)}">📞 +${esc(o.phone)}</a> · <a href="https://wa.me/${esc(o.phone)}" target="_blank" rel="noopener">WhatsApp</a></div><div class="ol">📍 ${esc(o.city?o.city+' · ':'')}${esc(o.address)}</div><ul>${(Array.isArray(o.items)?o.items:[]).map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul><div class="ot">Rs.${esc(o.total)}${o.city!=null?' · Delivery '+(Number(o.delivery)?'Rs.'+esc(o.delivery):'FREE'):''}<span class="stt">${SLBL[o.status]||esc(o.status)}</span></div>${o.status==='cancelled'?'':`<div class="steps">${STEPS.map((s,k)=>`<span class="${k<=idx?'on':''}">${SLBL[s]}</span>`).join('')}</div>`}${truckBox(o)}<div class="oa">${aoAct(o)?`<button class="bt s" data-s="${NEXT[o.status]}" data-id="${id}">▶ ${SLBL[NEXT[o.status]].toUpperCase()}</button><button class="bt g s" data-s="cancelled" data-id="${id}">CANCEL</button>`:''}<button class="bt d s" data-del="1" data-id="${id}">DELETE</button></div></div>`}).join('')||'<p class="mu" style="padding:14px 0">Koi order nahi.</p>';
-}
-$('aoList').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,o=AO.find(x=>x.id===id);
-  try{
-    if(b.dataset.s){const s=b.dataset.s,body={status:s};if(s==='shipped'&&!(Number(o&&o.progress)>0))body.progress=10;if(s==='delivered')body.progress=100;if(s==='new'||s==='confirmed')body.progress=0;await patchOrder(id,body);toast('Status: '+SLBL[s]+' ✓')}
-    else if(b.dataset.start){await patchOrder(id,{status:'shipped',progress:10});toast('Truck chal pari 🚚')}
-    else if(b.dataset.ok){await patchOrder(id,{status:'delivered',progress:100});toast('Delivered - truck pahunch gayi ✓')}
-    else if(b.dataset.p){const g=Math.max(0,Math.min(95,(Number(o&&o.progress)||0)+Number(b.dataset.p)));await patchOrder(id,{progress:g});toast('Truck: '+g+'%')}
-    else if(b.dataset.del){if(!confirm('Ye order hamesha ke liye delete karun?'))return;await tbl('orders','?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});AO=AO.filter(x=>x.id!==id);toast('Deleted ✓')}
-    renderAO();
-  }catch(err){toast('Action fail hua - dobara try karo')}};
-$('aoList').addEventListener('input',e=>{const r=e.target.closest('[data-rng]');if(!r)return;const box=r.closest('.tcb'),g=r.value;box.querySelector('[data-pv]').textContent=g;box.querySelector('.tbar i').style.width=g+'%';box.querySelector('.tbar b').style.left=g+'%'});
-$('aoList').addEventListener('change',async e=>{const r=e.target.closest('[data-rng]');if(!r)return;try{await patchOrder(r.dataset.id,{progress:Number(r.value)});toast('Truck: '+r.value+'%')}catch(err){toast('Save nahi hua - dobara try karo')}});
-$('aoNew').onclick=()=>{aoTab='new';renderAO()};$('aoDone').onclick=()=>{aoTab='done';renderAO()};$('aoRef').onclick=loadAO;
-let AR=[];
-async function loadAR(){try{AR=await(await tbl('reviews','?select=*&order=created_at.desc&limit=200')).json();renderAR()}catch(e){$('arList').innerHTML='<p class="mu" style="padding:14px 0">Reviews load nahi hue ('+esc(e.message)+'). Naya SQL chalaya?</p>'}}
-function renderAR(){$('arList').innerHTML=AR.map(r=>`<div class="oc"><div class="oh"><b>${esc(r.name)}</b><small>${esc(new Date(r.created_at).toLocaleString('en-PK'))}</small></div><div class="ol" style="color:var(--ac)">${'★'.repeat(r.stars)+'☆'.repeat(5-r.stars)}</div><div class="ol">${esc(r.comment)}</div><div class="ol mu">${esc(r.product_key)}</div><div class="oa"><button class="bt d s" data-id="${esc(r.id)}">DELETE</button></div></div>`).join('')||'<p class="mu" style="padding:14px 0">Abhi koi review nahi.</p>'}
-$('arList').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b||!confirm('Ye review delete karun?'))return;try{await tbl('reviews','?id=eq.'+encodeURIComponent(b.dataset.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});AR=AR.filter(x=>x.id!==b.dataset.id);renderAR();toast('Deleted ✓')}catch(err){toast('Delete nahi hua')}};
-$('arRef').onclick=loadAR;
 if(SES&&sbOn()){try{sessionStorage.setItem('sAuth','1')}catch(e){}start()}
 </script>
 </body>
