@@ -144,8 +144,7 @@ input{color:var(--txt)}
 .stt{display:inline-block;padding:2px 9px;font-size:11px;letter-spacing:1px;background:var(--gold);color:#fff;border-radius:var(--r);margin-left:6px}
 
 /* ===== luxury motion ===== */
-  body:not([data-anim="off"]) .sl .txt>*{opacity:0;transform:translateY(20px)}
-body:not([data-anim="off"]) .sl.on .txt>*{animation:txtIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+  body:not([data-anim="off"]) .sl.on .txt>*{animation:txtIn .9s cubic-bezier(.2,.7,.2,1) forwards}
 .sl.on .txt>*:nth-child(2){animation-delay:.14s!important}.sl.on .txt>*:nth-child(3){animation-delay:.28s!important}
 @keyframes txtIn{to{opacity:1;transform:none}}
 body:not([data-anim="off"]) .add,body:not([data-anim="off"]) .ok,body:not([data-anim="off"]) .btn{position:relative;overflow:hidden}
@@ -243,8 +242,14 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 .tb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-right:22px}.tb-h b{font-size:13px}.tb-h span{font-size:11px;color:var(--gold);font-weight:600;text-align:right}
 .tb-x{position:absolute;top:3px;right:4px;width:26px;height:26px;font-size:13px;color:var(--mut)}
 .rdw.sm{height:46px;margin:0 28px}.sm .rd{top:25px}.sm .nd{top:27.5px;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}.sm .lb{display:none}.sm .vn{top:-4px;width:50px;margin-left:-25px}
+/* top announcement strip (patti) */
+.tick{background:#ab3409;color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+.tk{display:flex;flex:none;animation:tkRun 40s linear infinite}
+.tk span{flex:none;padding:0 28px;font-size:14px;font-weight:600;letter-spacing:.3px}
+@keyframes tkRun{to{transform:translateX(-50%)}}
 </style></head>
 <body>
+  <div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>🔄 Easy Return &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Product Guarantee</span><span>🔄 Easy Return &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Product Guarantee</span></div></div>
 <header>
 <button class="ib" id="menuBtn" aria-label="Menu">☰</button>
 <div class="logo" id="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><b>Sultana's</b><small>COSMETICS</small></div>
@@ -252,7 +257,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 </header>
 <section class="hero" id="hero"><div class="track" id="track">
 <div class="sl" style="--bg:linear-gradient(135deg,#000000,#f85606)"><img id="bn1ImgView" alt=""><div class="txt"><h2 id="bn1TitleView">Up to 20% Off</h2><p id="bn1SubView">Desi Shampoo & Hair Oil</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
-<div class="sl" style="--bg:linear-gradient(135deg,#111111,#b83c00)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Free Delivery</h2><p id="bn2SubView">In Gujranwala - baqi cities Rs.200</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
+<div class="sl" style="--bg:linear-gradient(135deg,#111111,#b83c00)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Free Delivery</h2><p id="bn2SubView">In Gujranwala - other cities Rs.200</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 <div class="sl" style="--bg:linear-gradient(135deg,#000000,#3a1a0a)"><img id="bn3ImgView" alt=""><div class="txt"><h2 id="bn3TitleView">100% Herbal</h2><p id="bn3SubView">No chemicals. Pure and natural.</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 </div><div class="dots" id="dots"></div></section>
 
@@ -280,7 +285,6 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <div><h4>Useful Links</h4><a href="#" data-cat="All">Home</a><a href="#" data-cat="Hair Oil">Oil</a><a href="#" data-cat="Shampoo">Shampoo</a></div>
 <p class="cp">© 2026 Sultana's Cosmetics · Developed by Hafiz Samama</p>
 </footer>
-
 <a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div id="ov"></div>
 <aside class="pan" id="menu"><button class="xb" id="menuX" aria-label="Close">✕</button><div style="height:46px"></div>
@@ -289,7 +293,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <aside class="pan" id="cartP" aria-label="Bag"><button class="xb" id="cartX" aria-label="Close bag">✕</button>
 <h3 class="s" style="font-size:26px">Your Bag (<span id="cc2">0</span>)</h3><div id="cItems" style="margin-top:10px"></div><div id="cTot" style="margin:12px 0"></div>
 <div class="form"><h4>DELIVERY DETAILS</h4>
-<div class="dlb">DELIVERY CITY</div><div class="dlv" id="dlv" role="radiogroup" aria-label="Delivery city"><button type="button" class="dopt" data-v="Gujranwala" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Gujranwala</b><small>Same city delivery</small><em class="dbd fr">FREE</em></button><button type="button" class="dopt" data-v="Other" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><b>Baqi Cities</b><small>All over Pakistan</small><em class="dbd">Rs.200</em></button></div><select id="cc" class="vh" aria-label="City" tabindex="-1"></select>
+<div class="dlb">DELIVERY CITY</div><div class="dlv" id="dlv" role="radiogroup" aria-label="Delivery city"><button type="button" class="dopt" data-v="Gujranwala" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Gujranwala</b><small>Same city delivery</small><em class="dbd fr">FREE</em></button><button type="button" class="dopt" data-v="Other" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><b>Other Cities</b><small>All over Pakistan</small><em class="dbd">Rs.200</em></button></div><select id="cc" class="vh" aria-label="City" tabindex="-1"></select>
 <input id="cn" placeholder="Aapka Naam" autocomplete="name"><input id="cp" type="tel" inputmode="tel" placeholder="WhatsApp 03xxxxxxxxx" autocomplete="tel"><input id="ca" placeholder="Full Address - City, Area" autocomplete="street-address"></div>
 <div id="err" role="alert"></div><button class="ok" id="chk">CONFIRM ORDER ON WHATSAPP</button>
 </aside>
@@ -344,7 +348,7 @@ let cart=readJSON('sultana_cart',[]).filter(c=>c&&c.name),cur=null,curCat='All',
 const saveCart=()=>store.set('sultana_cart',JSON.stringify(cart));
 const total=()=>cart.reduce((s,c)=>s+num(c.price)*(c.qty||1),0);
 const FREE_CITY='Gujranwala',DELIVERY_FEE=200;
-$('cc').innerHTML=`<option value="">City select karo</option><option value="${FREE_CITY}">${FREE_CITY} - FREE Delivery</option><option value="Other">Baqi Cities - Rs.${DELIVERY_FEE} Delivery</option>`;
+$('cc').innerHTML=`<option value="">City select karo</option><option value="${FREE_CITY}">${FREE_CITY} - FREE Delivery</option><option value="Other">Other Cities - Rs.${DELIVERY_FEE} Delivery</option>`;
 const delivery=()=>{const c=$('cc').value;return c===''?null:(c===FREE_CITY?0:DELIVERY_FEE)};
 $('cc').onchange=()=>{$('cc').classList.remove('err');renderCart()};
 function syncDlv(){const v=$('cc').value;document.querySelectorAll('#dlv .dopt').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
@@ -418,7 +422,7 @@ async function loadMy(){
   let rows=[];
   if(sbOn()){try{const r=await fetch(SB_URL+'/rest/v1/rpc/track_orders',{method:'POST',headers:sbH(null),body:JSON.stringify({ids:list.map(o=>o.id)})});if(r.ok)rows=await r.json()}catch(e){}}
   el.innerHTML=list.map(o=>{const r=rows.find(x=>x.id===o.id),st=r?r.status:'new',idx=STEPS.indexOf(st);
-    return `<div class="oc"><div class="oh"><b>Order #${esc(String(o.id).slice(-6).toUpperCase())}</b><small>${esc(new Date(o.t).toLocaleDateString('en-PK'))}</small></div>${r&&Array.isArray(r.items)?`<ul>${r.items.map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul>`:''}<div class="ot">Rs.${fmt(num(o.total))}<span class="stt">${SLBL[st]||esc(st)}</span></div>${st==='cancelled'?'':trkHTML(st,r&&r.progress,o.id)}</div>`}).join('');animTrk();
+    return `<div class="oc"><div class="oh"><b>Order #${esc(String(o.id).slice(-6).toUpperCase())}</b><small>${esc(new Date(o.t).toLocaleDateString('en-PK'))}</small></div>${r&&Array.isArray(r.items)?`<ul>${r.items.map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul>`:''}<div class="ot">Rs.${fmt(num(o.total))}<span class="stt">${SLBL[st]||esc(st)}</span></div>${st==='cancelled'||st==='delivered'?'':trkHTML(st,r&&r.progress,o.id)}</div>`}).join('');animTrk();
 }
 setInterval(()=>{if($('myP').classList.contains('open')&&document.visibilityState==='visible')loadMy()},15000);
 /* floating "your truck" box - only for orders placed on this device */
@@ -431,7 +435,7 @@ async function refreshBox(){
   const dis=disMap(),DAY=86400000;
   for(const o of list){
     const r=rows.find(x=>x.id===o.id),st=r?r.status:'new';
-    if(st==='cancelled'||dis[o.id]===st)continue;
+    if(st==='cancelled'||st==='delivered'||dis[o.id]===st)continue;
     if(Date.now()-o.t>(st==='delivered'?3:14)*DAY)continue;
     const prog=r?r.progress:0,sig=o.id+'|'+st+'|'+prog;
     if(sig!==boxSig){boxSig=sig;box.dataset.id=o.id;box.dataset.st=st;
@@ -501,7 +505,7 @@ function observeReveal(){
 document.querySelectorAll('.sec h2,.sec .lead,.story>*,.fq,.cmp .r').forEach(e=>e.classList.add('rev-el'));
 
 /* hero */
-const track=$('track'),N=3;let si=0,st;
+  const track=$('track'),N=3;let si=0,st;
 $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i data-i="${i}"></i>`).join('');
 function go(i){si=(i+N)%N;[...track.children].forEach((s,k)=>s.classList.toggle('on',k===si));track.style.transform=`translateX(-${si*100}%)`;[...$('dots').children].forEach((b,k)=>b.classList.toggle('on',k===si))}
 function auto(){clearInterval(st);st=setInterval(()=>go(si+1),5000)}
@@ -557,7 +561,7 @@ function fail(m,id){$('err').textContent=m;['cn','cp','ca','cc'].forEach(x=>$(x)
 function normPhone(p){let d=p.replace(/[^0-9]/g,'');if(d.startsWith('0092'))d=d.slice(2);if(d.startsWith('92')&&d.length===12)return d;if(d.startsWith('03')&&d.length===11)return '92'+d.slice(1);return null}
 $('chk').onclick=()=>{
   fail('');
-  if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 second ruko, phir dobara order karo.');
+if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 second ruko, phir dobara order karo.');
   if(!cart.length)return fail('Bag khali hai.');
   const city=$('cc').value;if(city==='')return fail('City select karo.','cc');
   for(const c of cart){const st=stockOf(c);if(st!==null&&(c.qty||1)>st)return fail(clean(c.name)+' me sirf '+st+' bache hain. Bag me kam karo.')}
