@@ -238,6 +238,11 @@ body.neon .van{filter:drop-shadow(0 0 calc(var(--g)*.5) var(--neon))}
 body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){.sl .txt>*{opacity:1!important;transform:none!important}.trk *{transition:none!important}}
 .tcap{text-align:center;font-size:12px;color:var(--mut);margin-top:2px}.s-shipped .tcap{color:var(--gold);font-weight:600}
+#trkBox{position:fixed;left:12px;right:84px;max-width:430px;bottom:14px;z-index:95;background:var(--paper);border:1px solid var(--line);border-radius:max(var(--rc),12px);box-shadow:0 10px 30px rgba(0,0,0,.22);padding:10px 12px 4px;display:none;cursor:pointer}
+#trkBox.show{display:block;animation:vUp .5s both}
+.tb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-right:22px}.tb-h b{font-size:13px}.tb-h span{font-size:11px;color:var(--gold);font-weight:600;text-align:right}
+.tb-x{position:absolute;top:3px;right:4px;width:26px;height:26px;font-size:13px;color:var(--mut)}
+.rdw.sm{height:46px;margin:0 28px}.sm .rd{top:25px}.sm .nd{top:27.5px;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}.sm .lb{display:none}.sm .vn{top:-4px;width:50px;margin-left:-25px}
 </style></head>
 <body>
 <header>
@@ -245,7 +250,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <div class="logo" id="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><b>Sultana's</b><small>COSMETICS</small></div>
 <div class="hr"><button class="ib" id="srchBtn" aria-label="Search">⌕</button><button class="ib" id="cartBtn" aria-label="Bag">👜<span id="cartCount">0</span></button></div>
 </header>
-<section class="hero" id="hero"><div class="track" id="track">
+section class="hero" id="hero"><div class="track" id="track">
 <div class="sl" style="--bg:linear-gradient(135deg,#000000,#f85606)"><img id="bn1ImgView" alt=""><div class="txt"><h2 id="bn1TitleView">Up to 20% Off</h2><p id="bn1SubView">Desi Shampoo & Hair Oil</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 <div class="sl" style="--bg:linear-gradient(135deg,#111111,#b83c00)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Free Delivery</h2><p id="bn2SubView">In Gujranwala - baqi cities Rs.200</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 <div class="sl" style="--bg:linear-gradient(135deg,#000000,#3a1a0a)"><img id="bn3ImgView" alt=""><div class="txt"><h2 id="bn3TitleView">100% Herbal</h2><p id="bn3SubView">No chemicals. Pure and natural.</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
@@ -295,6 +300,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <aside class="pan" id="myP" aria-label="My Orders"><button class="xb" id="myX" aria-label="Close">✕</button><h3 class="s" style="font-size:26px">My Orders</h3><div style="margin:12px 0"><button class="chip" id="myRef">↻ REFRESH</button></div><div id="myList"></div></aside>
 <div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="low" id="mLow"></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">ADD TO BAG</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">BUY NOW</button></div><div class="rvw" id="rvw"><h4>Reviews</h4><div id="rvList"></div><div class="rvf"><input id="rvName" placeholder="Aapka Naam" maxlength="40" autocomplete="name"><div class="stars" id="rvStars" aria-label="Rating"><button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button></div><textarea id="rvText" rows="3" maxlength="400" placeholder="Apna review likho"></textarea><div id="rvErr" role="alert" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="rvSend">SUBMIT REVIEW</button></div></div></div></div></div>
 <div id="toast" role="status"></div>
+<div id="trkBox" role="button" tabindex="0" aria-label="Track your order"></div>
 <div id="vanO" role="dialog" aria-modal="true" aria-label="Order placed"></div>
 
 <script>
@@ -346,7 +352,7 @@ document.querySelector('#dlv [data-v=Other] .dbd').textContent='Rs.'+DELIVERY_FE
 $('dlv').onclick=e=>{const b=e.target.closest('.dopt');if(!b)return;$('cc').value=b.dataset.v;$('dlv').classList.remove('err');if($('err').textContent.startsWith('City'))$('err').textContent='';renderCart()};
 
 const ov=$('ov');
-function openP(id){$(id).classList.add('open');ov.style.display='block';document.body.style.overflow='hidden'}
+  function openP(id){$(id).classList.add('open');ov.style.display='block';document.body.style.overflow='hidden'}
 function closeAll(){['menu','cartP','ordP','myP'].forEach(i=>$(i).classList.remove('open'));ov.style.display='none';$('srch').style.display='none';$('modal').style.display='none';cur=null;const vo=$('vanO');if(vo){vo.className='';vo.innerHTML=''}document.body.style.overflow=''}
 ov.onclick=closeAll;$('menuX').onclick=closeAll;$('cartX').onclick=closeAll;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -362,7 +368,7 @@ $('waFab').href='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent("Assalam o
 let lastTap=0;$('logo').onclick=()=>{const n=Date.now();if(n-lastTap<450){lastTap=0;location.href='admin.html'}else{lastTap=n;scrollTo(0,0)}};
 
 /* orders */
-  const sbOn=()=>!!(SB_URL&&SB_KEY);
+const sbOn=()=>!!(SB_URL&&SB_KEY);
 const sbH=(tok,x={})=>({apikey:SB_KEY,...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json',...x});
 const readQ=()=>{try{const v=JSON.parse(localStorage.getItem('sultana_pending')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
 const postOrder=o=>fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:sbH(null,{Prefer:'return=minimal'}),body:JSON.stringify(o),keepalive:true}).then(r=>{if(!r.ok)throw r.status});
@@ -415,6 +421,30 @@ async function loadMy(){
     return `<div class="oc"><div class="oh"><b>Order #${esc(String(o.id).slice(-6).toUpperCase())}</b><small>${esc(new Date(o.t).toLocaleDateString('en-PK'))}</small></div>${r&&Array.isArray(r.items)?`<ul>${r.items.map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul>`:''}<div class="ot">Rs.${fmt(num(o.total))}<span class="stt">${SLBL[st]||esc(st)}</span></div>${st==='cancelled'?'':trkHTML(st,r&&r.progress,o.id)}</div>`}).join('');animTrk();
 }
 setInterval(()=>{if($('myP').classList.contains('open')&&document.visibilityState==='visible')loadMy()},15000);
+/* floating "your truck" box - only for orders placed on this device */
+const DISK='sultana_box_dis';let boxSig='';
+const disMap=()=>{try{return JSON.parse(localStorage.getItem(DISK)||'{}')||{}}catch(e){return {}}};
+async function refreshBox(){
+  const box=$('trkBox');if(!box)return;
+  const list=myOrders().slice(0,5);if(!list.length||!sbOn()){box.classList.remove('show');return}
+  let rows=[];try{const r=await fetch(SB_URL+'/rest/v1/rpc/track_orders',{method:'POST',headers:sbH(null),body:JSON.stringify({ids:list.map(o=>o.id)})});if(r.ok)rows=await r.json()}catch(e){}
+  const dis=disMap(),DAY=86400000;
+  for(const o of list){
+    const r=rows.find(x=>x.id===o.id),st=r?r.status:'new';
+    if(st==='cancelled'||dis[o.id]===st)continue;
+    if(Date.now()-o.t>(st==='delivered'?3:14)*DAY)continue;
+    const prog=r?r.progress:0,sig=o.id+'|'+st+'|'+prog;
+    if(sig!==boxSig){boxSig=sig;box.dataset.id=o.id;box.dataset.st=st;
+      box.innerHTML=`<button class="tb-x" aria-label="Hide">✕</button><div class="tb-h"><b>Your order #${esc(String(o.id).slice(-6).toUpperCase())}</b><span>${esc(st==='shipped'?'On the way · '+Math.max(0,Math.min(95,Number(prog)||0))+'%':capOf(st,0))}</span></div>${trkHTML(st,prog,o.id,true)}`;animTrk()}
+    box.classList.add('show');return;
+  }
+  box.classList.remove('show');boxSig='';
+}
+$('trkBox').onclick=e=>{const b=$('trkBox');if(e.target.closest('.tb-x')){const d=disMap();d[b.dataset.id]=b.dataset.st;try{localStorage.setItem(DISK,JSON.stringify(d))}catch(x){}b.classList.remove('show');boxSig='';return}closeAll();openP('myP');loadMy()};
+setInterval(()=>{if(document.visibilityState==='visible')refreshBox()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBox()});
+setTimeout(refreshBox,800);
+
 $('mMy').onclick=e=>{e.preventDefault();closeAll();openP('myP');loadMy()};$('myX').onclick=closeAll;$('myRef').onclick=loadMy;
 
 /* stock + reviews in product modal */
@@ -447,7 +477,7 @@ $('rvSend').onclick=async()=>{
 flushPending();
 
 /* theme */
-const HEX=/^#[0-9a-f]{6}$/i;
+  const HEX=/^#[0-9a-f]{6}$/i;
 const THEME_DEF={paper:'#ffffff',ivory:'#f5f5f5',txt:'#111111',ink:'#111111',onink:'#ffffff',gold:'#f85606',wine:'#f85606',foot:'#000000',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
 const FONTS={'Cormorant Garamond':'Cormorant+Garamond:wght@500;600;700','Playfair Display':'Playfair+Display:wght@600;700','Bodoni Moda':'Bodoni+Moda:wght@500;600;700','Marcellus':'Marcellus','Jost':'Jost:wght@500;600'};
 function getTheme(){let t={};try{t=JSON.parse(store.get('sultanaTheme','{}'))||{}}catch(e){}return {...THEME_DEF,...t}}
@@ -492,7 +522,7 @@ function applySettings(){
 }
 
 /* products */
-  function renderChips(){
+function renderChips(){
   const cs=['All',...new Set(products.map(p=>p.cat).filter(Boolean))];if(!cs.includes(curCat))curCat='All';
   $('chips').innerHTML=cs.map(c=>`<button class="chip ${c===curCat?'on':''}" data-cat="${esc(c)}">${esc(c.toUpperCase())}</button>`).join('');
 }
@@ -560,18 +590,19 @@ function showVan(oid){
   o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. Hum aapka order pyar se pack karke bhej rahe hain.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button><button data-v="close">CONTINUE SHOPPING</button></div></div>`;
   document.body.style.overflow='hidden';
 }
-/* truck plays when the customer comes back from WhatsApp */
+  /* truck plays when the customer comes back from WhatsApp */
 let vanPending=null;
 function playVan(){if(!vanPending)return;const id=vanPending;vanPending=null;try{sessionStorage.removeItem('sultana_van')}catch(e){}showVan(id)}
-function armVan(oid){vanPending=oid;try{sessionStorage.setItem('sultana_van',JSON.stringify({id:oid,t:Date.now()}))}catch(e){}setTimeout(()=>{if(vanPending&&document.visibilityState==='visible')playVan()},5000)}
+function armVan(oid){setTimeout(refreshBox,1200);vanPending=oid;try{sessionStorage.setItem('sultana_van',JSON.stringify({id:oid,t:Date.now()}))}catch(e){}setTimeout(()=>{if(vanPending&&document.visibilityState==='visible')playVan()},5000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vanPending)setTimeout(playVan,350)});
 window.addEventListener('pageshow',()=>{try{const v=JSON.parse(sessionStorage.getItem('sultana_van')||'null');if(v&&v.id&&Date.now()-v.t<20*60000&&!vanPending){vanPending=v.id;setTimeout(playVan,500)}}catch(e){}});
 $('vanO').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='track'){closeAll();openP('myP');loadMy()}else closeAll()};
 const PPOS={};
-function trkHTML(st,prog,id){
+function capOf(st,g){return st==='shipped'?'On the way · '+g+'% of the route':st==='delivered'?'Delivered · thank you!':st==='confirmed'?'Confirmed · being packed with love':'Order received'}
+function trkHTML(st,prog,id,sm){
   const i=Math.max(0,STEPS.indexOf(st)),g=Math.max(0,Math.min(95,Number(prog)||0));let p=[0,33.3,66.6,100][i];if(st==='shipped')p=66.6+g/95*30;p=Math.round(p*10)/10;
-  const cap=st==='shipped'?'On the way · '+g+'% of the route':st==='delivered'?'Delivered · thank you!':st==='confirmed'?'Confirmed · being packed with love':'Order received';
-  return `<div class="trk s-${st}" style="--p:${PPOS[id]!=null?PPOS[id]:0}" data-p="${p}" data-id="${esc(id||'')}"><div class="rdw"><div class="rd"><div class="fl"></div></div>${STEPS.map((s,k)=>`<i class="nd${k<=i?' on':''}" style="left:${k*33.3}%;--k:${k}"></i><span class="lb${k===i?' cur':''}" style="left:${k*33.3}%">${SLBL[s]}</span>`).join('')}<div class="vn"><s class="a"></s><s class="b"></s><u></u>${vanSVG(0)}${st==='delivered'?[0,60,120,180,240,300].map(a=>`<i class="k" style="--a:${a}deg"></i>`).join(''):''}</div></div><div class="tcap">${cap}</div></div>`;
+  const cap=capOf(st,g);
+  return `<div class="trk s-${st}" style="--p:${PPOS[id]!=null?PPOS[id]:0}" data-p="${p}" data-id="${esc(id||'')}"><div class="rdw${sm?' sm':''}"><div class="rd"><div class="fl"></div></div>${STEPS.map((s,k)=>`<i class="nd${k<=i?' on':''}" style="left:${k*33.3}%;--k:${k}"></i><span class="lb${k===i?' cur':''}" style="left:${k*33.3}%">${SLBL[s]}</span>`).join('')}<div class="vn"><s class="a"></s><s class="b"></s><u></u>${vanSVG(0)}${st==='delivered'?[0,60,120,180,240,300].map(a=>`<i class="k" style="--a:${a}deg"></i>`).join(''):''}</div></div>${sm?'':`<div class="tcap">${cap}</div>`}</div>`;
 }
 function animTrk(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.trk').forEach(t=>{t.style.setProperty('--p',t.dataset.p);if(t.dataset.id)PPOS[t.dataset.id]=+t.dataset.p})))}
 function flyToCart(el){
@@ -614,3 +645,4 @@ syncShop().then(ok=>{if(ok){loadProducts();syncCart();renderCart();applySettings
 </script>
 </body>
 </html>
+  
