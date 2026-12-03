@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sultana's Cosmetics - Natural Hair Care</title>
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%2316110e%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Georgia%27 fill=%27%23d4b06a%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Sultana's Cosmetics - Natural Hair Care">
@@ -143,7 +143,7 @@ input{color:var(--txt)}
 .steps span.on{color:var(--txt);font-weight:600}.steps span.on::before,.steps span.on::after{background:var(--gold)}
 .stt{display:inline-block;padding:2px 9px;font-size:11px;letter-spacing:1px;background:var(--gold);color:#fff;border-radius:var(--r);margin-left:6px}
 
-/* ===== luxury motion ===== *
+/* ===== luxury motion ===== */
   body:not([data-anim="off"]) .sl.on .txt>*{animation:txtIn .9s cubic-bezier(.2,.7,.2,1) forwards}
 .sl.on .txt>*:nth-child(2){animation-delay:.14s!important}.sl.on .txt>*:nth-child(3){animation-delay:.28s!important}
 @keyframes txtIn{to{opacity:1;transform:none}}
@@ -250,7 +250,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 .ugb{background:var(--wine);color:#fff;text-align:center;padding:26px 16px;margin:0 0 22px}.ugb h3{font-family:var(--hf);font-size:30px;font-weight:600;letter-spacing:1px}.ugb p{font-size:13px;margin-top:6px;letter-spacing:.5px}.ugb small{display:block;margin-top:6px;font-size:12px;opacity:.85}
 </style></head>
 <body>
-  <div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span></div></div>
+<div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span></div></div>
 <header>
 <button class="ib" id="menuBtn" aria-label="Menu">☰</button>
 <div class="logo" id="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><b>Sultana's</b><small>COSMETICS</small></div>
@@ -282,7 +282,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <div class="rev"><button class="arr l" id="rPrev" aria-label="Previous">❮</button><div class="rv" id="rv"></div><button class="arr r" id="rNext" aria-label="Next">❯</button></div></section>
 
 <footer id="contact">
-<div><h4>Contact Us</h4><p>Gujranwala, Pakistan</p><a href="mailto:Sultanacosmeticspk@gmail.com">Sultanacosmeticspk@gmail.com</a><a href="tel:03080078729">03080078729</a></div>
+  <div><h4>Contact Us</h4><p>Gujranwala, Pakistan</p><a href="mailto:Sultanacosmeticspk@gmail.com">Sultanacosmeticspk@gmail.com</a><a href="tel:03080078729">03080078729</a></div>
 <div><h4>Useful Links</h4><a href="#" data-cat="All">Home</a><a href="#" data-cat="Hair Oil">Oil</a><a href="#" data-cat="Shampoo">Shampoo</a></div>
 <p class="cp">© 2026 Sultana's Cosmetics · Developed by Hafiz Samama</p>
 </footer>
@@ -413,7 +413,7 @@ $('tNew').onclick=()=>{oTab='new';renderOrders()};$('tDone').onclick=()=>{oTab='
 $('oRef').onclick=loadOrders;$('oLock').onclick=()=>{oLockUI();$('ordPw').focus()};
 
 /* customer: my orders tracking */
-const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+  const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
 const MYK='sultana_my_orders';
 const myOrders=()=>{try{const v=JSON.parse(localStorage.getItem(MYK)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
 function pruneMy(rows){const keep=myOrders().filter(o=>{const r=rows.find(x=>x.id===o.id);return !(r&&r.status==='delivered')}).slice(0,3);try{localStorage.setItem(MYK,JSON.stringify(keep))}catch(e){}return keep}
@@ -462,6 +462,7 @@ function installApp(){
   alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Safari me neeche Share button dabao, phir "Add to Home Screen" chuno.':'Browser ke menu (⋮) me "Install app" ya "Add to Home screen" chuno.')
 }
 $('mApp').onclick=e=>{e.preventDefault();closeAll();installApp()};$('myApp').onclick=installApp;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* stock + reviews in product modal */
 function modalStock(p){const st=stockOf(p),so=st===0;$('mLow').textContent=(st!==null&&st>0&&st<5)?'Only '+st+' Left - Jaldi Order Karo!':'';$('mAdd').disabled=so;$('mAdd').textContent=so?'OUT OF STOCK':'ADD TO BAG';$('mBuy').style.display=so?'none':''}
@@ -493,7 +494,7 @@ $('rvSend').onclick=async()=>{
 flushPending();
 
 /* theme */
-  const HEX=/^#[0-9a-f]{6}$/i;
+const HEX=/^#[0-9a-f]{6}$/i;
 const THEME_DEF={paper:'#ffffff',ivory:'#f5f5f5',txt:'#111111',ink:'#111111',onink:'#ffffff',gold:'#f85606',wine:'#f85606',foot:'#000000',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
 const FONTS={'Cormorant Garamond':'Cormorant+Garamond:wght@500;600;700','Playfair Display':'Playfair+Display:wght@600;700','Bodoni Moda':'Bodoni+Moda:wght@500;600;700','Marcellus':'Marcellus','Jost':'Jost:wght@500;600'};
 function getTheme(){let t={};try{t=JSON.parse(store.get('sultanaTheme','{}'))||{}}catch(e){}return {...THEME_DEF,...t}}
@@ -517,7 +518,7 @@ function observeReveal(){
 document.querySelectorAll('.sec h2,.sec .lead,.story>*,.fq,.cmp .r').forEach(e=>e.classList.add('rev-el'));
 
 /* hero */
-const track=$('track'),N=3;let si=0,st;
+  const track=$('track'),N=3;let si=0,st;
 $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i data-i="${i}"></i>`).join('');
 function go(i){si=(i+N)%N;[...track.children].forEach((s,k)=>s.classList.toggle('on',k===si));track.style.transform=`translateX(-${si*100}%)`;[...$('dots').children].forEach((b,k)=>b.classList.toggle('on',k===si))}
 function auto(){clearInterval(st);st=setInterval(()=>go(si+1),5000)}
@@ -596,7 +597,7 @@ if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 se
 
 
 /* ===== van animations ===== */
-  const reduceMo=()=>document.body.dataset.anim==='off'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const reduceMo=()=>document.body.dataset.anim==='off'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function vanSVG(pk){
   const box='<g class="pc pc1"><rect x="26" y="4" width="24" height="20" rx="3" fill="#161616" stroke="#f85606" stroke-width="1.4"/><rect x="35.5" y="4" width="5" height="20" fill="#f85606"/></g><g class="pc pc2"><rect x="56" y="9" width="20" height="16" rx="3" fill="#fff4e6"/><rect x="64.5" y="9" width="4" height="16" fill="#f85606"/></g>';
   const wheel=x=>`<g transform="translate(${x} 98)"><g class="wh"><circle r="14" fill="#161616"/><circle r="8.5" fill="#d8d8d8"/><circle r="3.4" class="g"/><path d="M0-8.5V8.5M-8.5 0H8.5" stroke="#9b9b9b" stroke-width="1.4"/></g></g>`;
