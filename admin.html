@@ -284,7 +284,7 @@ $('aoList').addEventListener('change',async e=>{const r=e.target.closest('[data-
 $('aoNew').onclick=()=>{aoTab='new';renderAO()};$('aoDone').onclick=()=>{aoTab='done';renderAO()};$('aoRef').onclick=loadAO;
 
 /* ===== Supabase ===== */
-  const SB_URL='https://nsylbwazglkrkjcixtdo.supabase.co',SB_KEY='sb_publishable_6ppHUr62aUXd3-Bolf2XiQ_9kJNwYQP',ADMIN_EMAIL='chand66001166@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
+  const SB_URL='https://matrllghgnuzgwnvdfon.supabase.co',SB_KEY='sb_publishable_uYv3RZ8MpG6DoH-Bwa8W1A_39yw4Gxd',ADMIN_EMAIL='chand66001166@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
 const sbOn=()=>!!(SB_URL&&SB_KEY&&ADMIN_EMAIL);
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem('sultana_sb')||'null')}catch(e){}
 function saveSes(j){SES=j?{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}:null;try{SES?sessionStorage.setItem('sultana_sb',JSON.stringify(SES)):sessionStorage.removeItem('sultana_sb')}catch(e){}}
