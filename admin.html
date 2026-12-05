@@ -125,13 +125,13 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sho
 function put(k,v){if(!store.set(k,v)){alert('Storage full! Photos chhoti karo ya kuch products/photos delete karo.');return false}if(KEYS().includes(k))schedulePush();return true}
 
 /* auth (Supabase) */
-  let fails=0,lockUntil=0;
+let fails=0,lockUntil=0;
 async function login(){
   const er=$('lerr');er.textContent='';
   if(!sbOn()){er.textContent='admin.html me SB_URL, SB_KEY, ADMIN_EMAIL bharna baqi hai.';return}
   if(Date.now()<lockUntil){er.textContent='Thora ruko, '+Math.ceil((lockUntil-Date.now())/1000)+' sec baad try karo.';return}
   try{await authReq('password',{email:ADMIN_EMAIL,password:$('pw').value});try{sessionStorage.setItem('sAuth','1')}catch(e){}$('pw').value='';start()}
-  catch(e){fails++;const m=String(e&&e.message||'');er.textContent=/not confirmed/i.test(m)?'Email confirm nahi hai - Supabase Users me user ko Confirm karo ya dobara Auto Confirm ke saath banao.':/invalid login|invalid_credentials/i.test(m)?'Email ya password ghalat hai (ya Supabase me ye user nahi bana).':/failed to fetch|network/i.test(m)?'Internet ya SB_URL ka masla hai.':'Login nahi hua: '+m;if(fails>=5){lockUntil=Date.now()+30000;fails=0}}
+  catch(e){fails++;er.textContent='Ghalat password.';if(fails>=5){lockUntil=Date.now()+30000;fails=0}}
 }
 $('lgBtn').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};
 $('lgOut').onclick=()=>{saveSes(null);try{sessionStorage.removeItem('sAuth')}catch(e){}location.reload()};
@@ -145,7 +145,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.que
 function compress(f,max=1000,q=.75){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=e=>{const im=new Image();im.onerror=rej;im.onload=()=>{let w=im.width,h=im.height;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.src=e.target.result};r.readAsDataURL(f)})}
 
 /* products */
-const DEFP=[["Sultana's Desi Shampoo","100% Natural & Chemical Free (200ML)",350,438,"Shampoo"],["Sultana's Desi Shampoo","Chemical Free (900ML)",1050,1313,"Shampoo"],["Herbal Hair Oil","100% Organic & Herbal (120ML)",600,750,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (200ML)",1100,1375,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (350ML)",1400,1750,"Hair Oil"],["Lice Treatment Oil","Herbal (120ML)",800,1999,"Hair Oil"],["Silk Sensation Shower Gel","300ML",480,600,"Shower Gel"],["Shampoo + Oil Combo","Complete Care Bundle · Free Delivery",2499,2798,"Combo"]].map(([name,sub,price,oldPrice,cat])=>({name,sub,price,oldPrice,cat,rating:"4.9",reviews:"500",sold:"1k",img:""}));
+  const DEFP=[["Sultana's Desi Shampoo","100% Natural & Chemical Free (200ML)",350,438,"Shampoo"],["Sultana's Desi Shampoo","Chemical Free (900ML)",1050,1313,"Shampoo"],["Herbal Hair Oil","100% Organic & Herbal (120ML)",600,750,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (200ML)",1100,1375,"Hair Oil"],["Herbal Hair Oil","100% Organic & Herbal (350ML)",1400,1750,"Hair Oil"],["Lice Treatment Oil","Herbal (120ML)",800,1999,"Hair Oil"],["Silk Sensation Shower Gel","300ML",480,600,"Shower Gel"],["Shampoo + Oil Combo","Complete Care Bundle · Free Delivery",2499,2798,"Combo"]].map(([name,sub,price,oldPrice,cat])=>({name,sub,price,oldPrice,cat,rating:"4.9",reviews:"500",sold:"1k",img:""}));
 let products=[],editing=-1,imgs=[];
 function loadP(){try{const v=JSON.parse(store.get('sultanaProducts','null'));products=Array.isArray(v)?v:null}catch(e){products=null}if(!products)products=DEFP.map(p=>({...p}))}
 function saveP(){return put('sultanaProducts',JSON.stringify(products))}
@@ -222,7 +222,7 @@ $('radius').onchange=e=>{T.radius=e.target.value;saveT()};
 $('thReset').onclick=()=>{if(confirm('Design default par wapis?')){T={...DEF};put('sultanaTheme',JSON.stringify(T));syncT();toast('Reset ✓')}};
 
 /* banners */
-  const BDEF=[['UPTO 20% OFF','Desi Shampoo & Hair Oil','#2a0f0c','#6b1d1d'],['FREE DELIVERY','Combo Rs.2499 par','#1c1230','#4a2c6b'],['100% HERBAL','No Chemicals - Pure Natural','#142014','#3b5a37']];
+const BDEF=[['UPTO 20% OFF','Desi Shampoo & Hair Oil','#2a0f0c','#6b1d1d'],['FREE DELIVERY','Combo Rs.2499 par','#1c1230','#4a2c6b'],['100% HERBAL','No Chemicals - Pure Natural','#142014','#3b5a37']];
 function initBanners(){
   $('bns').innerHTML=[1,2,3].map(i=>{const d=BDEF[i-1],im=store.get('bn'+i+'Img');return `<div class="bn pn"><h2>Banner ${i}</h2><input id="bt${i}" placeholder="Title" value="${esc(store.get('bn'+i+'Title',d[0]))}"><input id="bs${i}" placeholder="Sub title" value="${esc(store.get('bn'+i+'Sub',d[1]))}"><div class="g2"><div><label>Color 1</label><input type="color" id="b1${i}" value="${store.get('bn'+i+'C1',d[2])}"></div><div><label>Color 2</label><input type="color" id="b2${i}" value="${store.get('bn'+i+'C2',d[3])}"></div></div><label>Photo (optional)</label><input type="file" id="bf${i}" accept="image/*"><img id="bi${i}" alt="" style="${im?'':'display:none'}" src="${im?esc(im):''}"><button class="bt d s" data-rm="${i}" style="margin-top:8px">Photo hatao</button></div>`}).join('');
   [1,2,3].forEach(i=>{
@@ -248,7 +248,7 @@ function snapshot(){const o={};KEYS().forEach(k=>{const v=store.get(k);if(v!==nu
 $('rpBtn').onclick=()=>{if(confirm('Saare products hata kar default products wapis laun?')){products=DEFP.map(p=>({...p}));saveP();renderList();toast('Default products wapis aa gaye ✓')}};
 
 /* ===== orders + truck ===== */
-const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+  const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
 let AO=[],aoTab='new';
 function truckBox(o){
   if(!aoAct(o))return '';const id=esc(o.id),g=Math.max(0,Math.min(95,Number(o.progress)||0));
@@ -284,7 +284,7 @@ $('aoList').addEventListener('change',async e=>{const r=e.target.closest('[data-
 $('aoNew').onclick=()=>{aoTab='new';renderAO()};$('aoDone').onclick=()=>{aoTab='done';renderAO()};$('aoRef').onclick=loadAO;
 
 /* ===== Supabase ===== */
-  const SB_URL='https://matrllghgnuzgwnvdfon.supabase.co',SB_KEY='sb_publishable_uYv3RZ8MpG6DoH-Bwa8W1A_39yw4Gxd',ADMIN_EMAIL='chand66001166@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
+  const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='sultanacosmeticspk@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
 const sbOn=()=>!!(SB_URL&&SB_KEY&&ADMIN_EMAIL);
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem('sultana_sb')||'null')}catch(e){}
 function saveSes(j){SES=j?{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}:null;try{SES?sessionStorage.setItem('sultana_sb',JSON.stringify(SES)):sessionStorage.removeItem('sultana_sb')}catch(e){}}
@@ -365,7 +365,7 @@ $('ugSave').onclick=async()=>{
   try{if(oldK&&oldK!==k&&STK[oldK]!=null)await setStock(oldK,null);await setStock(k,sv===''?null:sv)}catch(x){toast('Product save hua, magar stock save nahi hua')}
   ugClearForm();renderUG();$('ugSave').disabled=false;toast('Saved ✓');
 };
-function renderStock(){
+  function renderStock(){
   $('stList').innerHTML=products.map(p=>{const k=pkey(p);return `<div class="row"><img src="${esc(p.img||(p.imgs&&p.imgs[0])||'')}" alt=""><div class="in"><b>${esc(p.name)}</b><small>${esc(p.sub||'')}</small><div style="font-size:12px;font-weight:600;color:${stCol(k)}">${esc(stTxt(k))}</div></div><input type="number" min="0" inputmode="numeric" placeholder="Unlimited" value="${STK[k]==null?'':esc(STK[k])}" data-sk="${esc(k)}" style="width:96px;margin:0" aria-label="Stock"></div>`}).join('')||'<p class="mu" style="padding:14px 0">Koi product nahi.</p>';
 }
 $('stList').onchange=async e=>{const i=e.target.closest('[data-sk]');if(!i)return;try{await setStock(i.dataset.sk,i.value.trim()===''?null:i.value);toast('Stock saved ✓')}catch(x){toast('Stock save nahi hua - dobara try karo')}renderStock()};
