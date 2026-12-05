@@ -312,7 +312,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <script>
 const ADMIN_WA="923080078729";
 /* Supabase: fill these 3 values (same in admin.html) */
-const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='sultanacosmeticspk@gmail.com';
+const SB_URL='https://dcxkzufniyuzhcuxypgm.supabase.co',SB_KEY='sb_publishable_4n_IVQQaklv-CftlBP5G7g_BzPMUnvD',ADMIN_EMAIL='chand66001166@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const ph=t=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#f2f2f2"/><text x="300" y="360" font-family="Georgia,serif" font-size="54" fill="#111" text-anchor="middle" font-weight="700">Sultana's</text><text x="300" y="410" font-family="Arial" font-size="18" letter-spacing="7" fill="#f85606" text-anchor="middle">${esc(t)}</text></svg>`);
@@ -540,7 +540,7 @@ function applySettings(){
 }
 
 /* products */
-function renderChips(){
+  function renderChips(){
   const cs=['All',...new Set(products.map(p=>p.cat).filter(c=>c&&c!==UGC))];if(curCat!==UGC&&!cs.includes(curCat))curCat='All';
   $('chips').innerHTML=curCat===UGC?'':cs.map(c=>`<button class="chip ${c===curCat?'on':''}" data-cat="${esc(c)}">${esc(c.toUpperCase())}</button>`).join('');
 }
