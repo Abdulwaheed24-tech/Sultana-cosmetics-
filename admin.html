@@ -222,7 +222,7 @@ $('radius').onchange=e=>{T.radius=e.target.value;saveT()};
 $('thReset').onclick=()=>{if(confirm('Design default par wapis?')){T={...DEF};put('sultanaTheme',JSON.stringify(T));syncT();toast('Reset ✓')}};
 
 /* banners */
-const BDEF=[['UPTO 20% OFF','Desi Shampoo & Hair Oil','#2a0f0c','#6b1d1d'],['FREE DELIVERY','Combo Rs.2499 par','#1c1230','#4a2c6b'],['100% HERBAL','No Chemicals - Pure Natural','#142014','#3b5a37']];
+  const BDEF=[['UPTO 20% OFF','Desi Shampoo & Hair Oil','#2a0f0c','#6b1d1d'],['FREE DELIVERY','Combo Rs.2499 par','#1c1230','#4a2c6b'],['100% HERBAL','No Chemicals - Pure Natural','#142014','#3b5a37']];
 function initBanners(){
   $('bns').innerHTML=[1,2,3].map(i=>{const d=BDEF[i-1],im=store.get('bn'+i+'Img');return `<div class="bn pn"><h2>Banner ${i}</h2><input id="bt${i}" placeholder="Title" value="${esc(store.get('bn'+i+'Title',d[0]))}"><input id="bs${i}" placeholder="Sub title" value="${esc(store.get('bn'+i+'Sub',d[1]))}"><div class="g2"><div><label>Color 1</label><input type="color" id="b1${i}" value="${store.get('bn'+i+'C1',d[2])}"></div><div><label>Color 2</label><input type="color" id="b2${i}" value="${store.get('bn'+i+'C2',d[3])}"></div></div><label>Photo (optional)</label><input type="file" id="bf${i}" accept="image/*"><img id="bi${i}" alt="" style="${im?'':'display:none'}" src="${im?esc(im):''}"><button class="bt d s" data-rm="${i}" style="margin-top:8px">Photo hatao</button></div>`}).join('');
   [1,2,3].forEach(i=>{
@@ -234,7 +234,7 @@ function initBanners(){
 $('bns').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=b.dataset.rm;store.del('bn'+i+'Img');$('bi'+i).style.display='none';$('bi'+i).removeAttribute('src');toast('Photo hata di ✓')};
 
 /* content */
-  let revs=[];
+let revs=[];
 function initContent(){try{const v=JSON.parse(store.get('reviewImgs','[]'));revs=Array.isArray(v)?v:[]}catch(e){revs=[]}drawContent()}
 function drawContent(){const a=store.get('aboutImg');$('aboutT').innerHTML=a?`<div class="th"><img src="${esc(a)}" alt="" style="width:120px;height:120px"><button data-ab aria-label="Remove">✕</button></div>`:'';$('revT').innerHTML=revs.map((d,i)=>`<div class="th"><img src="${esc(d)}" alt=""><button data-rv="${i}" aria-label="Remove">✕</button></div>`).join('')}
 $('aboutF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(put('aboutImg',await uploadImg(await compress(f,1200,.78)))){drawContent();toast('Saved ✓')}}catch(x){toast('Photo load nahi hui')}e.target.value=''};
@@ -284,7 +284,7 @@ $('aoList').addEventListener('change',async e=>{const r=e.target.closest('[data-
 $('aoNew').onclick=()=>{aoTab='new';renderAO()};$('aoDone').onclick=()=>{aoTab='done';renderAO()};$('aoRef').onclick=loadAO;
 
 /* ===== Supabase ===== */
-const SB_URL='https://dcxkzufniyuzhcuxypgm.supabase.co',SB_KEY='sb_publishable_4n_IVQQaklv-CftlBP5G7g_BzPMUnvD',ADMIN_EMAIL='chand66001166@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
+  const SB_URL='https://nsylbwazglkrkjcixtdo.supabase.co',SB_KEY='sb_publishable_6ppHUr62aUXd3-Bolf2XiQ_9kJNwYQP',ADMIN_EMAIL='chand66001166@gmail.com';   // <-- yahan bharo (index.html me bhi wahi)
 const sbOn=()=>!!(SB_URL&&SB_KEY&&ADMIN_EMAIL);
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem('sultana_sb')||'null')}catch(e){}
 function saveSes(j){SES=j?{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}:null;try{SES?sessionStorage.setItem('sultana_sb',JSON.stringify(SES)):sessionStorage.removeItem('sultana_sb')}catch(e){}}
@@ -347,8 +347,8 @@ function renderUG(){
   const rows=products.map((p,i)=>({p,i})).filter(({p})=>p.cat===UG);
   $('ugCnt').textContent='Under Garments ('+rows.length+')';
   $('ugList').innerHTML=rows.map(({p,i})=>{const k=pkey(p);return `<div class="row"><img src="${esc(p.img||(p.imgs&&p.imgs[0])||'')}" alt=""><div class="in"><b>${esc(p.name)}</b><small>${esc(p.sub||'')}</small><div style="font-size:13px;color:var(--ac)">Rs.${esc(p.price)} ${num(p.oldPrice)>num(p.price)?'<s class="mu">Rs.'+esc(p.oldPrice)+'</s>':''}</div><div style="font-size:12px;font-weight:600;color:${stCol(k)}">${esc(stTxt(k))}</div></div><div class="acts"><button class="bt g s" data-ua="ed" data-i="${i}">Edit</button><button class="bt d s" data-ua="del" data-i="${i}">Delete</button></div></div>`}).join('')||'<p class="mu" style="padding:14px 0">Abhi koi under garment nahi. Upar se add karo.</p>';
-  }
-  function ugClearForm(){ugEdit=-1;['ugName','ugSub','ugPrice','ugOld','ugStock'].forEach(i=>$(i).value='');ugImgs=[];ugThumbs();$('ugTitle').textContent='Add Under Garment';$('ugSave').textContent='Add under garment'}
+}
+function ugClearForm(){ugEdit=-1;['ugName','ugSub','ugPrice','ugOld','ugStock'].forEach(i=>$(i).value='');ugImgs=[];ugThumbs();$('ugTitle').textContent='Add Under Garment';$('ugSave').textContent='Add under garment'}
 $('ugClear').onclick=ugClearForm;
 $('ugList').onclick=async e=>{const b=e.target.closest('[data-ua]');if(!b)return;const i=+b.dataset.i,p=products[i];if(!p)return;
   if(b.dataset.ua==='ed'){ugEdit=i;$('ugName').value=p.name||'';$('ugSub').value=p.sub||'';$('ugPrice').value=p.price||'';$('ugOld').value=num(p.oldPrice)>num(p.price)?p.oldPrice:'';const k=pkey(p);$('ugStock').value=STK[k]==null?'':STK[k];ugImgs=(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[])).slice();ugThumbs();$('ugTitle').textContent='Edit Under Garment';$('ugSave').textContent='Update under garment';scrollTo({top:0,behavior:'smooth'})}
