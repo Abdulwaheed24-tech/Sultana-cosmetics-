@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="7tJEoVAI6h-6NwQvXxi1OX2JaG-xU-jaOCJP_W-Oa3c" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sultana's Cosmetics - Natural Hair Care</title>
 <link rel="manifest" href="manifest.json">
@@ -243,14 +244,14 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 .tb-x{position:absolute;top:3px;right:4px;width:26px;height:26px;font-size:13px;color:var(--mut)}
 .rdw.sm{height:46px;margin:0 28px}.sm .rd{top:25px}.sm .nd{top:27.5px;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}.sm .lb{display:none}.sm .vn{top:-4px;width:50px;margin-left:-25px}
 /* top announcement strip (patti) */
-.tick{background:#ab3409;color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+  .tick{background:#ab3409;color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
 .tk{display:flex;flex:none;animation:tkRun 58s linear infinite}
 .tk span{flex:none;padding:0 28px;font-size:14px;font-weight:600;letter-spacing:.3px}
 @keyframes tkRun{to{transform:translateX(-50%)}}
 .ugb{background:var(--wine);color:#fff;text-align:center;padding:26px 16px;margin:0 0 22px}.ugb h3{font-family:var(--hf);font-size:30px;font-weight:600;letter-spacing:1px}.ugb p{font-size:13px;margin-top:6px;letter-spacing:.5px}.ugb small{display:block;margin-top:6px;font-size:12px;opacity:.85}
 </style></head>
 <body>
-  <div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span></div></div>
+<div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span></div></div>
 <header>
 <button class="ib" id="menuBtn" aria-label="Menu">☰</button>
 <div class="logo" id="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><b>Sultana's</b><small>COSMETICS</small></div>
@@ -311,7 +312,7 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <script>
 const ADMIN_WA="923080078729";
 /* Supabase: fill these 3 values (same in admin.html) */
-const SB_URL='https://gieenkqtwvljkwjbrehm.supabase.co',SB_KEY='sb_publishable_eSVKcLTwln8EQHtmu3Dd8A_RPr1TLpH',ADMIN_EMAIL='sultanacosmeticspk@gmail.com';
+const SB_URL='https://mzgduxbfvzeyahjdmwrl.supabase.co',SB_KEY='sb_publishable_pduPuwhArVHEgcTEStBPdQ_yKo5dec2',ADMIN_EMAIL='hsamama023@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const ph=t=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="600" height="750" fill="#f2f2f2"/><text x="300" y="360" font-family="Georgia,serif" font-size="54" fill="#111" text-anchor="middle" font-weight="700">Sultana's</text><text x="300" y="410" font-family="Arial" font-size="18" letter-spacing="7" fill="#f85606" text-anchor="middle">${esc(t)}</text></svg>`);
@@ -413,7 +414,7 @@ $('tNew').onclick=()=>{oTab='new';renderOrders()};$('tDone').onclick=()=>{oTab='
 $('oRef').onclick=loadOrders;$('oLock').onclick=()=>{oLockUI();$('ordPw').focus()};
 
 /* customer: my orders tracking */
-  const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+const NEXT={new:'confirmed',confirmed:'shipped',shipped:'delivered'},STEPS=['new','confirmed','shipped','delivered'],SLBL={new:'Pending',confirmed:'Confirmed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
 const MYK='sultana_my_orders';
 const myOrders=()=>{try{const v=JSON.parse(localStorage.getItem(MYK)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
 function pruneMy(rows){const keep=myOrders().filter(o=>{const r=rows.find(x=>x.id===o.id);return !(r&&r.status==='delivered')}).slice(0,3);try{localStorage.setItem(MYK,JSON.stringify(keep))}catch(e){}return keep}
@@ -494,7 +495,7 @@ $('rvSend').onclick=async()=>{
 flushPending();
 
 /* theme */
-const HEX=/^#[0-9a-f]{6}$/i;
+  const HEX=/^#[0-9a-f]{6}$/i;
 const THEME_DEF={paper:'#ffffff',ivory:'#f5f5f5',txt:'#111111',ink:'#111111',onink:'#ffffff',gold:'#f85606',wine:'#f85606',foot:'#000000',neon:false,neonColor:'#ff2bd6',glow:60,anim:'soft',heading:'Cormorant Garamond',radius:'sharp'};
 const FONTS={'Cormorant Garamond':'Cormorant+Garamond:wght@500;600;700','Playfair Display':'Playfair+Display:wght@600;700','Bodoni Moda':'Bodoni+Moda:wght@500;600;700','Marcellus':'Marcellus','Jost':'Jost:wght@500;600'};
 function getTheme(){let t={};try{t=JSON.parse(store.get('sultanaTheme','{}'))||{}}catch(e){}return {...THEME_DEF,...t}}
@@ -539,7 +540,7 @@ function applySettings(){
 }
 
 /* products */
-  function renderChips(){
+function renderChips(){
   const cs=['All',...new Set(products.map(p=>p.cat).filter(c=>c&&c!==UGC))];if(curCat!==UGC&&!cs.includes(curCat))curCat='All';
   $('chips').innerHTML=curCat===UGC?'':cs.map(c=>`<button class="chip ${c===curCat?'on':''}" data-cat="${esc(c)}">${esc(c.toUpperCase())}</button>`).join('');
 }
@@ -564,7 +565,7 @@ $('mAdd').onclick=()=>{if(cur!==null){addToCart(products[cur],$('mAdd'));closeAl
 $('mBuy').onclick=()=>{if(cur===null)return;cart=[{...products[cur],qty:1}];saveCart();closeAll();openCart()};
 
 /* cart */
-function addToCart(p,el){const ex=cart.find(c=>c.name===p.name&&c.sub===p.sub),st=stockOf(p);if(st===0){toast('Out of Stock');return}if(st!==null&&(ex?ex.qty||1:0)+1>st){toast('Sirf '+st+' available hain');return}if(ex)ex.qty=(ex.qty||1)+1;else cart.push({...p,qty:1});saveCart();renderCart();toast('Added to bag');flyToCart(el)}
+  function addToCart(p,el){const ex=cart.find(c=>c.name===p.name&&c.sub===p.sub),st=stockOf(p);if(st===0){toast('Out of Stock');return}if(st!==null&&(ex?ex.qty||1:0)+1>st){toast('Sirf '+st+' available hain');return}if(ex)ex.qty=(ex.qty||1)+1;else cart.push({...p,qty:1});saveCart();renderCart();toast('Added to bag');flyToCart(el)}
 function renderCart(){
   const t=cart.reduce((s,c)=>s+(c.qty||1),0);$('cartCount').textContent=t;$('cc2').textContent=t;
   $('cItems').innerHTML=cart.map((c,i)=>`<div class="cr"><img src="${esc(imgOf(c))}" alt=""><div style="flex:1"><div style="font-size:14px;font-weight:500">${esc(c.name)}</div><div style="font-size:11px;color:var(--mut)">${esc(c.sub||'')}</div><div style="font-size:13px;color:var(--wine);margin-top:2px">Rs.${fmt(num(c.price))} × ${c.qty||1}</div><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><button class="qb" data-a="d" data-i="${i}" aria-label="Less">−</button><span>${c.qty||1}</span><button class="qb" data-a="u" data-i="${i}" aria-label="More">+</button><button class="rm" data-a="r" data-i="${i}">Remove</button></div></div></div>`).join('')||'<p style="color:#999;font-size:14px;margin-top:10px">Your bag is empty</p>';
@@ -634,7 +635,7 @@ function flyToCart(el){
 }
 
 /* FAQ */
-  const faqs=[["How long does delivery take?","Delivery takes 3–5 working days all over Pakistan."],["How can I request a return or exchange?","Message us on WhatsApp within 7 days of delivery with your order details and we will arrange it."],["How often should I use your products?","Shampoo 2–3 times a week. Hair oil 1–2 times a week, left on for at least an hour before washing."],["Is my personal information secure?","Yes. Your details are used only to deliver your order and are never shared."],["What if my order arrives damaged?","Send us a photo on WhatsApp within 24 hours and we will replace it."]];
+   const faqs=[["How long does delivery take?","Delivery takes 3–5 working days all over Pakistan."],["How can I request a return or exchange?","Message us on WhatsApp within 7 days of delivery with your order details and we will arrange it."],["How often should I use your products?","Shampoo 2–3 times a week. Hair oil 1–2 times a week, left on for at least an hour before washing."],["Is my personal information secure?","Yes. Your details are used only to deliver your order and are never shared."],["What if my order arrives damaged?","Send us a photo on WhatsApp within 24 hours and we will replace it."]];
 $('faq').innerHTML=faqs.map(([a,b])=>`<div class="fq"><button aria-expanded="false"><span>${esc(a)}</span><i>+</i></button><div class="a"><p>${esc(b)}</p></div></div>`).join('');
 $('faq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 
