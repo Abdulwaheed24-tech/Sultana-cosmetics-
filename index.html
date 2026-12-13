@@ -279,6 +279,35 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 .tk span{flex:none;padding:0 28px;font-size:14px;font-weight:600;letter-spacing:.3px}
 @keyframes tkRun{to{transform:translateX(-50%)}}
 .ugb{background:var(--wine);color:#fff;text-align:center;padding:26px 16px;margin:0 0 22px}.ugb h3{font-family:var(--hf);font-size:30px;font-weight:600;letter-spacing:1px}.ugb p{font-size:13px;margin-top:6px;letter-spacing:.5px}.ugb small{display:block;margin-top:6px;font-size:12px;opacity:.85}
+
+/* hero banners: no text */
+.sl .txt,.sl::after{display:none}
+/* free delivery */
+.dcx{background:#111;color:#fff;margin-top:0;padding:26px 18px;position:relative;overflow:hidden;text-align:center}
+.dcx::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0,rgba(248,86,6,.35),transparent 55%),radial-gradient(circle at 90% 100%,rgba(248,86,6,.25),transparent 50%)}
+.dcx-in{position:relative;max-width:760px;margin:auto}
+.dcx-badge{display:inline-block;background:var(--gold);color:#fff;font-size:11px;letter-spacing:3px;font-weight:600;padding:6px 14px;animation:dcPulse 1.8s ease-in-out infinite}
+.dcx h2{font-size:34px;font-weight:700;line-height:1.1;margin-top:14px}
+.dcx h2 b{background:linear-gradient(90deg,var(--gold) 30%,#fff 50%,var(--gold) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dcShine 2.6s linear infinite}
+.dcx p{margin-top:8px;font-size:14px;opacity:.85;letter-spacing:.4px}
+.dcx-road{position:relative;height:58px;margin-top:18px;overflow:hidden}
+.dcx-road::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 18px,transparent 18px 36px);animation:dcRoad .8s linear infinite}
+.dcx-truck{position:absolute;bottom:10px;left:0;font-size:36px;line-height:1;animation:dcDrive 6s linear infinite}
+.dcx-truck span{display:inline-block;animation:dcBob .5s ease-in-out infinite alternate;transform:scaleX(-1)}
+.dcx-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.dcx-tags i{font-style:normal;font-size:12px;border:1px solid rgba(255,255,255,.35);padding:6px 14px;letter-spacing:1px;animation:dcUp .7s both}
+.dcx-tags i:nth-child(2){animation-delay:.15s}.dcx-tags i:nth-child(3){animation-delay:.3s}
+@keyframes dcPulse{50%{transform:scale(1.07);box-shadow:0 0 0 8px rgba(248,86,6,.18)}}
+@keyframes dcShine{to{background-position:-220% 0}}
+@keyframes dcRoad{to{background-position:-36px 0}}
+@keyframes dcDrive{0%{transform:translateX(-60px)}100%{transform:translateX(calc(100vw + 20px))}}
+@keyframes dcBob{to{transform:scaleX(-1) translateY(-2px)}}
+@keyframes dcUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(min-width:800px){.dcx h2{font-size:48px}.dcx{padding:38px 18px}}
+.dcb{display:flex;gap:12px;align-items:center;background:#111;color:#fff;border-left:4px solid var(--gold);padding:12px 14px;margin:12px 0;animation:dcUp .5s both}
+.dcb-i{font-size:26px;animation:dcWig 1.2s ease-in-out infinite}
+.dcb b{display:block;font-size:15px;color:var(--gold);letter-spacing:.5px}.dcb small{font-size:12px;opacity:.85}
+@keyframes dcWig{50%{transform:translateX(4px)}}
 </style></head>
 <body>
 <div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span><span>🌿 7 Days Refund &amp; Exchange Policy</span><span>🚚 Delivery Within 3–5 Working Days</span><span>🌱 100% Organic Products</span></div></div>
@@ -289,10 +318,11 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 </header>
 <section class="hero" id="hero"><div class="track" id="track">
 <div class="sl" style="--bg:linear-gradient(135deg,#000000,#f85606)"><img id="bn1ImgView" alt=""><div class="txt"><h2 id="bn1TitleView">Up to 20% Off</h2><p id="bn1SubView">Desi Shampoo & Hair Oil</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
-<div class="sl" style="--bg:linear-gradient(135deg,#111111,#b83c00)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Fast Delivery</h2><p id="bn2SubView">Rs.200 delivery - 3 to 5 working days</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
+<div class="sl" style="--bg:linear-gradient(135deg,#111111,#b83c00)"><img id="bn2ImgView" alt=""><div class="txt"><h2 id="bn2TitleView">Fast Delivery</h2><p id="bn2SubView">Rs.250 delivery - 3 to 5 working days</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 <div class="sl" style="--bg:linear-gradient(135deg,#000000,#3a1a0a)"><img id="bn3ImgView" alt=""><div class="txt"><h2 id="bn3TitleView">100% Herbal</h2><p id="bn3SubView">No chemicals. Pure and natural.</p><a class="cta" href="#shop">SHOP NOW</a></div></div>
 </div><div class="dots" id="dots"></div></section>
 
+<section class="dcx" id="dcx"><div class="dcx-in"><span class="dcx-badge">LIMITED OFFER</span><h2><b>Free Delivery</b> on Shampoo Orders</h2><p>Order Shampoo or Shampoo + Oil and we cover the delivery charges. You only pay for the products.</p><div class="dcx-road" aria-hidden="true"><div class="dcx-truck"><span>🚚</span></div></div><div class="dcx-tags"><i>✓ DC FREE</i><i>✓ 3-5 DAYS</i><i>✓ 7 DAYS REFUND</i></div></div></section>
 <section class="sec" id="shop"><h2>Our Collection</h2><div class="rule"></div><p class="lead">Natural care for strong, healthy, silky hair.</p>
 <div id="ugBan"></div><div class="chips" id="chips"></div><div class="sortw"><div class="xsort" id="xsort"><button type="button" class="xs-b" id="xsB" aria-haspopup="listbox" aria-expanded="false"><span>Sort:</span><b id="xsV">Default</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="xs-m" id="xsM" role="listbox" aria-label="Sort products"><li role="option" data-v="" class="on">Default</li><li role="option" data-v="lo">Price: Low to High</li><li role="option" data-v="hi">Price: High to Low</li><li role="option" data-v="sold">Best Selling</li></ul></div></div><div class="grid" id="grid"></div></section>
 
@@ -325,10 +355,10 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <a href="#" data-cat="All">Home</a><a href="#" data-cat="Shampoo">Shampoo</a><a href="#" data-cat="Hair Oil">Hair Oil</a><a href="#" data-cat="Shower Gel">Shower Gel</a><a href="#" data-cat="Combo">Combo</a><a href="#" data-cat="Under Garments">Under Garments</a><a href="#" id="mMy">📦 My Orders</a><a href="#" id="mApp">📲 Download App</a><a href="#" id="mContact">Contact</a><a href="#" id="mOrders" style="font-size:18px;color:var(--mut)">🔒 Orders</a></aside>
 <div id="srch"><input id="sIn" type="search" placeholder="Search products" autocomplete="off" aria-label="Search"></div>
 <aside class="pan" id="cartP" aria-label="Bag"><button class="xb" id="cartX" aria-label="Close bag">✕</button>
-<h3 class="s" style="font-size:26px">Your Bag (<span id="cc2">0</span>)</h3><div id="cItems" style="margin-top:10px"></div><div id="cTot" style="margin:12px 0"></div>
+<h3 class="s" style="font-size:26px">Your Bag (<span id="cc2">0</span>)</h3><div id="cItems" style="margin-top:10px"></div><div id="dcBan"></div><div id="cTot" style="margin:12px 0"></div>
 <div class="form"><h4>DELIVERY DETAILS</h4>
-<div class="dlb">DELIVERY CITY</div><div class="dlv" id="dlv" role="radiogroup" aria-label="Delivery city"><button type="button" class="dopt" data-v="Gujranwala" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Gujranwala</b><small>Same city delivery</small><em class="dbd">Rs.200</em></button><button type="button" class="dopt" data-v="Other" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><b>Other Cities</b><small>All over Pakistan</small><em class="dbd">Rs.200</em></button></div><select id="cc" class="vh" aria-label="City" tabindex="-1"></select>
-<input id="cn" placeholder="Aapka Naam" autocomplete="name"><input id="cp" type="tel" inputmode="tel" placeholder="WhatsApp 03xxxxxxxxx" autocomplete="tel"><input id="ca" placeholder="Full Address - City, Area" autocomplete="street-address"></div>
+<div class="dlb">DELIVERY CITY</div><div class="dlv" id="dlv" role="radiogroup" aria-label="Delivery city"><button type="button" class="dopt" data-v="Gujranwala" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Gujranwala</b><small>Same city delivery</small><em class="dbd">Rs.250</em></button><button type="button" class="dopt" data-v="Other" role="radio" aria-checked="false"><i class="dck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></i><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><b>Other Cities</b><small>All over Pakistan</small><em class="dbd">Rs.250</em></button></div><select id="cc" class="vh" aria-label="City" tabindex="-1"></select>
+<input id="cn" placeholder="Your Name" autocomplete="name"><input id="cp" type="tel" inputmode="tel" placeholder="WhatsApp 03xxxxxxxxx" autocomplete="tel"><input id="ca" placeholder="Full Address - City, Area" autocomplete="street-address"></div>
 <div id="err" role="alert"></div><button class="ok" id="chk">CONFIRM ORDER ON WHATSAPP</button>
 </aside>
 <aside class="pan" id="ordP" aria-label="Orders"><button class="xb" id="ordX" aria-label="Close">✕</button>
@@ -349,12 +379,12 @@ body[data-anim="off"] .trk *{transition:none!important;animation:none!important}
 <h4>REFUND &amp; EXCHANGE</h4>
 <ul><li>After we receive and check the product, we will send a replacement or refund your money within 5-7 working days.</li><li>If the mistake is ours (wrong or damaged item), we pay the return delivery.</li><li>In other cases, delivery charges are not refundable.</li></ul>
 <h4>DELIVERY</h4>
-<p>Delivery takes 3-5 working days. Delivery charges are Rs.200.</p>
+<p>Delivery takes 3-5 working days. Delivery charges are Rs.250. Delivery is free on orders that include Shampoo.</p>
 <h4>CONTACT</h4>
 <p>WhatsApp / Phone: 03080078729<br>Email: Sultanacosmeticspk@gmail.com</p>
 </aside>
 <aside class="pan" id="myP" aria-label="My Orders"><button class="xb" id="myX" aria-label="Close">✕</button><h3 class="s" style="font-size:26px">My Orders</h3><div style="margin:12px 0"><button class="chip" id="myRef">↻ REFRESH</button> <button class="chip" id="myApp">📲 DOWNLOAD APP</button></div><div id="myList"></div></aside>
-<div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div id="mGal"><button type="button" class="gp" aria-label="Previous photo">❮</button><button type="button" class="gn" aria-label="Next photo">❯</button><div class="gd" id="mGd"></div></div><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="low" id="mLow"></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">ADD TO BAG</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">BUY NOW</button></div><div class="rvw" id="rvw"><h4>Reviews</h4><div id="rvList"></div><div class="rvf"><input id="rvName" placeholder="Aapka Naam" maxlength="40" autocomplete="name"><div class="stars" id="rvStars" aria-label="Rating"><button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button></div><textarea id="rvText" rows="3" maxlength="400" placeholder="Apna review likho"></textarea><div id="rvErr" role="alert" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="rvSend">SUBMIT REVIEW</button></div></div></div></div></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div id="mGal"><button type="button" class="gp" aria-label="Previous photo">❮</button><button type="button" class="gn" aria-label="Next photo">❯</button><div class="gd" id="mGd"></div></div><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="low" id="mLow"></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">ADD TO BAG</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">BUY NOW</button></div><div class="rvw" id="rvw"><h4>Reviews</h4><div id="rvList"></div><div class="rvf"><input id="rvName" placeholder="Your Name" maxlength="40" autocomplete="name"><div class="stars" id="rvStars" aria-label="Rating"><button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button></div><textarea id="rvText" rows="3" maxlength="400" placeholder="Apna review likho"></textarea><div id="rvErr" role="alert" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="rvSend">SUBMIT REVIEW</button></div></div></div></div></div>
 <div id="toast" role="status"></div>
 <div id="trkBox" role="button" tabindex="0" aria-label="Track your order"></div>
 <button id="cbar" type="button" aria-label="View bag"><span id="cbT"></span><span id="cbP"></span></button>
@@ -400,12 +430,14 @@ function loadProducts(){products=(readJSON('sultanaProducts',null)||defaultProdu
 let cart=readJSON('sultana_cart',[]).filter(c=>c&&c.name),cur=null,curCat='All',q='',sortM='';
 const saveCart=()=>store.set('sultana_cart',JSON.stringify(cart));
 const total=()=>cart.reduce((s,c)=>s+num(c.price)*(c.qty||1),0);
-const FREE_CITY='Gujranwala',DELIVERY_FEE=200;
+const FREE_CITY='Gujranwala',DELIVERY_FEE=250;
 $('cc').innerHTML=`<option value="">City select karo</option><option value="${FREE_CITY}">${FREE_CITY} - Rs.${DELIVERY_FEE} Delivery</option><option value="Other">Other Cities - Rs.${DELIVERY_FEE} Delivery</option>`;
-const delivery=()=>{const c=$('cc').value;return c===''?null:DELIVERY_FEE};
+const hasFree=()=>cart.some(c=>/shampoo/i.test((c.cat||'')+' '+(c.name||'')));
+const delivery=()=>{const c=$('cc').value;return c===''?null:(hasFree()?0:DELIVERY_FEE)};
 $('cc').onchange=()=>{$('cc').classList.remove('err');renderCart()};
 function syncDlv(){const v=$('cc').value;document.querySelectorAll('#dlv .dopt').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
 document.querySelectorAll('#dlv .dbd').forEach(x=>x.textContent='Rs.'+DELIVERY_FEE);
+const syncDbd=()=>document.querySelectorAll('#dlv .dbd').forEach(x=>x.textContent=hasFree()?'FREE':'Rs.'+DELIVERY_FEE);
 $('dlv').onclick=e=>{const b=e.target.closest('.dopt');if(!b)return;$('cc').value=b.dataset.v;$('dlv').classList.remove('err');if($('err').textContent.startsWith('City'))$('err').textContent='';renderCart()};
 
 const ov=$('ov');
@@ -623,7 +655,7 @@ $('mBuy').onclick=()=>{if(cur===null)return;cart=[{...products[cur],qty:1}];save
 function renderCart(){
   const t=cart.reduce((s,c)=>s+(c.qty||1),0);$('cartCount').textContent=t;$('cc2').textContent=t;
   $('cItems').innerHTML=cart.map((c,i)=>`<div class="cr"><img src="${esc(imgOf(c))}" alt=""><div style="flex:1"><div style="font-size:14px;font-weight:500">${esc(c.name)}</div><div style="font-size:11px;color:var(--mut)">${esc(c.sub||'')}</div><div style="font-size:13px;color:var(--wine);margin-top:2px">Rs.${fmt(num(c.price))} × ${c.qty||1}</div><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><button class="qb" data-a="d" data-i="${i}" aria-label="Less">−</button><span>${c.qty||1}</span><button class="qb" data-a="u" data-i="${i}" aria-label="More">+</button><button class="rm" data-a="r" data-i="${i}">Remove</button></div></div></div>`).join('')||'<p style="color:#999;font-size:14px;margin-top:10px">Your bag is empty</p>';
-  syncDlv();const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'City select karo':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
+  syncDlv();syncDbd();$('dcBan').innerHTML=hasFree()?'<div class="dcb"><span class="dcb-i">🚚</span><div><b>Delivery FREE!</b><small>No delivery charges on orders with Shampoo.</small></div></div>':'';const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'City select karo':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
   updBar();
   }
   $('cItems').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='u'){const st=stockOf(cart[i]);if(st!==null&&(cart[i].qty||1)+1>st){toast('Sirf '+st+' available hain');return}cart[i].qty=(cart[i].qty||1)+1}else if(a==='d'){cart[i].qty=(cart[i].qty||1)-1;if(cart[i].qty<=0)cart.splice(i,1)}else cart.splice(i,1);saveCart();renderCart()};
