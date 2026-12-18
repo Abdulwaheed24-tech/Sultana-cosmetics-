@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://sultana-cosmetic.vercel.app/sitemap.xml
+Sitemap: https://sultanacosmetic.pk/sitemap.xml
