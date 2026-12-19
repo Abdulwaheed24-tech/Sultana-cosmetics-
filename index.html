@@ -270,9 +270,9 @@ body.neon .van{filter:drop-shadow(0 0 calc(var(--g)*.5) var(--neon))}
 /* order on the way: cute van scene */
 #vanO{position:fixed;inset:0;z-index:500;display:none;overflow:hidden;color:#fff}
 #vanO.show{display:block}
-.v-bg{position:absolute;inset:0;background:linear-gradient(180deg,#0b0705 0%,#1c0d06 55%,#2e1307 100%);animation:vFade .6s both}
-.v-moon{position:absolute;left:50%;top:50%;width:92vmin;height:92vmin;margin:-46vmin 0 0 -46vmin;border-radius:50%;background:radial-gradient(circle,rgba(248,86,6,.30) 0%,rgba(248,86,6,.08) 45%,transparent 68%);animation:vBreath 5s ease-in-out infinite}
-.v-st{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd9bf;opacity:.2;animation:vTw 3s ease-in-out infinite}
+.v-bg{position:absolute;inset:0;background:linear-gradient(180deg,#12061a 0%,#1d0a28 55%,#2f1140 100%);animation:vFade .6s both}
+.v-moon{position:absolute;left:50%;top:50%;width:92vmin;height:92vmin;margin:-46vmin 0 0 -46vmin;border-radius:50%;background:radial-gradient(circle,rgba(176,110,200,.30) 0%,rgba(176,110,200,.08) 45%,transparent 68%);animation:vBreath 5s ease-in-out infinite}
+.v-st{position:absolute;width:3px;height:3px;border-radius:50%;background:#ecd9f5;opacity:.2;animation:vTw 3s ease-in-out infinite}
 .v-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px;z-index:3;background:rgba(0,0,0,.35)}
 .v-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 20px;overflow-y:auto}
 .v-top{text-align:center;max-width:440px}
@@ -281,14 +281,14 @@ body.neon .van{filter:drop-shadow(0 0 calc(var(--g)*.5) var(--neon))}
 .v-t1{font-family:var(--hf);font-size:32px;font-weight:600;line-height:1.1;opacity:0;animation:vUp .8s .45s both}
 .v-t2{margin-top:10px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.78);opacity:0;animation:vUp .8s .8s both}
 .v-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;opacity:0;animation:vUp .8s 1.2s both}
-.v-chips span{padding:7px 14px;border:1px solid rgba(248,86,6,.7);border-radius:999px;font-size:11px;letter-spacing:1.6px;color:#ffb48a}
+.v-chips span{padding:7px 14px;border:1px solid rgba(176,110,200,.7);border-radius:999px;font-size:11px;letter-spacing:1.6px;color:#e3c37e}
 .v-scene{position:relative;flex:none;width:100vw;height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .v-cl{position:absolute;top:10px;left:-30vw;width:90px;height:24px;border-radius:30px;background:rgba(255,255,255,.045);animation:vCloud 40s linear infinite}.v-cl.c2{top:36px;width:64px;height:18px;animation-duration:62s;animation-delay:-24s}
 .v-hl{position:absolute;left:0;right:0;bottom:34px;background-repeat:repeat-x}
 .v-hl.h1{height:90px;background-size:300px 90px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='90'%3E%3Cpath fill='%23241008' d='M0 90V52C50 20 100 22 150 50S250 78 300 52V90z'/%3E%3C/svg%3E");animation:vHills 36s linear infinite}
 .v-hl.h2{height:62px;opacity:.9;background-size:300px 62px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='62'%3E%3Cpath fill='%23160a04' d='M0 62V34C60 12 110 14 170 34S260 46 300 34V62z'/%3E%3C/svg%3E");animation:vHills 18s linear infinite}
 .v-lamps{position:absolute;left:0;right:0;bottom:34px;height:80px;background-repeat:repeat-x;background-size:240px 80px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80'%3E%3Crect x='58' y='26' width='4' height='54' fill='%23442715'/%3E%3Cpath d='M60 28q14-8 26-1' stroke='%23442715' stroke-width='3' fill='none'/%3E%3Ccircle cx='86' cy='29' r='14' fill='%23ffb070' opacity='.18'/%3E%3Ccircle cx='86' cy='29' r='4.5' fill='%23ffd9a8'/%3E%3C/svg%3E");animation:vLamp 2.4s linear infinite}
-.v-road{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#1b1109,#0a0604);border-top:1px solid rgba(248,86,6,.35)}
+.v-road{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#1f0c29,#0d0512);border-top:1px solid rgba(176,110,200,.35)}
 .v-road i{position:absolute;left:0;right:0;top:15px;height:3px;opacity:.85;background:repeating-linear-gradient(90deg,var(--gold) 0 24px,transparent 24px 56px);animation:vRoad .35s linear infinite}
 .v-van{position:absolute;left:50%;bottom:22px;width:min(62vw,250px);margin-left:calc(min(62vw,250px) / -2);animation:vIn 1.5s cubic-bezier(.2,.8,.25,1) both}
 .v-body{transform-origin:50% 100%;animation:vTilt 1.6s ease-out both,vBob .5s ease-in-out 1.6s infinite alternate}
@@ -304,6 +304,8 @@ body.neon .van{filter:drop-shadow(0 0 calc(var(--g)*.5) var(--neon))}
 .v-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;animation:vUp .8s 1.9s both}
 .v-act button{padding:13px 24px;font-size:12px;letter-spacing:2px;border:1px solid var(--gold);color:#fff;border-radius:999px}.v-act .p{background:var(--gold);color:#111;font-weight:700}
 #vanO.vs .v-scene{display:none}#vanO.vs *{animation:none!important}#vanO.vs .v-t1,#vanO.vs .v-t2,#vanO.vs .v-chips,#vanO.vs .v-act{opacity:1}#vanO.vs .v-badge path{stroke-dashoffset:0}
+
+.v-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.v-wrap{z-index:2}
 @keyframes vFade{from{opacity:0}to{opacity:1}}@keyframes vUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes vDraw{to{stroke-dashoffset:0}}
 @keyframes vIn{0%{transform:translateX(-120vw)}78%{transform:translateX(10px)}100%{transform:none}}
 @keyframes vTilt{0%{transform:rotate(2.5deg)}60%{transform:rotate(-2deg)}100%{transform:none}}
@@ -439,7 +441,8 @@ body:not([data-anim="off"]) #cartP.open .pdb:nth-of-type(1){animation-delay:.1s}
 body:not([data-anim="off"]) .pmx.pmok .pdb{animation:pmUl .6s cubic-bezier(.2,.8,.2,1)}
 
 /* ===== Sultana's redesign: plum, brass, keyline frames ===== */
-:root{--gold-lt:#e3c37e;--deep:color-mix(in srgb,var(--ink) 80%,#000)}
+:root{--gold-lt:#e3c37e;--deep:#1b0a22}
+@supports (color:color-mix(in srgb,red,blue)){:root{--deep:color-mix(in srgb,var(--ink) 80%,#000)}}
 body{line-height:1.55;-webkit-font-smoothing:antialiased}
 h2,h3.s{letter-spacing:-.01em}
 
@@ -469,7 +472,16 @@ header{background:var(--paper);backdrop-filter:none;padding:8px 14px;border-bott
 .dcx h2{font-size:clamp(28px,6vw,38px);font-weight:600}
 .dcx h2 b{font-family:inherit;background:none;-webkit-text-fill-color:currentColor;color:inherit;animation:none;font-weight:inherit}
 .dcx p{opacity:1;color:var(--mut);max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.6}
-.dcx-road{display:none}
+.dcx-road{display:block;position:relative;height:88px;margin:20px 0 18px;width:100vw;max-width:none;left:50%;margin-left:-50vw;overflow:hidden}
+.dcx-road::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#1f0c29,#0d0512);border-top:1px solid rgba(176,110,200,.35)}
+.dcx-road::after{content:"";position:absolute;left:0;right:0;bottom:0;top:auto;height:3px;margin-bottom:15px;opacity:.85;background:repeating-linear-gradient(90deg,#e3c37e 0 24px,transparent 24px 56px);animation:vRoad .35s linear infinite}
+.dcx-truck{position:absolute;bottom:10px;left:calc(50% - 52px);width:104px;font-size:0;animation:dcRide 7s linear infinite}
+.dcx-truck .van{width:100%;display:block;overflow:visible;animation:dcBob2 .45s ease-in-out infinite alternate}
+.dcx-truck .wh{transform-box:fill-box;transform-origin:center;animation:vSpin .55s linear infinite}
+.dcx-truck .beam{opacity:.3}
+@keyframes dcRoad2{to{background-position:-48px 0}}
+@keyframes dcBob2{to{transform:translateY(-1px)}}
+@keyframes dcRide{from{left:-130px}to{left:100%}}
 .dcx-tags{margin-top:16px}
 .dcx-tags i{animation:none;border:1px solid var(--line);border-radius:999px;color:var(--txt);letter-spacing:0;font-size:13px;background:var(--paper)}
 
@@ -931,9 +943,9 @@ if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 se
 /* ===== van animations ===== */
 const reduceMo=()=>document.body.dataset.anim==='off'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function vanSVG(pk){
-  const box='<g class="pc pc1"><rect x="26" y="4" width="24" height="20" rx="3" fill="#161616" stroke="#f85606" stroke-width="1.4"/><rect x="35.5" y="4" width="5" height="20" fill="#f85606"/></g><g class="pc pc2"><rect x="56" y="9" width="20" height="16" rx="3" fill="#fff4e6"/><rect x="64.5" y="9" width="4" height="16" fill="#f85606"/></g>';
+  const box='<g class="pc pc1"><rect x="26" y="4" width="24" height="20" rx="3" fill="#161616" stroke="#8e2a63" stroke-width="1.4"/><rect x="35.5" y="4" width="5" height="20" fill="#8e2a63"/></g><g class="pc pc2"><rect x="56" y="9" width="20" height="16" rx="3" fill="#fff4e6"/><rect x="64.5" y="9" width="4" height="16" fill="#8e2a63"/></g>';
   const wheel=x=>`<g transform="translate(${x} 98)"><g class="wh"><circle r="14" fill="#161616"/><circle r="8.5" fill="#d8d8d8"/><circle r="3.4" class="g"/><path d="M0-8.5V8.5M-8.5 0H8.5" stroke="#9b9b9b" stroke-width="1.4"/></g></g>`;
-  return `<svg class="van" viewBox="0 0 200 118" aria-hidden="true">${pk?box:''}<ellipse cx="100" cy="115" rx="84" ry="3.5" fill="#000" opacity=".3"/><path class="beam" d="M186 76l44-11v30l-44-8z" fill="#ffe7a3"/><rect class="g" x="8" y="20" width="118" height="70" rx="16"/><rect x="8" y="20" width="118" height="20" rx="14" fill="#fff" opacity=".14"/><rect x="8" y="60" width="118" height="5" fill="#000" opacity=".16"/><rect x="28" y="38" width="80" height="24" rx="12" fill="#fff"/><path transform="translate(-9 0)" d="M42 50.5c0-3 2.5-4.6 4.5-3 1.1.9 1.5 1.6 1.5 1.6s.4-.7 1.5-1.6c2-1.6 4.5 0 4.5 3 0 3.2-4.7 6-6 7-1.3-1-6-3.8-6-7z" fill="#f85606"/><text x="74" y="55.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#161616">Sultana's</text><path class="gd" d="M126 34h30q10 0 15 8l14 22q3 5 3 10v16h-62z"/><path d="M133 41h22q6 0 9 5l9 15h-40z" fill="#fff4e6"/><circle class="eye" cx="145" cy="51" r="2.8" fill="#1b1b1b"/><circle class="eye" cx="158" cy="51" r="2.8" fill="#1b1b1b"/><path d="M147 56.5q5.2 4.4 10.4 0" stroke="#1b1b1b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="139.5" cy="56.5" r="2.6" fill="#ff9d7a" opacity=".6"/><circle cx="164.5" cy="56.5" r="2.6" fill="#ff9d7a" opacity=".6"/><path d="M150 64v24" stroke="#000" opacity=".15" fill="none"/><rect x="152" y="70" width="7" height="2.4" rx="1.2" fill="#161616" opacity=".5"/><ellipse cx="182" cy="76" rx="3.6" ry="5" fill="#ffe7a3"/><rect x="172" y="86" width="18" height="6" rx="3" fill="#161616"/><rect x="6" y="62" width="4" height="11" rx="2" fill="#ff4d4d"/><rect x="8" y="89" width="180" height="4.5" rx="2.2" fill="#161616"/><path d="M24 90a16 16 0 0 1 32 0zM130 90a16 16 0 0 1 32 0z" fill="#161616"/>${wheel(40)}${wheel(146)}</svg>`;
+  return `<svg class="van" viewBox="0 0 200 118" aria-hidden="true">${pk?box:''}<ellipse cx="100" cy="115" rx="84" ry="3.5" fill="#000" opacity=".3"/><path class="beam" d="M186 76l44-11v30l-44-8z" fill="#ffe7a3"/><rect class="g" x="8" y="20" width="118" height="70" rx="16"/><rect x="8" y="20" width="118" height="20" rx="14" fill="#fff" opacity=".14"/><rect x="8" y="60" width="118" height="5" fill="#000" opacity=".16"/><rect x="28" y="38" width="80" height="24" rx="12" fill="#fff"/><path transform="translate(-9 0)" d="M42 50.5c0-3 2.5-4.6 4.5-3 1.1.9 1.5 1.6 1.5 1.6s.4-.7 1.5-1.6c2-1.6 4.5 0 4.5 3 0 3.2-4.7 6-6 7-1.3-1-6-3.8-6-7z" fill="#8e2a63"/><text x="74" y="55.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#161616">Sultana's</text><path class="gd" d="M126 34h30q10 0 15 8l14 22q3 5 3 10v16h-62z"/><path d="M133 41h22q6 0 9 5l9 15h-40z" fill="#fff4e6"/><circle class="eye" cx="145" cy="51" r="2.8" fill="#1b1b1b"/><circle class="eye" cx="158" cy="51" r="2.8" fill="#1b1b1b"/><path d="M147 56.5q5.2 4.4 10.4 0" stroke="#1b1b1b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="139.5" cy="56.5" r="2.6" fill="#ff9d7a" opacity=".6"/><circle cx="164.5" cy="56.5" r="2.6" fill="#ff9d7a" opacity=".6"/><path d="M150 64v24" stroke="#000" opacity=".15" fill="none"/><rect x="152" y="70" width="7" height="2.4" rx="1.2" fill="#161616" opacity=".5"/><ellipse cx="182" cy="76" rx="3.6" ry="5" fill="#ffe7a3"/><rect x="172" y="86" width="18" height="6" rx="3" fill="#161616"/><rect x="6" y="62" width="4" height="11" rx="2" fill="#ff4d4d"/><rect x="8" y="89" width="180" height="4.5" rx="2.2" fill="#161616"/><path d="M24 90a16 16 0 0 1 32 0zM130 90a16 16 0 0 1 32 0z" fill="#161616"/>${wheel(40)}${wheel(146)}</svg>`;
 }
 function showVan(oid){
   const o=$('vanO');if(!o)return;const code=esc(String(oid).slice(-6).toUpperCase());
@@ -941,6 +953,7 @@ function showVan(oid){
   o.className='show'+(reduceMo()?' vs':'');
   o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. Hum aapka order pyar se pack karke bhej rahe hain.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button><button data-v="close">CONTINUE SHOPPING</button></div></div>`;
   document.body.style.overflow='hidden';
+  if(window.vanFW)vanFW(o);if(window.vanHornIntro)vanHornIntro(o);
 }
 /* truck plays when the customer comes back from WhatsApp */
 let vanPending=null;
@@ -994,6 +1007,65 @@ async function syncShop(){
   catch(e){return false}
 }
 syncShop().then(ok=>{if(ok){loadProducts();syncCart();renderCart();applySettings();renderChips();renderProducts();observeReveal()}});
+</script>
+<script>
+/* cute van in the free-delivery band */
+(function(){var t=document.querySelector('.dcx-truck');if(t&&typeof vanSVG==='function')t.innerHTML=vanSVG(0)})();
+/* fireworks behind the "order placed" screen */
+window.vanFW=function(root){
+  try{if(typeof reduceMo==='function'&&reduceMo())return}catch(e){}
+  var old=root.querySelector('.v-fw');if(old)old.remove();
+  var cv=document.createElement('canvas');cv.className='v-fw';root.insertBefore(cv,root.children[1]||null);
+  var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
+  function fit(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  fit();addEventListener('resize',fit);
+  var COL=['#e3c37e','#f4d98f','#d9a8ee','#ffffff','#ff9ec7','#a8e6cf'],G=170,rockets=[],parts=[],t0=performance.now(),last=t0,next=250,count=0;
+  function launch(){var x=W*(.12+Math.random()*.76),ty=H*(.10+Math.random()*.30);rockets.push({x:x,y:H,vx:(Math.random()-.5)*40,vy:-Math.sqrt(2*420*(H-ty)),ty:ty,c:COL[count++%COL.length]})}
+  function burst(x,y,c){var n=W<500?46:70,big=Math.random()<.3;for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.2,sp=(big?170:110)+Math.random()*(big?110:90);parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,d:.55+Math.random()*.5,c:Math.random()<.22?'#ffffff':c,r:1.4+Math.random()*1.2})}}
+  function frame(now){
+    if(!root.classList.contains('show')||!cv.isConnected){removeEventListener('resize',fit);cv.remove();return}
+    var dt=Math.min(.05,(now-last)/1000);last=now;var el=now-t0;
+    if(el<9000&&el>=next){launch();if(Math.random()<.45)setTimeout(launch,160);next=el+520+Math.random()*520}
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    for(var i=rockets.length-1;i>=0;i--){var r=rockets[i];r.vy+=420*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;ctx.fillStyle='#ffe9b8';ctx.beginPath();ctx.arc(r.x,r.y,1.8,0,7);ctx.fill();if(r.vy>-40||r.y<=r.ty){burst(r.x,r.y,r.c);rockets.splice(i,1)}}
+    for(var k=parts.length-1;k>=0;k--){var p=parts[k];p.vy+=G*dt;p.vx*=.985;p.vy*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt/p.d/1.6;if(p.life<=0){parts.splice(k,1);continue}ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+    if(el>9000&&!rockets.length&&!parts.length){removeEventListener('resize',fit);cv.remove();return}
+    requestAnimationFrame(frame)}
+  requestAnimationFrame(frame)};
+</script>
+<script>
+/* real car horn (synthesised with Web Audio, no sound file needed) */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext,ctx=null;
+  function get(){if(!AC)return null;if(!ctx){try{ctx=new AC()}catch(e){return null}}return ctx}
+  /* browsers only allow sound after a tap, so unlock on the customer's first touch anywhere */
+  function unlock(){var c=get();if(c&&c.state==='suspended')c.resume()}
+  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){addEventListener(ev,unlock,{passive:true})});
+  function honk(c,at,dur){
+    var out=c.createGain();out.gain.setValueAtTime(0,at);out.gain.linearRampToValueAtTime(.34,at+.025);out.gain.setValueAtTime(.34,at+dur-.05);out.gain.linearRampToValueAtTime(0,at+dur);
+    var body=c.createBiquadFilter();body.type='peaking';body.frequency.value=950;body.Q.value=1.1;body.gain.value=7;
+    var lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=.7;
+    var comp=c.createDynamicsCompressor();
+    body.connect(lp);lp.connect(out);out.connect(comp);comp.connect(c.destination);
+    [[415,.55],[523,.5],[830,.12]].forEach(function(f){
+      var o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f[0]*1.035,at);o.frequency.exponentialRampToValueAtTime(f[0],at+.07);
+      var g=c.createGain();g.gain.value=f[1];o.connect(g);g.connect(body);o.start(at);o.stop(at+dur+.05)})
+  }
+  window.vanHorn=function(){
+    var c=get();if(!c)return false;if(c.state==='suspended')c.resume();
+    if(c.state!=='running')return false;
+    var t=c.currentTime+.02;honk(c,t,.24);honk(c,t+.36,.46);return true
+  };
+  window.vanHornIntro=function(root){
+    var tries=0,done=false;
+    function go(){if(done||!root.classList.contains('show'))return;if(window.vanHorn()){done=true}else if(++tries<3){setTimeout(go,500)}}
+    setTimeout(go,1650);
+    /* if the browser blocked it, the first tap plays it; tapping the van honks again */
+    root.addEventListener('pointerdown',function(e){if(!done&&!e.target.closest('[data-v]')){if(window.vanHorn())done=true}},{once:false});
+    var v=root.querySelector('.v-van');if(v){v.style.cursor='pointer';v.addEventListener('click',function(){window.vanHorn()})}
+  };
+})();
 </script>
 </body>
 </html>
