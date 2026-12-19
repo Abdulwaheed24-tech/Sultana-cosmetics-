@@ -528,16 +528,11 @@ footer a:hover{color:#fff}
 .cp{border-top-color:rgba(255,255,255,.14)}
 
 /* motion: keep content calm */
+.rc.t{padding:30px 44px}
 body:not([data-anim="off"]) .rev-el{transform:none;transition:opacity .5s}
 @media(prefers-reduced-motion:reduce){.tk{animation:none}.track{transition:none}html{scroll-behavior:auto}}
 
-/* hero sizing: show posters whole, quiet frame on wide screens */
-.rc.t{padding:30px 44px}
-@media(min-width:800px){
-  .hero .sl{aspect-ratio:21/9!important;max-height:620px!important}
-  .hero .sl img{object-fit:contain;animation:none}
-  .hero .sl::before{background:radial-gradient(80% 90% at 50% 0%,color-mix(in srgb,var(--ink) 75%,#fff 12%),transparent 70%),var(--ink)}
-}
+
 
 /* equal-height cards: details sit at the top, button always pinned to the bottom */
 .grid{align-items:stretch}
@@ -843,7 +838,7 @@ let tx=0;$('hero').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{pas
 $('hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){go(si+(d<0?1:-1));auto()}});
 go(0);auto();
 
-function fitBn(){let r=0;for(let i=1;i<=3;i++){const e=$('bn'+i+'ImgView');if(e&&e.naturalWidth&&e.style.display!=='none'){const q=e.naturalWidth/e.naturalHeight;r=r?Math.min(r,q):q}}if(r){r=Math.min(Math.max(r,.68),1);let t=document.getElementById('bnFix');if(!t){t=document.createElement('style');t.id='bnFix';document.head.appendChild(t)}t.textContent='.sl{aspect-ratio:'+r+'!important;max-height:none!important}'}}
+function fitBn(){let r=0;for(let i=1;i<=3;i++){const e=$('bn'+i+'ImgView');if(e&&e.naturalWidth&&e.style.display!=='none'){const q=e.naturalWidth/e.naturalHeight;r=r?Math.min(r,q):q}}if(r){r=Math.max(r,1);let t=document.getElementById('bnFix');if(!t){t=document.createElement('style');t.id='bnFix';document.head.appendChild(t)}t.textContent='.sl{aspect-ratio:'+r+'!important;max-height:none!important}'}}
 function applySettings(){
   applyTheme();
   for(let i=1;i<=3;i++){
