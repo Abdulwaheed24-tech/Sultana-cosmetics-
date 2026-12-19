@@ -1,4 +1,21 @@
+# Sultana's Cosmetics - https://sultanacosmetic.pk
+# Everyone (Google, Bing and all other crawlers) may read the public site.
 User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# AI search and assistant crawlers are welcome too.
+# (Each named group must repeat the Disallow, because a named group replaces the * group.)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin.html
 
