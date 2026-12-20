@@ -627,7 +627,7 @@ body:not([data-anim="off"]) .rev-el{transform:none;transition:opacity .5s}
 <p>WhatsApp / Phone: 03080078729<br>Email: Sultanacosmeticspk@gmail.com</p>
 </aside>
 <aside class="pan" id="myP" aria-label="My Orders"><button class="xb" id="myX" aria-label="Close">✕</button><h3 class="s" style="font-size:26px">My Orders</h3><div style="margin:12px 0"><button class="chip" id="myRef">↻ REFRESH</button> <button class="chip" id="myApp">📲 DOWNLOAD APP</button></div><div id="myList"></div></aside>
-<div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div id="mGal"><button type="button" class="gp" aria-label="Previous photo">❮</button><button type="button" class="gn" aria-label="Next photo">❯</button><div class="gd" id="mGd"></div></div><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="low" id="mLow"></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">Add to bag</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">Buy now</button></div><div class="rvw" id="rvw"><h4>Reviews</h4><div id="rvList"></div><div class="rvf"><input id="rvName" placeholder="Your Name" maxlength="40" autocomplete="name"><div class="stars" id="rvStars" aria-label="Rating"><button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button></div><textarea id="rvText" rows="3" maxlength="400" placeholder="Apna review likho"></textarea><div id="rvErr" role="alert" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="rvSend">SUBMIT REVIEW</button></div></div></div></div></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="mb"><button class="xb" id="mX" aria-label="Close">✕</button><img id="mImg" alt=""><div id="mGal"><button type="button" class="gp" aria-label="Previous photo">❮</button><button type="button" class="gn" aria-label="Next photo">❯</button><div class="gd" id="mGd"></div></div><div class="mp"><h2 id="mName"></h2><div class="pr" style="font-size:18px"><s id="mOld"></s><b id="mPrice"></b></div><div class="low" id="mLow"></div><div class="mbt"><button id="mAdd" style="border:1px solid var(--ink)">Add to bag</button><button id="mBuy" style="background:var(--ink);color:var(--onink)">Buy now</button></div><div class="rvw" id="rvw"><h4>Reviews</h4><div id="rvList"></div><div class="rvf"><input id="rvName" placeholder="Your Name" maxlength="40" autocomplete="name"><div class="stars" id="rvStars" aria-label="Rating"><button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button></div><textarea id="rvText" rows="3" maxlength="400" placeholder="Write your review"></textarea><div id="rvErr" role="alert" style="color:#c00;font-size:12px;min-height:16px;margin-bottom:6px"></div><button class="ok" id="rvSend">SUBMIT REVIEW</button></div></div></div></div></div>
 <div id="toast" role="status"></div>
 <div id="trkBox" role="button" tabindex="0" aria-label="Track your order"></div>
 <button id="cbar" type="button" aria-label="View bag"><span id="cbT"></span><span id="cbP"></span></button>
@@ -674,7 +674,7 @@ let cart=readJSON('sultana_cart',[]).filter(c=>c&&c.name),cur=null,curCat='All',
 const saveCart=()=>store.set('sultana_cart',JSON.stringify(cart));
 const total=()=>cart.reduce((s,c)=>s+num(c.price)*(c.qty||1),0);
 const FREE_CITY='Gujranwala',DELIVERY_FEE=250;
-$('cc').innerHTML=`<option value="">City select karo</option><option value="${FREE_CITY}">${FREE_CITY} - Rs.${DELIVERY_FEE} Delivery</option><option value="Other">Other Cities - Rs.${DELIVERY_FEE} Delivery</option>`;
+$('cc').innerHTML=`<option value="">Select city</option><option value="${FREE_CITY}">${FREE_CITY} - Rs.${DELIVERY_FEE} Delivery</option><option value="Other">Other Cities - Rs.${DELIVERY_FEE} Delivery</option>`;
 const hasFree=()=>cart.some(c=>/shampoo/i.test((c.cat||'')+' '+(c.name||'')));
 const delivery=()=>{const c=$('cc').value;return c===''?null:(hasFree()?0:DELIVERY_FEE)};
 $('cc').onchange=()=>{$('cc').classList.remove('err');renderCart()};
@@ -693,7 +693,7 @@ $('srchBtn').onclick=()=>{$('srch').style.display='block';ov.style.display='bloc
 $('sIn').oninput=e=>{q=e.target.value.trim().toLowerCase();if(q){curCat='All';renderChips()}renderProducts()};
 $('sIn').onkeydown=e=>{if(e.key==='Enter'){closeAll();$('shop').scrollIntoView({behavior:'smooth'})}};
 $('mContact').onclick=e=>{e.preventDefault();closeAll();$('contact').scrollIntoView({behavior:'smooth'})};
-$('waFab').href='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent("Assalam o Alaikum, mujhe Sultana's Cosmetics ke bare me maloomat chahiye.");
+$('waFab').href='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent("Assalam o Alaikum, I would like some information about Sultana's Cosmetics.");
 
 
 /* hidden admin: 4 quick taps on logo */
@@ -742,10 +742,10 @@ function pruneMy(rows){const keep=myOrders().filter(o=>{const r=rows.find(x=>x.i
 function rememberOrder(o){try{localStorage.setItem(MYK,JSON.stringify([o,...myOrders()].slice(0,20)))}catch(e){}}
 async function loadMy(){
   let list=myOrders();const el=$('myList');
-  if(!list.length){el.innerHTML='<p class="empty" style="padding:24px 0">Abhi koi order nahi.</p>';return}
+  if(!list.length){el.innerHTML='<p class="empty" style="padding:24px 0">No orders yet.</p>';return}
   let rows=[];
   if(sbOn()){try{const r=await fetch(SB_URL+'/rest/v1/rpc/track_orders',{method:'POST',headers:sbH(null),body:JSON.stringify({ids:list.map(o=>o.id)})});if(r.ok)rows=await r.json()}catch(e){}}
-  list=pruneMy(rows);if(!list.length){el.innerHTML='<p class="empty" style="padding:24px 0">Abhi koi order nahi.</p>';return}
+  list=pruneMy(rows);if(!list.length){el.innerHTML='<p class="empty" style="padding:24px 0">No orders yet.</p>';return}
   el.innerHTML=list.map(o=>{const r=rows.find(x=>x.id===o.id),st=r?r.status:'new',idx=STEPS.indexOf(st);
     return `<div class="oc"><div class="oh"><b>Order #${esc(String(o.id).slice(-6).toUpperCase())}</b><small>${esc(new Date(o.t).toLocaleDateString('en-PK'))}</small></div>${r&&Array.isArray(r.items)?`<ul>${r.items.map(i=>`<li>${esc(i.name)}${i.sub?' ('+esc(i.sub)+')':''} × ${esc(i.qty)}</li>`).join('')}</ul>`:''}<div class="ot">Rs.${fmt(num(o.total))}<span class="stt">${SLBL[st]||esc(st)}</span></div>${st==='cancelled'||st==='delivered'?'':trkHTML(st,r&&r.progress,o.id)}</div>`}).join('');animTrk();
 }
@@ -782,36 +782,36 @@ window.addEventListener('appinstalled',()=>{dip=null;toast('App install ho gayi 
 function installApp(){
   if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){toast('App pehle se install hai ✓');return}
   if(dip){const d=dip;dip=null;d.prompt();return}
-  alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Safari me neeche Share button dabao, phir "Add to Home Screen" chuno.':'Browser ke menu (⋮) me "Install app" ya "Add to Home screen" chuno.')
+  alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'In Safari, tap the Share button, then choose "Add to Home Screen".':'In your browser menu (⋮), choose "Install app" or "Add to Home screen".')
 }
 $('mApp').onclick=e=>{e.preventDefault();closeAll();installApp()};$('myApp').onclick=installApp;
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* stock + reviews in product modal */
-function modalStock(p){const st=stockOf(p),so=st===0;$('mLow').textContent=(st!==null&&st>0&&st<5)?'Only '+st+' Left - Jaldi Order Karo!':'';$('mAdd').disabled=so;$('mAdd').textContent=so?'Out of stock':'Add to bag';$('mBuy').style.display=so?'none':''}
+function modalStock(p){const st=stockOf(p),so=st===0;$('mLow').textContent=(st!==null&&st>0&&st<5)?'Only '+st+' Left - Order Now!':'';$('mAdd').disabled=so;$('mAdd').textContent=so?'Out of stock':'Add to bag';$('mBuy').style.display=so?'none':''}
 let rvStar=0,rvKey='',rvCache=[];
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function setStars(n){rvStar=n;[...$('rvStars').children].forEach((b,i)=>b.classList.toggle('on',i<n))}
-function renderRv(){$('rvList').innerHTML=rvCache.length?rvCache.map(r=>`<div class="rvi"><b>${esc(r.name)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('en-PK'))}</small><span class="st">${starTxt(r.stars)}</span>${esc(r.comment)}</div>`).join(''):'<p style="color:var(--mut);font-size:13px">Abhi koi review nahi. Pehla review aap likhein!</p>'}
+function renderRv(){$('rvList').innerHTML=rvCache.length?rvCache.map(r=>`<div class="rvi"><b>${esc(r.name)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('en-PK'))}</small><span class="st">${starTxt(r.stars)}</span>${esc(r.comment)}</div>`).join(''):'<p style="color:var(--mut);font-size:13px">No reviews yet. Be the first to write one!</p>'}
 async function initReviews(p){
   rvKey=pkey(p);rvCache=[];setStars(0);$('rvName').value='';$('rvText').value='';$('rvErr').textContent='';
   $('rvw').style.display=sbOn()?'block':'none';if(!sbOn())return;
   $('rvList').innerHTML='<p style="color:var(--mut);font-size:13px">Loading...</p>';const k=rvKey;
   try{const r=await fetch(SB_URL+'/rest/v1/reviews?product_key=eq.'+encodeURIComponent(k)+'&select=name,stars,comment,created_at&order=created_at.desc&limit=30',{headers:{apikey:SB_KEY}});if(!r.ok)throw 0;const j=await r.json();if(k===rvKey){rvCache=j;renderRv()}}
-  catch(e){if(k===rvKey)$('rvList').innerHTML='<p style="color:var(--mut);font-size:13px">Reviews load nahi hue.</p>'}
+  catch(e){if(k===rvKey)$('rvList').innerHTML='<p style="color:var(--mut);font-size:13px">Could not load reviews.</p>'}
 }
 $('rvStars').onclick=e=>{const b=e.target.closest('button');if(b)setStars(+b.dataset.v)};
 $('rvSend').onclick=async()=>{
   const er=$('rvErr');er.textContent='';const name=clean($('rvName').value),text=String($('rvText').value).replace(/[<>`]/g,'').replace(/\s+/g,' ').trim().substring(0,400);
-  if(name.length<2)return er.textContent='Apna naam likho.';if(!rvStar)return er.textContent='Stars select karo (1-5).';if(text.length<2)return er.textContent='Comment likho.';
-  if(Date.now()-(parseInt(localStorage.getItem('lastReview')||'0')||0)<30000)return er.textContent='30 second ruko, phir dobara review do.';
+  if(name.length<2)return er.textContent='Please enter your name.';if(!rvStar)return er.textContent='Please select a star rating (1-5).';if(text.length<2)return er.textContent='Please write a comment.';
+  if(Date.now()-(parseInt(localStorage.getItem('lastReview')||'0')||0)<30000)return er.textContent='Please wait 30 seconds before posting another review.';
   $('rvSend').disabled=true;
   try{const r=await fetch(SB_URL+'/rest/v1/reviews',{method:'POST',headers:sbH(null,{Prefer:'return=minimal'}),body:JSON.stringify({product_key:rvKey,name,stars:rvStar,comment:text})});if(!r.ok)throw 0;
     try{localStorage.setItem('lastReview',String(Date.now()))}catch(e){}
     rvCache.unshift({name,stars:rvStar,comment:text,created_at:new Date().toISOString()});renderRv();
     const s=RSUM[rvKey]||(RSUM[rvKey]={n:0,t:0});s.n++;s.t+=rvStar;s.avg=s.t/s.n;
     $('rvName').value='';$('rvText').value='';setStars(0);toast('Review add ho gaya ✓');renderProducts()}
-  catch(e){er.textContent='Review nahi gaya. Baad me try karo.'}
+  catch(e){er.textContent='Review could not be sent. Please try again later.'}
   $('rvSend').disabled=false;
 };
 flushPending();
@@ -878,7 +878,7 @@ function renderProducts(){
   if(sortM==='lo')list.sort((a,b)=>num(a.p.price)-num(b.p.price));else if(sortM==='hi')list.sort((a,b)=>num(b.p.price)-num(a.p.price));else if(sortM==='sold')list.sort((a,b)=>soldN(b.p)-soldN(a.p));
   $('grid').innerHTML=list.map(({p,i})=>{const off=offPct(p);
     const st=stockOf(p),so=st===0,sm=RSUM[pkey(p)];
-    return `<article class="card${so?' so':''}"><div class="cimg" data-i="${i}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${off?`<span class="off">${off}% OFF</span>`:''}</div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.sub||p.cat||'')}</div><div class="pr">${off?`<s>Rs.${fmt(num(p.oldPrice))}</s>`:''}<b>Rs.${fmt(num(p.price))}</b></div>${sm?`<div class="rt"><b>★</b> ${sm.avg.toFixed(1)} (${sm.n})</div>`:''}${st!==null&&st>0&&st<5?`<div class="low">Only ${st} Left - Jaldi Order Karo!</div>`:''}<button class="add${so?' soldout':''}" data-add="${i}"${so?' disabled':''}>${so?'Out of stock':'Add to bag'}</button></article>`}).join('')||'<p class="empty">Koi product nahi mila</p>';$('grid').querySelectorAll('.card').forEach((c,k)=>{c.classList.add('rev-el');c.style.transitionDelay=Math.min(k,7)*70+'ms'});setTimeout(()=>$('grid').querySelectorAll('.card').forEach(c=>c.style.transitionDelay=''),1400);observeReveal();ugBan(list.length);
+    return `<article class="card${so?' so':''}"><div class="cimg" data-i="${i}"><img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy">${off?`<span class="off">${off}% OFF</span>`:''}</div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.sub||p.cat||'')}</div><div class="pr">${off?`<s>Rs.${fmt(num(p.oldPrice))}</s>`:''}<b>Rs.${fmt(num(p.price))}</b></div>${sm?`<div class="rt"><b>★</b> ${sm.avg.toFixed(1)} (${sm.n})</div>`:''}${st!==null&&st>0&&st<5?`<div class="low">Only ${st} Left - Order Now!</div>`:''}<button class="add${so?' soldout':''}" data-add="${i}"${so?' disabled':''}>${so?'Out of stock':'Add to bag'}</button></article>`}).join('')||'<p class="empty">No products found</p>';$('grid').querySelectorAll('.card').forEach((c,k)=>{c.classList.add('rev-el');c.style.transitionDelay=Math.min(k,7)*70+'ms'});setTimeout(()=>$('grid').querySelectorAll('.card').forEach(c=>c.style.transitionDelay=''),1400);observeReveal();ugBan(list.length);
 }
 $('grid').onclick=e=>{const a=e.target.closest('[data-add]');if(a){addToCart(products[+a.dataset.add],a);return}const c=e.target.closest('.cimg');if(c)openModal(+c.dataset.i)};
 $('grid').addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.src!==FALL)e.target.src=FALL},true);
@@ -893,7 +893,7 @@ $('mBuy').onclick=()=>{if(cur===null)return;cart=[{...products[cur],qty:1}];save
 function renderCart(){
   const t=cart.reduce((s,c)=>s+(c.qty||1),0);$('cartCount').textContent=t;$('cc2').textContent=t;
   $('cItems').innerHTML=cart.map((c,i)=>`<div class="cr"><img src="${esc(imgOf(c))}" alt=""><div style="flex:1"><div style="font-size:14px;font-weight:500">${esc(c.name)}</div><div style="font-size:11px;color:var(--mut)">${esc(c.sub||'')}</div><div style="font-size:13px;color:var(--wine);margin-top:2px">Rs.${fmt(num(c.price))} × ${c.qty||1}</div><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><button class="qb" data-a="d" data-i="${i}" aria-label="Less">−</button><span>${c.qty||1}</span><button class="qb" data-a="u" data-i="${i}" aria-label="More">+</button><button class="rm" data-a="r" data-i="${i}">Remove</button></div></div></div>`).join('')||'<p style="color:#999;font-size:14px;margin-top:10px">Your bag is empty</p>';
-  syncDlv();syncDbd();$('dcBan').innerHTML=hasFree()?'<div class="dcb"><span class="dcb-i">🚚</span><div><b>Delivery FREE!</b><small>No delivery charges on orders with Shampoo.</small></div></div>':'';const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'City select karo':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
+  syncDlv();syncDbd();$('dcBan').innerHTML=hasFree()?'<div class="dcb"><span class="dcb-i">🚚</span><div><b>Delivery FREE!</b><small>No delivery charges on orders with Shampoo.</small></div></div>':'';const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'Select city':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
   updBar();
   }
   $('cItems').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='u'){const st=stockOf(cart[i]);if(st!==null&&(cart[i].qty||1)+1>st){toast('Sirf '+st+' available hain');return}cart[i].qty=(cart[i].qty||1)+1}else if(a==='d'){cart[i].qty=(cart[i].qty||1)-1;if(cart[i].qty<=0)cart.splice(i,1)}else cart.splice(i,1);saveCart();renderCart()};
@@ -918,20 +918,47 @@ $('mImg').addEventListener('touchstart',e=>{gx=e.touches[0].clientX},{passive:tr
 $('mImg').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-gx;if(Math.abs(d)>40)showGal(gi+(d<0?1:-1))});
 
 function fail(m,id){$('err').textContent=m;['cn','cp','ca','cc'].forEach(x=>$(x).classList.toggle('err',x===id));$('dlv').classList.toggle('err',id==='cc');if(id==='cc')$('dlv').scrollIntoView({block:'center',behavior:'smooth'});else if(id)$(id).focus()}
+/* AUTO_WA=true: order server se khud owner ke WhatsApp par jata hai (notify-order function), customer ka WhatsApp nahi khulta */
+const AUTO_WA=false;
 const IS_MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-function openWa(u){if(IS_MOB){location.href=u}else if(!window.open(u,'_blank'))location.href=u}
+const IS_AND=/Android/i.test(navigator.userAgent),IN_APP=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat/i.test(navigator.userAgent);
+/* Android: pehle whatsapp:// se app seedha kholo; agar page 1.8s tak visible raha (kuch nahi khula) to https link (jo pehle se kaam karta hai) par chale jao */
+function openWa(u){
+  if(IS_AND&&!IN_APP){
+    let left=false;const mk=()=>{left=true};
+    window.addEventListener('pagehide',mk);window.addEventListener('blur',mk);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true});
+    location.href='whatsapp://send?'+u.split('?')[1];
+    setTimeout(()=>{if(!left&&!document.hidden)location.href=u},1800);
+  }else if(IS_MOB){location.href=u}
+  else if(!window.open(u,'_blank'))location.href=u;
+}
+function showWaLoad(u){
+  if(!document.getElementById('waLoadCss')){const st=document.createElement('style');st.id='waLoadCss';st.textContent='#waLoad{position:fixed;inset:0;z-index:99998;background:rgba(36,16,45,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:600 17px/1.5 system-ui,sans-serif}#waLoad i{width:46px;height:46px;border:4px solid rgba(255,255,255,.25);border-top-color:#25d366;border-radius:50%;animation:waSp .8s linear infinite}#waLoad small{font-weight:400;opacity:.9;font-size:14px;max-width:280px}#waLoad button{display:none;margin-top:6px;padding:12px 18px;border:0;border-radius:10px;background:#25d366;color:#fff;font:700 14px system-ui,sans-serif}@keyframes waSp{to{transform:rotate(360deg)}}';document.head.appendChild(st)}
+  const old=document.getElementById('waLoad');if(old)old.remove();
+  const o=document.createElement('div');o.id='waLoad';
+  o.innerHTML='<i></i><div>Opening WhatsApp…</div><small>When the chat opens, tap the green <b>SEND</b> button so your order reaches us.</small><button type="button">WhatsApp didn’t open? Tap here</button>';
+  document.body.appendChild(o);
+  const gone=()=>{const x=document.getElementById('waLoad');if(x)x.remove();document.removeEventListener('visibilitychange',vh)};
+  const vh=()=>{if(document.visibilityState==='hidden')setTimeout(gone,400)};
+  document.addEventListener('visibilitychange',vh);
+  const b=o.querySelector('button');b.onclick=()=>{location.href=u};
+  setTimeout(()=>{if(document.getElementById('waLoad'))b.style.display='block'},2500);
+  setTimeout(gone,12000);
+}
 function recentWa(){try{const v=JSON.parse(sessionStorage.getItem('sultana_wa')||'null');return v&&v.u&&Date.now()-v.t<10*60000?v.u:null}catch(e){return null}}
+if(AUTO_WA){const _b=document.getElementById('chk');if(_b)_b.textContent='PLACE ORDER'}
 function normPhone(p){let d=p.replace(/[^0-9]/g,'');if(d.startsWith('0092'))d=d.slice(2);if(d.startsWith('92')&&d.length===12)return d;if(d.startsWith('03')&&d.length===11)return '92'+d.slice(1);return null}
 $('chk').onclick=()=>{
   fail('');
-if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 second ruko, phir dobara order karo.');
-  if(!cart.length)return fail('Bag khali hai.');
-  const city=$('cc').value;if(city==='')return fail('City select karo.','cc');
-  for(const c of cart){const st=stockOf(c);if(st!==null&&(c.qty||1)>st)return fail(clean(c.name)+' me sirf '+st+' bache hain. Bag me kam karo.')}
+if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('Please wait 30 seconds before placing another order.');
+  if(!cart.length)return fail('Your bag is empty.');
+  const city=$('cc').value;if(city==='')return fail('Select your city.','cc');
+  for(const c of cart){const st=stockOf(c);if(st!==null&&(c.qty||1)>st)return fail(clean(c.name)+' has only '+st+' left. Please reduce the quantity in your bag.')}
   const name=clean($('cn').value),pr=clean($('cp').value),addr=clean($('ca').value);
-  if(name.length<3)return fail('Apna sahi naam likho.','cn');
-  const p2=normPhone(pr);if(!p2)return fail('Sahi WhatsApp number likho: 03xxxxxxxxx','cp');
-  if(addr.length<10)return fail('Pura address likho (City, Area, Ghar number).','ca');
+  if(name.length<3)return fail('Please enter your full name.','cn');
+  const p2=normPhone(pr);if(!p2)return fail('Enter a valid WhatsApp number: 03xxxxxxxxx','cp');
+  if(addr.length<10)return fail('Enter your full address (City, Area, House number).','ca');
   const items=cart.map(c=>`• ${clean(c.name)}${c.sub?' ('+clean(c.sub)+')':''} x${c.qty||1} = Rs.${fmt(num(c.price)*(c.qty||1))}`).join('\n');
   const dv=delivery(),gt=total()+dv;
   const msg=`*NEW ORDER - Sultana's Cosmetics*\n\nName: ${name}\nPhone: ${pr}\nCity: ${city===FREE_CITY?FREE_CITY:'Other City'}\nAddress: ${addr}\n\n*Order*\n${items}\n\nProducts: Rs.${fmt(total())}\nDelivery: ${dv===0?'FREE':'Rs.'+fmt(dv)}\n*Total: Rs.${fmt(gt)}*`;
@@ -939,9 +966,9 @@ if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 se
   store.set('lastOrder',String(Date.now()));
   try{sessionStorage.setItem('sultana_wa',JSON.stringify({u:url,t:Date.now()}))}catch(e){}
   const oid=uuid();saveOrder({id:oid,name,phone:p2,city:city===FREE_CITY?FREE_CITY:'Other',address:addr,items:cart.map(c=>({name:clean(c.name),sub:clean(c.sub||''),qty:c.qty||1,price:num(c.price)})),delivery:dv,total:gt});rememberOrder({id:oid,t:Date.now(),total:gt});
-  openWa(url);
-  const cb=$('chk');cb.disabled=true;cb.textContent='Opening WhatsApp…';setTimeout(()=>{cb.disabled=false;cb.textContent='CONFIRM ORDER ON WHATSAPP'},4000);
-  cart=[];saveCart();custSave();closeAll();renderCart();armVan(oid);toast('Opening WhatsApp…');
+  if(!AUTO_WA){openWa(url);showWaLoad(url)}
+  const cb=$('chk'),lbl=AUTO_WA?'PLACE ORDER':'CONFIRM ORDER ON WHATSAPP';cb.disabled=true;cb.textContent=AUTO_WA?'Placing order…':'Opening WhatsApp…';setTimeout(()=>{cb.disabled=false;cb.textContent=lbl},AUTO_WA?1500:4000);
+  cart=[];saveCart();custSave();closeAll();renderCart();armVan(oid);if(AUTO_WA)setTimeout(playVan,300);toast(AUTO_WA?'Order placed ✓':'Opening WhatsApp…');
 };
 
 
@@ -956,7 +983,7 @@ function showVan(oid){
   const o=$('vanO');if(!o)return;const code=esc(String(oid).slice(-6).toUpperCase());
   const stars=Array.from({length:16},(_,i)=>`<i class="v-st" style="left:${(i*37+11)%97}%;top:${(i*53+7)%46}%;animation-delay:${(i%6)*.5}s"></i>`).join('');
   o.className='show'+(reduceMo()?' vs':'');
-  o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. Hum aapka order pyar se pack karke bhej rahe hain.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button>${recentWa()?'<button data-v="wa">SEND ON WHATSAPP AGAIN</button>':''}<button data-v="close">CONTINUE SHOPPING</button></div></div>`;
+  o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. We are packing your order with love and sending it your way.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button>${recentWa()?'<button data-v="wa">'+(AUTO_WA?'CHAT ON WHATSAPP':'SEND ON WHATSAPP AGAIN')+'</button>':''}<button data-v="close">CONTINUE SHOPPING</button></div></div>`;
   document.body.style.overflow='hidden';
   if(window.vanFW)vanFW(o);if(window.vanHornIntro)vanHornIntro(o);
 }
