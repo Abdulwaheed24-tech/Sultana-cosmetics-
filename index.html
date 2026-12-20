@@ -918,6 +918,9 @@ $('mImg').addEventListener('touchstart',e=>{gx=e.touches[0].clientX},{passive:tr
 $('mImg').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-gx;if(Math.abs(d)>40)showGal(gi+(d<0?1:-1))});
 
 function fail(m,id){$('err').textContent=m;['cn','cp','ca','cc'].forEach(x=>$(x).classList.toggle('err',x===id));$('dlv').classList.toggle('err',id==='cc');if(id==='cc')$('dlv').scrollIntoView({block:'center',behavior:'smooth'});else if(id)$(id).focus()}
+const IS_MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function openWa(u){if(IS_MOB){location.href=u}else if(!window.open(u,'_blank'))location.href=u}
+function recentWa(){try{const v=JSON.parse(sessionStorage.getItem('sultana_wa')||'null');return v&&v.u&&Date.now()-v.t<10*60000?v.u:null}catch(e){return null}}
 function normPhone(p){let d=p.replace(/[^0-9]/g,'');if(d.startsWith('0092'))d=d.slice(2);if(d.startsWith('92')&&d.length===12)return d;if(d.startsWith('03')&&d.length===11)return '92'+d.slice(1);return null}
 $('chk').onclick=()=>{
   fail('');
@@ -932,11 +935,13 @@ if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('30 se
   const items=cart.map(c=>`• ${clean(c.name)}${c.sub?' ('+clean(c.sub)+')':''} x${c.qty||1} = Rs.${fmt(num(c.price)*(c.qty||1))}`).join('\n');
   const dv=delivery(),gt=total()+dv;
   const msg=`*NEW ORDER - Sultana's Cosmetics*\n\nName: ${name}\nPhone: ${pr}\nCity: ${city===FREE_CITY?FREE_CITY:'Other City'}\nAddress: ${addr}\n\n*Order*\n${items}\n\nProducts: Rs.${fmt(total())}\nDelivery: ${dv===0?'FREE':'Rs.'+fmt(dv)}\n*Total: Rs.${fmt(gt)}*`;
-  const url='https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(msg);
+  const url='https://api.whatsapp.com/send?phone='+ADMIN_WA+'&text='+encodeURIComponent(msg);
   store.set('lastOrder',String(Date.now()));
-  if(!window.open(url,'_blank'))location.href=url;
+  try{sessionStorage.setItem('sultana_wa',JSON.stringify({u:url,t:Date.now()}))}catch(e){}
   const oid=uuid();saveOrder({id:oid,name,phone:p2,city:city===FREE_CITY?FREE_CITY:'Other',address:addr,items:cart.map(c=>({name:clean(c.name),sub:clean(c.sub||''),qty:c.qty||1,price:num(c.price)})),delivery:dv,total:gt});rememberOrder({id:oid,t:Date.now(),total:gt});
-  cart=[];saveCart();custSave();closeAll();renderCart();armVan(oid);toast('Order sent ✓');
+  openWa(url);
+  const cb=$('chk');cb.disabled=true;cb.textContent='Opening WhatsApp…';setTimeout(()=>{cb.disabled=false;cb.textContent='CONFIRM ORDER ON WHATSAPP'},4000);
+  cart=[];saveCart();custSave();closeAll();renderCart();armVan(oid);toast('Opening WhatsApp…');
 };
 
 
@@ -951,7 +956,7 @@ function showVan(oid){
   const o=$('vanO');if(!o)return;const code=esc(String(oid).slice(-6).toUpperCase());
   const stars=Array.from({length:16},(_,i)=>`<i class="v-st" style="left:${(i*37+11)%97}%;top:${(i*53+7)%46}%;animation-delay:${(i%6)*.5}s"></i>`).join('');
   o.className='show'+(reduceMo()?' vs':'');
-  o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. Hum aapka order pyar se pack karke bhej rahe hain.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button><button data-v="close">CONTINUE SHOPPING</button></div></div>`;
+  o.innerHTML=`<div class="v-bg"><div class="v-moon"></div>${stars}</div><button class="v-x" data-v="close" aria-label="Close">✕</button><div class="v-wrap"><div class="v-top"><div class="v-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="v-t1">Your order is on the way</h2><p class="v-t2">Thank you for shopping with Sultana's. Hum aapka order pyar se pack karke bhej rahe hain.</p><div class="v-chips"><span>ORDER #${code}</span><span>3–5 WORKING DAYS</span></div></div><div class="v-scene"><div class="v-cl"></div><div class="v-cl c2"></div><div class="v-hl h1"></div><div class="v-hl h2"></div><div class="v-lamps"></div><div class="v-road"><i></i></div><div class="v-van"><s class="a"></s><s class="b"></s><s class="c"></s><u class="v-hr">♥</u><u class="v-hr" style="animation-delay:.9s">♥</u><u class="v-hr" style="animation-delay:1.7s">♥</u><div class="v-bub">beep beep!</div><div class="v-body">${vanSVG(1)}</div></div></div><div class="v-act"><button class="p" data-v="track">TRACK ORDER</button>${recentWa()?'<button data-v="wa">SEND ON WHATSAPP AGAIN</button>':''}<button data-v="close">CONTINUE SHOPPING</button></div></div>`;
   document.body.style.overflow='hidden';
   if(window.vanFW)vanFW(o);if(window.vanHornIntro)vanHornIntro(o);
 }
@@ -961,7 +966,7 @@ function playVan(){if(!vanPending)return;const id=vanPending;vanPending=null;try
 function armVan(oid){setTimeout(refreshBox,1200);vanPending=oid;try{sessionStorage.setItem('sultana_van',JSON.stringify({id:oid,t:Date.now()}))}catch(e){}setTimeout(()=>{if(vanPending&&document.visibilityState==='visible')playVan()},5000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vanPending)setTimeout(playVan,350)});
 window.addEventListener('pageshow',()=>{try{const v=JSON.parse(sessionStorage.getItem('sultana_van')||'null');if(v&&v.id&&Date.now()-v.t<20*60000&&!vanPending){vanPending=v.id;setTimeout(playVan,500)}}catch(e){}});
-$('vanO').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='track'){closeAll();openP('myP');loadMy()}else closeAll()};
+$('vanO').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='wa'){const u=recentWa();if(u)openWa(u);return}if(b.dataset.v==='track'){closeAll();openP('myP');loadMy()}else closeAll()};
 const PPOS={};
 function capOf(st,g){return st==='shipped'?'On the way · '+g+'% of the route':st==='delivered'?'Delivered · thank you!':st==='confirmed'?'Confirmed · being packed with love':'Order received'}
 function trkHTML(st,prog,id,sm){
