@@ -82,7 +82,7 @@
 <style>.seo-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#3a1346;--ivory:#f3ecf5;--paper:#fbf8f3;--txt:#24122b;--onink:#fff;--gold:#94702a;--wine:#8e2a63;--foot:#26102d;--neon:#ff2bd6;--g:18px;--r:8px;--rc:14px;--hf:'Cormorant Garamond',Georgia,serif;--gr:#25D366;--line:color-mix(in srgb,var(--txt) 14%,var(--paper));--mut:color-mix(in srgb,var(--txt) 62%,var(--paper))}
+:root{--surface:#1E171D;--accent:#C9A45C;--rose:#B86B77;--ink:#3a1346;--ivory:#f3ecf5;--paper:#fbf8f3;--txt:#24122b;--onink:#fff;--gold:#94702a;--wine:#8e2a63;--foot:#26102d;--neon:#ff2bd6;--g:18px;--r:8px;--rc:14px;--hf:'Cormorant Garamond',Georgia,serif;--gr:#25D366;--line:color-mix(in srgb,var(--txt) 14%,var(--paper));--mut:color-mix(in srgb,var(--txt) 62%,var(--paper))}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Jost,system-ui,sans-serif}
 html{scroll-behavior:smooth}body{background:var(--paper);color:var(--txt);-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}a{color:inherit}
@@ -555,6 +555,44 @@ body:not([data-anim="off"]) .rev-el{transform:none;transition:opacity .5s}
 @media(min-width:800px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
+<!-- ===================== SPLASH : 3D emblem ===================== -->
+<div id="splash" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e6c36a"/><stop offset=".6" stop-color="#a97f2c"/><stop offset=".8" stop-color="#f6dc8e"/><stop offset="1" stop-color="#b8892f"/></linearGradient>
+<g id="smk" fill="currentColor" stroke="none"><path d="M82 30C74 18 45 16 36 33c-9 18 8 27 26 33 16 5 23 11 19 21-6 14-33 15-46 1 8 22 46 28 60 9 13-19 1-33-20-41-17-6-28-11-24-22 4-12 21-14 31-4z"/><path d="M78 27C78 12 90 5 104 6c-1 14-10 23-26 21z"/><path d="M73 22C66 14 67 6 73 1c7 6 8 14 0 21z"/></g></defs></svg>
+<div class="stage"><i class="ring r1"></i><i class="ring r2"></i>
+<div class="coin"><svg viewBox="-14 -14 148 148" style="transform:translateZ(-16px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-14px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-12px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-10px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-8px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-6px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-4px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" style="transform:translateZ(-2px);color:#7a5a1e"><use href="#smk"/></svg><svg viewBox="-14 -14 148 148" class="face" style="color:url(#gld)"><g style="fill:url(#gld)"><path d="M82 30C74 18 45 16 36 33c-9 18 8 27 26 33 16 5 23 11 19 21-6 14-33 15-46 1 8 22 46 28 60 9 13-19 1-33-20-41-17-6-28-11-24-22 4-12 21-14 31-4z"/><path d="M78 27C78 12 90 5 104 6c-1 14-10 23-26 21z"/><path d="M73 22C66 14 67 6 73 1c7 6 8 14 0 21z"/></g></svg></div></div>
+<h1x class="wm"></h1x><p class="sub">C O S M E T I C S</p><p class="tag">Nature’s Touch, Pure as You</p></div>
+<style>
+#splash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;perspective:900px;background:radial-gradient(circle at 50% 40%,#4a1d57,#1c0a22 55%,#0b040e);font-family:'Cormorant Garamond',Georgia,serif;color:#f6dc8e;animation:o3 .6s 3.4s ease-in forwards}
+#splash .stage{position:relative;width:200px;height:200px;transform-style:preserve-3d}
+#splash .coin{position:absolute;inset:0;transform-style:preserve-3d;animation:flip 2s cubic-bezier(.2,.8,.2,1) both,sway 1.6s 2s ease-in-out infinite alternate}
+#splash .coin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#splash .face{filter:drop-shadow(0 0 14px rgba(246,220,142,.55))}
+#splash .ring{position:absolute;inset:-28px;border-radius:50%;border:2px solid transparent;border-top-color:#f6dc8e;border-bottom-color:rgba(246,220,142,.35)}
+#splash .r1{animation:r1 2.4s linear infinite}#splash .r2{animation:r2 3s linear infinite}
+#splash .wm{display:flex;font-size:clamp(34px,11vw,54px);letter-spacing:.12em;margin-top:46px;perspective:500px}
+#splash .wm b{font-weight:600;transform-origin:50% 100%;animation:let .7s both cubic-bezier(.2,1.4,.4,1)}
+#splash p{margin:6px 0 0}#splash .sub{color:#f6dc8e;font-size:15px;letter-spacing:.3em;animation:up .6s 1.7s both}#splash .tag{margin-top:18px;font-style:italic;font-size:19px;color:#fff;animation:up .8s 2.1s both}
+#splash .dust{position:absolute;left:50%;top:40%;width:5px;height:5px;border-radius:50%;background:#f6dc8e;box-shadow:0 0 8px #f6dc8e}
+@keyframes flip{from{transform:translateZ(-700px) rotateY(-720deg) rotateX(35deg);opacity:0}to{transform:rotateY(-18deg)}}
+@keyframes sway{from{transform:rotateY(-18deg)}to{transform:rotateY(18deg)}}
+@keyframes r1{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes r2{from{transform:rotateY(68deg) rotateZ(0)}to{transform:rotateY(68deg) rotateZ(-360deg)}}
+@keyframes let{from{opacity:0;transform:rotateX(-95deg) translateY(24px)}}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes o3{to{opacity:0;transform:scale(1.18);visibility:hidden;pointer-events:none}}
+html.sp-off #splash{display:none}html.sp-on{overflow:hidden}
+</style>
+<noscript><style>#splash{display:none}</style></noscript>
+<script>
+(function(){var d=document.documentElement,sp=document.getElementById('splash'),off=false;
+try{off=sessionStorage.getItem('splashSeen')==='1'&&!/[?&]splash\b/.test(location.search)}catch(e){}
+if(off||matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('sp-off');sp.remove();return}
+d.classList.add('sp-on');try{sessionStorage.setItem('introSeen','1');sessionStorage.setItem('splashSeen','1')}catch(e){}
+var wm=sp.querySelector('.wm');'SULTANA’S'.split('').forEach(function(c,i){var b=document.createElement('b');b.textContent=c;b.style.animationDelay=(.9+i*.09)+'s';wm.appendChild(b)});
+for(var i=0;i<30&&sp.animate;i++){var t=document.createElement('i');t.className='dust';sp.appendChild(t);var A=Math.random()*6.28,R=160+Math.random()*240;
+ t.animate([{transform:'translate3d('+Math.cos(A)*R+'px,'+Math.sin(A)*R+'px,200px)',opacity:0},{opacity:1,offset:.5},{transform:'translate3d(0,0,-100px)',opacity:0}],{duration:1400+Math.random()*900,delay:Math.random()*900,fill:'both'})}
+function end(){d.classList.remove('sp-on');sp.remove()}sp.onclick=end;setTimeout(end,4050);})();
+</script>
+<!-- ===================== /SPLASH ===================== -->
 <h1 class="seo-h1">Sultana's Cosmetics - Natural Desi Shampoo, Herbal Hair Oil &amp; Shower Gel in Pakistan</h1>
 <div class="tick" role="marquee" aria-label="Store announcements"><div class="tk"><span>7 Days Refund &amp; Exchange Policy</span><span>Delivery Within 3–5 Working Days</span><span>100% Organic Products</span><span>7 Days Refund &amp; Exchange Policy</span><span>Delivery Within 3–5 Working Days</span><span>100% Organic Products</span><span>7 Days Refund &amp; Exchange Policy</span><span>Delivery Within 3–5 Working Days</span><span>100% Organic Products</span><span>7 Days Refund &amp; Exchange Policy</span><span>Delivery Within 3–5 Working Days</span><span>100% Organic Products</span></div></div>
 <header>
@@ -568,12 +606,12 @@ body:not([data-anim="off"]) .rev-el{transform:none;transition:opacity .5s}
 <div class="sl"><img id="bn3ImgView" alt=""><div class="txt"><h2 id="bn3TitleView">100% Herbal</h2><p id="bn3SubView">No chemicals. Pure and natural.</p><a class="cta" href="#shop">Shop now</a></div></div>
 </div><div class="dots" id="dots"></div></section>
 
-<section class="dcx" id="dcx"><div class="dcx-in"><span class="dcx-badge">Limited offer</span><h2><b>Free Delivery</b> on Shampoo Orders</h2><p>Order Shampoo or Shampoo + Oil and we cover the delivery charges. You only pay for the products.</p><div class="dcx-road" aria-hidden="true"><div class="dcx-truck"><span>🚚</span></div></div><div class="dcx-tags"><i>Delivery in 3–5 working days</i><i>7-day refund and exchange</i></div></div></section>
-<section class="sec" id="shop"><h2>Our collection</h2><div class="rule"></div><p class="lead">Natural care for strong, healthy, silky hair.</p>
-<div id="ugBan"></div><div class="chips" id="chips"></div><div class="sortw"><div class="xsort" id="xsort"><button type="button" class="xs-b" id="xsB" aria-haspopup="listbox" aria-expanded="false"><span>Sort:</span><b id="xsV">Default</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="xs-m" id="xsM" role="listbox" aria-label="Sort products"><li role="option" data-v="" class="on">Default</li><li role="option" data-v="lo">Price: Low to High</li><li role="option" data-v="hi">Price: High to Low</li><li role="option" data-v="sold">Best Selling</li></ul></div></div><div class="grid" id="grid"></div></section>
-
+<section class="dcx" id="dcx"><div class="dcx-in"><span class="dcx-badge">Limited offer</span><h2><b>Free Delivery</b> on Shampoo Orders</h2><p>Order Shampoo or Shampoo + Oil and we cover the delivery charges. You only pay for the products.</p><div class="dcx-road" aria-hidden="true"><div class="dcx-truck"></div></div><div class="dcx-tags"><i>Delivery in 3–5 working days</i><i>7-day refund and exchange</i></div></div></section>
 <section class="sec"><h2>What customers say</h2><div class="rule"></div><p class="lead">Real reviews from happy customers.</p>
 <div class="rev"><button class="arr l" id="rPrev" aria-label="Previous">❮</button><div class="rv" id="rv"></div><button class="arr r" id="rNext" aria-label="Next">❯</button></div></section>
+
+<section class="sec" id="shop"><h2>Our collection</h2><div class="rule"></div><p class="lead">Natural care for strong, healthy, silky hair.</p>
+<div id="ugBan"></div><div class="chips" id="chips"></div><div class="sortw"><div class="xsort" id="xsort"><button type="button" class="xs-b" id="xsB" aria-haspopup="listbox" aria-expanded="false"><span>Sort:</span><b id="xsV">Default</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="xs-m" id="xsM" role="listbox" aria-label="Sort products"><li role="option" data-v="" class="on">Default</li><li role="option" data-v="lo">Price: Low to High</li><li role="option" data-v="hi">Price: High to Low</li><li role="option" data-v="sold">Best Selling</li></ul></div></div><div class="grid" id="grid"></div></section>
 
 <section class="story"><img id="aboutImg" alt="Sultana's Cosmetics"><div><h2>Why choose us</h2>
 <ul><li>Made with natural ingredients</li><li>Homemade with love and care</li><li>Free from harsh chemicals</li><li>Gentle for daily use</li><li>Quality you can trust</li></ul>
@@ -731,7 +769,7 @@ function payOk(){return clean($('cn').value).length>=3&&!!normPhone(clean($('cp'
 function payCheck(){const ok=payOk(),was=!payBox.classList.contains('lock');payBox.classList.toggle('lock',!ok);if(ok&&!was){payBox.classList.add('pmok');setTimeout(()=>payBox.classList.remove('pmok'),700)}}
 ['cn','cp','ca'].forEach(id=>{$(id).addEventListener('input',payCheck);$(id).addEventListener('change',payCheck)});
 $('cartBtn').addEventListener('click',()=>setTimeout(payCheck,60));payCheck();setTimeout(payCheck,800);
-payBox.addEventListener('click',e=>{if(payBox.classList.contains('lock')){e.preventDefault();e.stopImmediatePropagation();toast('Please fill in Name, Phone and Address first');}},true);
+payBox.addEventListener('click',e=>{if(payBox.classList.contains('lock')){e.preventDefault();e.stopImmediatePropagation();toast('Please fill Name, Phone and Address first');const l=$('payLk');if(l&&l.animate&&!reduceMo())l.animate({transform:['none','translateX(-7px)','translateX(7px)','none']},{duration:300});}},true);
 payBox.addEventListener('keydown',e=>{if(payBox.classList.contains('lock')&&e.key==='Enter'){e.stopImmediatePropagation();e.preventDefault()}},true);
 
 /* customer: my orders tracking */
@@ -764,7 +802,7 @@ async function refreshBox(){
     if(Date.now()-o.t>(st==='delivered'?3:14)*DAY)continue;
     const prog=r?r.progress:0,sig=o.id+'|'+st+'|'+prog;
     if(sig!==boxSig){boxSig=sig;box.dataset.id=o.id;box.dataset.st=st;
-      box.innerHTML=`<button class="tb-x" aria-label="Hide">✕</button><div class="tb-h"><b>Your order #${esc(String(o.id).slice(-6).toUpperCase())}</b><span>${esc(st==='shipped'?'On the way · '+Math.max(0,Math.min(95,Number(prog)||0))+'%':capOf(st,0))}</span></div>${trkHTML(st,prog,o.id,true)}`;animTrk()}
+      box.innerHTML=`<button class="tb-x" aria-label="Hide">✕</button><div class="tb-h"><b>Order #${esc(String(o.id).slice(-6).toUpperCase())} • ${st==='shipped'?'On the way '+Math.max(0,Math.min(95,Number(prog)||0))+'%':SLBL[st]||'Pending'}</b></div>${trkHTML(st,prog,o.id,true)}`;animTrk()}
     box.classList.add('show');return;
   }
   box.classList.remove('show');boxSig='';
@@ -893,7 +931,7 @@ $('mBuy').onclick=()=>{if(cur===null)return;cart=[{...products[cur],qty:1}];save
 function renderCart(){
   const t=cart.reduce((s,c)=>s+(c.qty||1),0);$('cartCount').textContent=t;$('cc2').textContent=t;
   $('cItems').innerHTML=cart.map((c,i)=>`<div class="cr"><img src="${esc(imgOf(c))}" alt=""><div style="flex:1"><div style="font-size:14px;font-weight:500">${esc(c.name)}</div><div style="font-size:11px;color:var(--mut)">${esc(c.sub||'')}</div><div style="font-size:13px;color:var(--wine);margin-top:2px">Rs.${fmt(num(c.price))} × ${c.qty||1}</div><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><button class="qb" data-a="d" data-i="${i}" aria-label="Less">−</button><span>${c.qty||1}</span><button class="qb" data-a="u" data-i="${i}" aria-label="More">+</button><button class="rm" data-a="r" data-i="${i}">Remove</button></div></div></div>`).join('')||'<p style="color:#999;font-size:14px;margin-top:10px">Your bag is empty</p>';
-  syncDlv();syncDbd();$('dcBan').innerHTML=hasFree()?'<div class="dcb"><span class="dcb-i">🚚</span><div><b>Delivery FREE!</b><small>No delivery charges on orders with Shampoo.</small></div></div>':'';const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'Select city':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
+  syncDlv();syncDbd();$('dcBan').innerHTML=hasFree()?'<div class="dcb"><span class="dcb-i">'+vanSVG(0)+'</span><div><b>Delivery FREE!</b><small>No delivery charges on orders with Shampoo.</small></div></div>':'';const d=delivery();$('cTot').innerHTML=cart.length?`<div class="sumr"><span>Products</span><span>Rs.${fmt(total())}</span></div><div class="sumr"><span>Delivery</span><span class="${d===0?'free':''}">${d===null?'Select city':d===0?'FREE (Rs.0)':'Rs.'+fmt(d)}</span></div><div class="sumr big"><span>Total</span><span>Rs.${fmt(total()+(d||0))}</span></div>`:'';
   updBar();
   }
   $('cItems').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='u'){const st=stockOf(cart[i]);if(st!==null&&(cart[i].qty||1)+1>st){toast('Sirf '+st+' available hain');return}cart[i].qty=(cart[i].qty||1)+1}else if(a==='d'){cart[i].qty=(cart[i].qty||1)-1;if(cart[i].qty<=0)cart.splice(i,1)}else cart.splice(i,1);saveCart();renderCart()};
@@ -968,7 +1006,7 @@ if(Date.now()-(parseInt(store.get('lastOrder','0'))||0)<30000)return fail('Pleas
   const oid=uuid();saveOrder({id:oid,name,phone:p2,city:city===FREE_CITY?FREE_CITY:'Other',address:addr,items:cart.map(c=>({name:clean(c.name),sub:clean(c.sub||''),qty:c.qty||1,price:num(c.price)})),delivery:dv,total:gt});rememberOrder({id:oid,t:Date.now(),total:gt});
   if(!AUTO_WA){openWa(url);showWaLoad(url)}
   const cb=$('chk'),lbl=AUTO_WA?'PLACE ORDER':'CONFIRM ORDER ON WHATSAPP';cb.disabled=true;cb.textContent=AUTO_WA?'Placing order…':'Opening WhatsApp…';setTimeout(()=>{cb.disabled=false;cb.textContent=lbl},AUTO_WA?1500:4000);
-  cart=[];saveCart();custSave();closeAll();renderCart();armVan(oid);if(AUTO_WA)setTimeout(playVan,300);toast(AUTO_WA?'Order placed ✓':'Opening WhatsApp…');
+  cart=[];saveCart();custSave();closeAll();renderCart();armVan(oid);toast(AUTO_WA?'Order placed ✓':'Opening WhatsApp…');
 };
 
 
@@ -988,11 +1026,11 @@ function showVan(oid){
   if(window.vanFW)vanFW(o);if(window.vanHornIntro)vanHornIntro(o);
 }
 /* truck plays when the customer comes back from WhatsApp */
-let vanPending=null;
+const VAN_DELAY=5000;let vanDue=0;let vanPending=null;
 function playVan(){if(!vanPending)return;const id=vanPending;vanPending=null;try{sessionStorage.removeItem('sultana_van')}catch(e){}showVan(id)}
-function armVan(oid){setTimeout(refreshBox,1200);vanPending=oid;try{sessionStorage.setItem('sultana_van',JSON.stringify({id:oid,t:Date.now()}))}catch(e){}setTimeout(()=>{if(vanPending&&document.visibilityState==='visible')playVan()},5000)}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vanPending)setTimeout(playVan,350)});
-window.addEventListener('pageshow',()=>{try{const v=JSON.parse(sessionStorage.getItem('sultana_van')||'null');if(v&&v.id&&Date.now()-v.t<20*60000&&!vanPending){vanPending=v.id;setTimeout(playVan,500)}}catch(e){}});
+function armVan(oid){setTimeout(refreshBox,1200);vanPending=oid;vanDue=Date.now()+VAN_DELAY;try{sessionStorage.setItem('sultana_van',JSON.stringify({id:oid,t:Date.now()}))}catch(e){}setTimeout(()=>{if(vanPending&&document.visibilityState==='visible')playVan()},VAN_DELAY)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vanPending)setTimeout(playVan,Math.max(350,vanDue-Date.now()))});
+window.addEventListener('pageshow',()=>{try{const v=JSON.parse(sessionStorage.getItem('sultana_van')||'null');if(v&&v.id&&Date.now()-v.t<20*60000&&!vanPending){vanPending=v.id;vanDue=v.t+VAN_DELAY;setTimeout(playVan,Math.max(500,vanDue-Date.now()))}}catch(e){}});
 $('vanO').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='wa'){const u=recentWa();if(u)openWa(u);return}if(b.dataset.v==='track'){closeAll();openP('myP');loadMy()}else closeAll()};
 const PPOS={};
 function capOf(st,g){return st==='shipped'?'On the way · '+g+'% of the route':st==='delivered'?'Delivered · thank you!':st==='confirmed'?'Confirmed · being packed with love':'Order received'}
@@ -1016,7 +1054,7 @@ $('faq').innerHTML=faqs.map(([a,b])=>`<div class="fq"><button aria-expanded="fal
 $('faq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 
 /* reviews: admin key reviewImgs = JSON array of image urls */
-const defRev=[["Mashallah, baal soft aur shiny ho gaye.","Ayesha · Lahore"],["Oil se baal girna kam ho gaya.","Sara · Gujranwala"],["Delivery fast thi aur quality zabardast.","Hina · Karachi"]];
+const defRev=[];
 function renderReviews(){const im=readJSON('reviewImgs',[]).filter(Boolean);
   $('rv').innerHTML=im.length?im.map(u=>`<div class="rc"><img src="${esc(u)}" alt="Customer review" loading="lazy"></div>`).join(''):defRev.map(([t,a])=>`<div class="rc t">“${esc(t)}”<small>${esc(a.toUpperCase())}</small></div>`).join('')}
 $('rNext').onclick=()=>$('rv').scrollBy({left:$('rv').clientWidth,behavior:'smooth'});
@@ -1098,6 +1136,370 @@ window.vanFW=function(root){
     var v=root.querySelector('.v-van');if(v){v.style.cursor='pointer';v.addEventListener('click',function(){window.vanHorn()})}
   };
 })();
+</script>
+
+<script id="sfx-addon">
+/* Halki, professional awaazein (WebAudio, koi audio file nahi). Sirf: bag me add, order, aur error. Menu se band ho sakti hain. */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var ctx=null,last={};
+  function off(){try{return localStorage.getItem('sultana_sfx')==='off'}catch(e){return false}}
+  function get(){if(!ctx){try{ctx=new AC()}catch(e){return null}}if(ctx.state==='suspended')ctx.resume();return ctx}
+  var S={add:[[660,0],[880,.09]],order:[[523,0],[659,.11],[784,.22]],error:[[294,0],[247,.12]]};
+  function play(n){
+    var now=Date.now();if(off()||document.hidden||(last[n]&&now-last[n]<(n==='order'?4000:300)))return;
+    var c=get();if(!c)return;last[n]=now;
+    S[n].forEach(function(p){var t=c.currentTime+p[1],o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=p[0];
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3)})
+  }
+  ['pointerdown','keydown'].forEach(function(e){addEventListener(e,get,{capture:true,passive:true,once:true})});
+  function watch(id,cb,o){var el=document.getElementById(id);if(el)new MutationObserver(function(){cb(el)}).observe(el,o)}
+  var TXT={childList:true,characterData:true,subtree:true};
+  watch('toast',function(el){var m=el.textContent.trim();
+    if(/^added to bag/i.test(m))play('add');else if(/out of stock|available hain/i.test(m))play('error');else if(/^order placed/i.test(m))play('order')},TXT);
+  ['err','rvErr'].forEach(function(id){watch(id,function(el){if(el.textContent.trim())play('error')},TXT)});
+  watch('vanO',function(el){if(el.classList.contains('show'))play('order')},{attributes:true,attributeFilter:['class']});
+  var b=document.createElement('button');b.type='button';b.className='replay';
+  function label(){b.textContent='Sounds: '+(off()?'Off':'On')}
+  b.onclick=function(){try{localStorage.setItem('sultana_sfx',off()?'on':'off')}catch(e){}label();play('add')};
+  label();var m=document.getElementById('menu');if(m)m.appendChild(b);
+})();
+</script>
+<style id="up-css">
+#pgb{position:fixed;top:0;left:0;right:0;height:2px;background:#C9A45C;transform:scaleX(0);transform-origin:0 50%;z-index:101;pointer-events:none}
+header{transition:padding .25s,box-shadow .25s}header.sh{padding-top:5px;padding-bottom:5px;box-shadow:0 8px 24px rgba(18,14,12,.14);backdrop-filter:blur(16px)}
+.sp-panel{background:#120E0C}
+.sp-stage::after{content:"";width:22px;height:22px;margin-top:18px;border:2px solid rgba(201,164,92,.25);border-top-color:#C9A45C;border-radius:50%;animation:upSp .7s linear infinite}@keyframes upSp{to{transform:rotate(1turn)}}
+.sl:not(.on) .txt{opacity:0;visibility:hidden}
+.sl.on img{animation:upKb 6s ease-out both}@keyframes upKb{from{transform:scale(1)}to{transform:scale(1.1) translate(-1.2%,-1%)}}
+.sl.on .txt>*{animation:upIn .7s ease-out both}.sl.on .txt>*+*{animation-delay:.15s}@keyframes upIn{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(18px)}}
+#upDust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#dcx{position:relative;overflow:hidden}#dcx::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(201,164,92,.35) 50%,transparent 60%);transform:translateX(-100%);animation:upSh 3.2s linear infinite;pointer-events:none}@keyframes upSh{to{transform:translateX(100%)}}
+button{position:relative}.up-r{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#C9A45C;pointer-events:none}
+@media(pointer:fine){}
+#cItems,#cTot{overflow-wrap:anywhere}button,input,select,textarea{}
+@media(prefers-reduced-motion:reduce){#upDust{display:none}}
+</style>
+<script id="up-js">
+(function(){
+var still=reduceMo(),low=(navigator.hardwareConcurrency||8)<=4,head=document.querySelector('header');
+var bar=document.createElement('div');bar.id='pgb';document.body.appendChild(bar);
+function onScroll(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')';head.classList.toggle('sh',scrollY>30)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* hard stock cap, also for bags saved earlier */
+var rc=renderCart;renderCart=function(){var changed=false;cart=cart.filter(function(c){var st=stockOf(c);if(st!==null&&(c.qty||1)>st){changed=true;c.qty=st}return st!==0||(changed=true,false)});if(changed)saveCart();rc()};
+/* one review per 30 seconds */
+$('rvSend').addEventListener('click',function(e){var w=30000-(Date.now()-(+localStorage.getItem('sultana_rv_at')||0));
+ if(w>0){e.preventDefault();e.stopImmediatePropagation();toast('Please wait '+Math.ceil(w/1000)+' seconds before another review');return}
+ if($('rvName').value.trim()&&rvStar>0)localStorage.setItem('sultana_rv_at',Date.now())},true);
+renderCart();
+if(still)return;
+var cc=$('cartCount');new MutationObserver(function(){$('cartBtn').animate({transform:['scale(1)','scale(1.3,.8)','scale(.9,1.1)','scale(1)']},{duration:450})}).observe(cc,{childList:true});
+document.addEventListener('pointerdown',function(e){var b=e.target.closest('.ok,[data-add]');if(!b||b.disabled)return;var r=b.getBoundingClientRect(),d=document.createElement('span');d.className='up-r';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';b.appendChild(d);d.animate({transform:['scale(1)','scale(9)'],opacity:[.5,0]},500).onfinish=function(){d.remove()}});
+if(low)return;
+if(matchMedia('(pointer:fine)').matches){var g=$('grid'),last;g.addEventListener('pointermove',function(e){var c=e.target;while(c&&c.parentNode!==g)c=c.parentNode;if(last&&last!==c)last.style.transform='';last=c;if(!c)return;var r=c.getBoundingClientRect();c.style.transform='perspective(800px) rotateY('+((e.clientX-r.left)/r.width-.5)*6+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*6+'deg)'});g.addEventListener('pointerleave',function(){if(last)last.style.transform=''})}
+
+})();
+</script>
+<style id="lux-css">
+header{--paper:#1E171D;--txt:#F6F2EC;--ink:#C9A45C;--onink:#120E0C;--gold:#C9A45C;--line:rgba(201,164,92,.5);color:var(--txt);border-bottom:1px solid #C9A45C}
+header .logo img{filter:brightness(2.1) saturate(1.15)}
+h2,h3.s{letter-spacing:-.01em}.lead{font-family:'Cormorant Garamond',serif;font-style:italic}
+.pan{border:1px solid #C9A45C}
+@media(pointer:fine){}
+.pan{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#dcx h2{}
+#payBox::before{content:"Payment locked  ○━";display:block;white-space:pre;text-align:right;font-size:12px;color:var(--wine);margin-bottom:6px}
+#payBox:not(.lock)::before{content:"Payment unlocked  ━●";color:var(--gold)}
+</style>
+<script id="lux-js">
+(function(){
+/* customer details, also keyed by phone */
+var K='sc_customers';function all(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+['cn','cp','ca'].forEach(function(id){$(id).addEventListener('change',function(){var k=normPhone($('cp').value),m=all();if(!k)return;
+ if(id==='cp'&&m[k]){if(!$('cn').value)$('cn').value=m[k].n;if(!$('ca').value)$('ca').value=m[k].a;custSave();payCheck()}
+ m[k]={n:$('cn').value,a:$('ca').value};try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}})});
+if(reduceMo())return;
+/* collapse a bag row before removing it */
+$('cItems').addEventListener('click',function(e){var b=e.target.closest('button[data-a="r"]');if(!b||b.dataset.go)return;var row=b.closest('.cr');if(!row||!row.animate)return;e.stopPropagation();b.dataset.go=1;row.style.overflow='hidden';row.animate({height:[row.offsetHeight+'px','0px'],opacity:[1,0]},{duration:260,fill:'forwards'}).onfinish=function(){b.click()}},true);
+if((navigator.hardwareConcurrency||8)<=4)return;
+function load(src,cb){var t=document.createElement('script');t.src=src;t.onload=cb;document.head.appendChild(t)}
+function st(){load('https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js',function(){gsap.registerPlugin(ScrollTrigger);
+ function cards(){ScrollTrigger.getAll().forEach(function(t){if(t.vars.id==='c')t.kill()});ScrollTrigger.batch('#grid>*',{id:'c',once:true,onEnter:function(a){gsap.from(a,{y:36,duration:.7,stagger:.08,ease:'power3.out',clearProps:'transform'})}})}
+ var rp=renderProducts;renderProducts=function(){rp();cards()};cards();
+ gsap.from('footer>*',{y:40,stagger:.12,duration:.8,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'footer',start:'top 90%'}})})}
+if(window.gsap)st();else load('https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js',st);
+})();
+</script>
+<style id="skin-css">
+html[data-theme]:not([data-theme=noir]) header{--paper:var(--foot);--ink:var(--gold);border-color:var(--gold)}
+html.dk input,html.dk textarea,html.dk select,html.dk #mGal .gd i.on,html.dk .v-bub,html.dk .pml,html.dk .logo img,html.dk .pmc,html.dk .pdh img,html.dk .story .btn:hover{background-color:var(--ivory);color:var(--txt)}
+.skins{display:flex;gap:10px;padding:14px 0;flex-wrap:wrap}.skins button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold)}.skins button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:3px}
+.replay{display:block;padding:8px 0;text-decoration:underline;font-size:13px;text-align:left}
+</style>
+<script id="skin-js">
+(function(){
+var V=['paper','ivory','txt','ink','onink','gold','wine','foot'],T={
+noir:['Original','#3a1346'],
+rose:['Rose quartz','#9E5A63','#FBF6F4','#EFE3E0','#2b1a1e','#9E5A63','#ffffff','#9E5A63','#8a4852','#2b1a1e'],
+emerald:['Emerald hammam','#132922','#0B1915','#132922','#F3EFE4','#D4AF6A','#0B1915','#D4AF6A','#7CA998','#132922'],
+midnight:['Midnight velvet','#C85A7C','#110D1A','#1D162C','#F5EEF4','#E0A96D','#110D1A','#E0A96D','#C85A7C','#1D162C'],
+sand:['Warm sand','#C48B72','#F5EFE6','#E7D8C9','#2c1f18','#A65E3E','#ffffff','#8c4c30','#A65E3E','#2c1f18']},base=applyTheme,box=document.createElement('div');
+function cur(){var k;try{k=localStorage.getItem('sultana_skin')}catch(e){}return T[k]?k:'noir'}
+function paint(){var k=cur(),d=document.documentElement;d.dataset.theme=k;d.classList.toggle('dk',k==='emerald'||k==='midnight');
+ if(k!=='noir')V.forEach(function(v,i){d.style.setProperty('--'+v,T[k][i+2])});
+ [].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)})}
+box.className='skins';Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.background=T[k][1];b.setAttribute('aria-label',T[k][0]+' theme');b.title=T[k][0];
+ b.onclick=function(){try{localStorage.setItem('sultana_skin',k)}catch(e){}base();paint()};box.appendChild(b)});
+applyTheme=function(){base();paint()};$('menu').appendChild(box);paint();
+[$('menu'),$('contact')].forEach(function(el){var r=document.createElement('button');r.type='button';r.className='replay';r.textContent='Replay intro';r.onclick=function(){try{sessionStorage.removeItem('splashSeen')}catch(e){}scrollTo(0,0);location.reload()};el.appendChild(r)});
+})();
+</script>
+<style id="nav-css">
+#logo>img,#logo>b,#logo>small{display:none!important}
+#logo .wmk{font:600 clamp(22px,6.4vw,30px)/1.2 'Cormorant Garamond',serif;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+#chips{position:relative}
+#pill{position:absolute;left:0;top:0;background:var(--ink);border-radius:var(--r);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s,height .2s}
+</style>
+<script id="nav-js">
+(function(){
+var w=document.createElement('span');w.className='wmk';w.textContent='SULTANA’S';$('logo').appendChild(w);$('logo').setAttribute('aria-label','Sultana’s Cosmetics home');
+document.querySelector('header').appendChild($('srch'));
+var pill=document.createElement('span');pill.id='pill';
+function move(){var on=document.querySelector('#chips .chip.on');if(!on){pill.remove();return}
+ if(pill.parentNode!==$('chips'))$('chips').appendChild(pill);
+ pill.style.width=on.offsetWidth+'px';pill.style.height=on.offsetHeight+'px';pill.style.transform='translate('+on.offsetLeft+'px,'+on.offsetTop+'px)'}
+var base=renderChips;renderChips=function(){var from=pill.style.cssText;base();if(from){pill.style.cssText=from;$('chips').appendChild(pill);pill.offsetWidth}move()};
+move();addEventListener('resize',move);if(document.fonts)document.fonts.ready.then(move);
+})();
+</script>
+<style id="gfx-css">
+body::after{content:"";position:fixed;inset:-60px;z-index:99999;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .8s steps(4) infinite}
+@keyframes grain{25%{transform:translate(20px,-15px)}50%{transform:translate(-18px,12px)}75%{transform:translate(12px,20px)}}
+#spot{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px;border-radius:50%;pointer-events:none;z-index:90;background:radial-gradient(circle,rgba(201,164,92,.14),transparent 65%)}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+</style>
+<script id="gfx-js">
+(function(){
+if(reduceMo())return;
+if((navigator.hardwareConcurrency||8)<=4){var st=document.createElement('style');st.textContent='body::after{display:none}';document.head.appendChild(st);return}
+var txt=function(){return document.querySelectorAll('.sl .txt')};
+addEventListener('scroll',function(){if(scrollY<700)[].forEach.call(txt(),function(t){t.style.transform='translateY('+scrollY*.18+'px)'})},{passive:true});
+var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.animate({transform:['scaleX(0)','scaleX(1)']},{duration:900,easing:'ease-out'});io.unobserve(e.target)}})});
+[].forEach.call(document.querySelectorAll('.rule'),function(r){io.observe(r)});
+if(!matchMedia('(pointer:fine)').matches)return;
+var sp=document.createElement('div');sp.id='spot';document.body.appendChild(sp);
+addEventListener('pointermove',function(e){sp.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+[$('cartBtn'),$('menuBtn'),$('chk')].forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.18+'px,'+(e.clientY-r.top-r.height/2)*.3+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+})();
+</script>
+<style id="list-css">
+.dcb-i{display:inline-block;width:52px;flex:none}.dcb-i .van{width:100%;display:block}
+.rc.t .st{display:block;color:var(--gold);letter-spacing:3px;font-size:16px;margin-bottom:8px}
+</style>
+<script id="rev-js">
+(function(){
+var rows=[],base=renderReviews,rv=$('rv'),hold=false;
+function show(){rows.forEach(function(r){var n=Math.max(1,Math.min(5,Math.round(r.stars)||5)),d=document.createElement('div');d.className='rc t';
+ d.innerHTML='<span class="st" aria-label="'+n+' stars">'+'★★★★★'.slice(0,n)+'</span>“'+esc(r.comment)+'”<small>'+esc(r.name)+'</small>';rv.appendChild(d)})}
+renderReviews=function(){base();show()};
+if(sbOn())fetch(SB_URL+'/rest/v1/reviews?select=name,stars,comment&order=created_at.desc&limit=12',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[]}).then(function(j){rows=j.filter(function(r){return r.comment});renderReviews()}).catch(function(){});
+['pointerenter','touchstart','focusin'].forEach(function(e){rv.addEventListener(e,function(){hold=true},{passive:true})});
+['pointerleave','touchend','focusout'].forEach(function(e){rv.addEventListener(e,function(){hold=false},{passive:true})});
+if(!reduceMo())setInterval(function(){if(hold||document.hidden)return;var end=rv.scrollLeft+rv.clientWidth>=rv.scrollWidth-4;rv.scrollTo({left:end?0:rv.scrollLeft+(rv.firstElementChild?rv.firstElementChild.offsetWidth:rv.clientWidth)+12,behavior:'smooth'})},4500);
+})();
+</script>
+<style id="my-css">.rc.shot{display:flex;align-items:center;justify-content:center}.rc.shot img{width:100%;max-width:400px;max-height:600px;object-fit:contain}</style>
+<style id="rvanim-css">
+.rv .rc.in{animation:rvIn .7s cubic-bezier(.16,1,.3,1) both}
+.rv .rc.in>*{animation:rvUp .6s .15s ease-out both}
+@keyframes rvIn{from{opacity:0;transform:translateX(50px) scale(.9) rotate(2deg)}}
+@keyframes rvUp{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.rv .rc,.rv .rc>*{animation:none!important}}
+</style>
+<script id="rvanim-js">
+(function(){
+if(!('IntersectionObserver' in window))return;
+var rv=$('rv'),io=new IntersectionObserver(function(a){a.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.35});
+function watch(){io.disconnect();[].forEach.call(rv.children,function(c){io.observe(c)})}
+new MutationObserver(watch).observe(rv,{childList:true});watch();
+})();
+</script>
+<style id="size-css">
+.rv .rc.shot img{width:auto;max-width:min(100%,340px);max-height:440px}
+.rv .rc{overflow:auto}
+</style>
+<style id="banner-css">
+
+
+</style>
+<style id="logo-css">
+#splash .lg{width:min(68vw,300px);background:#F6F2EC;padding:18px;border-radius:14px;border:1px solid #C9A45C;animation:spUp .6s .2s both}
+html header{background:#fbf8f3!important;--paper:#fbf8f3;--txt:#24122b;--ink:#3a1346;--onink:#fff;--gold:#94702a;color:#24122b!important;border-bottom:1px solid rgba(36,18,43,.14)}
+html #logo>img{display:block!important;filter:none!important}
+#logo .wmk{display:none}
+
+.hero .dots{bottom:4px}
+</style>
+<style id="rvsize-css">
+body::after,#spot{display:none!important}
+html .rv .rc{flex:0 0 min(78%,290px);overflow:auto;scroll-snap-align:center}
+html .rv .rc.shot{padding:8px;overflow:hidden}
+html .rv .rc.shot img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+html .rv .rc.t{display:flex;flex-direction:column;justify-content:safe center}
+</style>
+<style id="psize-css">
+</style>
+<style id="fit-css">
+</style>
+<style id="pro-css">
+
+body::after,#spot,#upDust,#dcx::after{display:none!important}
+.sec>h2{font-weight:600;text-align:center}
+.sec>.lead{text-align:center;font-style:normal;font-family:inherit;opacity:.75}
+.sec>.rule{}
+html .rv .rc{background:#fff;border:1px solid rgba(36,18,43,.10);border-radius:14px}
+html.dk .rv .rc{background:var(--ivory)}
+@media(min-width:900px){}
+</style>
+<style id="resp-css">
+.sec>.lead,.sec>.rule{}
+.sec>.rev,.sec>.cmp,.sec>.faq{}
+@media(max-width:699px){html .story img{object-fit:cover}}
+@media(min-width:900px){
+html header{display:flex!important;align-items:center}
+html header #logo{order:1}
+html header>*{order:3}html header>:first-child{order:0}html header>:has(#logo),html header>#logo{order:1}html header>:has(#cartBtn){order:3}html #logo>img{}
+html .hero{border-radius:16px;overflow:hidden}
+
+html .dcx{}
+html .story{border-radius:16px;overflow:hidden;align-items:stretch}
+html .story img{object-fit:cover}
+}
+@media(min-width:1100px){}
+</style>
+<style id="store-css">
+@media(max-width:899px){}
+html .rv .rc.q{height:auto;min-height:250px;text-align:left;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 6px 20px rgba(36,18,43,.07)}
+.rc.q .st{color:var(--gold);letter-spacing:3px}.rc.q p{margin:0;font-size:17px;line-height:1.55}.rc.q p[dir=rtl]{line-height:2.1;text-align:right}.rc.q small{opacity:.65;font-size:12px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pchips span{border:1px solid rgba(36,18,43,.14);border-radius:8px;padding:7px 11px;font-size:13px}
+.pacc details{border-bottom:1px solid rgba(36,18,43,.12);padding:12px 0}.pacc summary{font-weight:600;cursor:pointer}.pacc p{margin:8px 0 0;font-size:14px;line-height:1.7}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}.stats div{background:var(--ivory);border-radius:12px;padding:18px}.stats b{display:block;font:600 30px 'Cormorant Garamond',serif}.stats span{font-size:13px;opacity:.7}
+.cta{text-align:center;background:var(--ivory);border-radius:14px}.cta a{display:inline-block;margin-top:8px;background:var(--ink);color:var(--onink);padding:13px 32px;border-radius:8px;text-decoration:none}
+</style>
+<script id="store-js">
+(function(){
+var Q=[["I have been using sultana's hair oil for a few weeks… In 3weeks mein mera hairfall kafi had tk km hua hai and my frizzy & dry hair has become so much shiny, soft and manageable. Meri taraf se yeh 10/10 hai.",5,'Customer message on WhatsApp'],
+["sister g ye dakhy bal mri beti k… ap k shampoo ka kmal",0,'Customer message on WhatsApp'],
+["آپکا آئل اور شیمپو استعمال کیا… ختم ہوا تو انشاءاللہ پھر آرڈر کرونگی",0,'WhatsApp message, shared for our lucky draw',1]];
+var rr=renderReviews;renderReviews=function(){rr();var rv=$('rv');[].slice.call(rv.children).forEach(function(c){if(!c.classList.contains('t')&&!c.querySelector('img'))c.remove()});
+ rv.insertAdjacentHTML('afterbegin',Q.map(function(q){return '<div class="rc t q">'+(q[1]?'<span class="st" aria-label="10 out of 10">★★★★★</span>':'')+'<p'+(q[3]?' dir="rtl" lang="ur"':'')+'>“'+esc(q[0])+'”</p><small>'+q[2]+'</small></div>'}).join(''))};
+renderReviews();
+var box=document.createElement('div');document.querySelector('#modal .mbt').after(box);
+var om=openModal;openModal=function(i){om(i);var x=products[i];if(!x)return;var n=x.name+' '+x.cat,lice=/lice/i.test(n),combo=x.cat==='Combo',gel=x.cat==='Shower Gel',oil=!lice&&!combo&&/oil/i.test(n),sh=!combo&&!gel&&!oil&&!lice&&/shampoo/i.test(n);
+ var chips=lice?['For age 3 and above','Patch test first','Use a fine comb']:gel?['Gentle cleansing','Soft, smooth skin','Floral fragrance']:['100% Herbal','Natural shine','Stronger hair'],acc=[];
+ if(oil)acc.push(['How to use','Apply lightly warmed oil to clean hair at night, two to three times a week. Wash the next day.']);
+ if(sh)acc.push(['How to use','Mix the shampoo with water, apply to the scalp and work into a lather. Leave for 5 to 6 minutes, then rinse.'],['Ingredients','Amla, reetha, shikakai, flaxseed (alsi), fenugreek (methi), kalonji, neem and other herbs.']);
+ if(lice)acc.push(['How to use','For age 3 and above only. Read the full instructions on the bottle and do a patch test first.']);
+ acc.push(['Delivery','3 to 5 working days. Free delivery on shampoo orders.'],['Return and refund','7-day refund and exchange. See the Return Policy for details.']);
+ box.innerHTML='<div class="pchips">'+chips.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div><div class="pacc">'+acc.map(function(a){return '<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>'}).join('')+'</div>'};
+var sec=document.createElement('section');sec.className='sec';sec.innerHTML='<div class="stats"><div><b>100%</b><span>Herbal care</span></div><div><b>7 days</b><span>Refund and exchange</span></div><div><b>3–5 days</b><span>Delivery time</span></div><div><b>Free</b><span>Delivery on shampoo orders</span></div></div><div class="cta"><h2>Ready to transform your hair routine?</h2><a href="#shop">Shop hair care</a></div>';
+$('contact').before(sec);
+var h=$('rv').closest('.sec').querySelector('h2');if(h)h.textContent='Customer stories';
+})();
+</script>
+<style>@media(max-width:699px){html .rev .arr{display:none}}</style>
+<style id="ba-css">
+.cta .all{display:block;margin-top:14px;background:none;color:inherit;padding:0;text-decoration:underline;font-size:14px}
+</style>
+<script id="ba-js">
+(function(){
+var sh=document.querySelector('.stats').closest('section');
+var a=document.createElement('a');a.className='all';a.href='#shop';a.textContent='View all products';document.querySelector('.cta').appendChild(a);
+if(reduceMo()||!('IntersectionObserver' in window))return;
+var st=document.querySelector('.stats'),io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+ [].forEach.call(st.querySelectorAll('b'),function(b){var end=b.textContent,t0=null;if(!/\d/.test(end))return;
+  requestAnimationFrame(function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1200);b.textContent=end.replace(/\d+/g,function(n){return Math.round(n*k)});if(k<1)requestAnimationFrame(step)})})},{threshold:.4});
+io.observe(st);
+})();
+</script>
+<style id="rvpic-css">
+html .rv .rc.pic{flex:0 0 100%;height:auto;max-height:none;padding:0;overflow:hidden}
+.rc.pic img{width:100%;height:auto;display:block}
+</style>
+<script>document.body.appendChild(document.getElementById('srch'));</script>
+<style id="final-fix">
+#chips .chip{z-index:1}#chips #pill{z-index:0}
+.sec>.rule{margin-left:auto;margin-right:auto}
+.sec>.lead,.sec>.cmp,.sec>.faq,.cta{margin-left:auto;margin-right:auto}
+html .rc.q small{opacity:1;color:#6d5220}
+html.dk .rc.q small{color:var(--gold)}
+@media(min-width:900px){
+ html header .hr{margin-left:auto}
+ html .rev{max-width:1040px;padding:0 48px}
+ html .rv{scroll-snap-type:x proximity}
+ html .rv .rc,html .rv .rc.q{min-width:0;flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start}
+ html .rv .rc.pic{flex-basis:calc((100% - 24px)/3)}
+ html .rev .arr.l{left:0}html .rev .arr.r{right:0}
+}
+</style>
+<style id="theme-fix">
+html #logo>img,html.dk #logo>img{background:transparent!important}
+html.dk .hero,html.dk .story{background:var(--foot)}
+html .dcx .dcx-badge{color:var(--onink)}
+html.dk #cItems button[data-a="r"]{color:#ff9d9d}
+</style>
+<style id="menu-pro-css">
+#menu{padding:0 0 24px;overflow-y:auto;overscroll-behavior:contain}
+#menu>div:not([class]){display:none}
+#menu .mh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+#menu .mh b{font:600 22px 'Cormorant Garamond',serif;letter-spacing:.1em}
+#menu .mh .xb{position:static;width:38px;height:38px;border-radius:50%;border:1px solid var(--line)}
+#menu .ml{padding:18px 22px 6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+#menu a{display:flex;align-items:center;gap:14px;margin:0 10px;padding:11px 12px;border:0;border-radius:10px;font:500 16px/1.3 Jost,system-ui,sans-serif;text-decoration:none;color:inherit}
+#menu a:active,#menu a:hover{background:var(--ivory)}
+#menu a svg{width:20px;height:20px;flex:none;color:var(--gold)}
+#menu a::after{content:"›";margin-left:auto;font-size:20px;opacity:.35}
+#menu .mset{margin:16px 22px 0;padding-top:6px;border-top:1px solid var(--line)}
+#menu .mset .replay{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 0;text-decoration:none;font-size:15px}
+#menu .sw{width:40px;height:22px;border-radius:11px;background:#bbb;position:relative;flex:none}
+#menu .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+#menu [aria-checked=true] .sw{background:var(--gold)}#menu [aria-checked=true] .sw::after{left:21px}
+#menu .skins{justify-content:space-between;flex-wrap:nowrap;padding:8px 4px 14px}
+#menu .mset small{display:block;padding-top:10px;font-size:15px}
+</style>
+<script id="menu-pro">
+(function(){
+var m=document.getElementById('menu');if(!m)return;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function icon(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+var I={All:'M4 11l8-7 8 7M6 10v10h12V10','Shampoo':'M9 3h6M12 3v4M8 7h8l1 3v11H7V10z','Hair Oil':'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z','Shower Gel':'M5 11a7 7 0 0 1 14 0zM8 15v1M12 16v2M16 15v1M12 4V2','Combo':'M4 9h16v11H4zM4 9h16M12 9v11M12 9C8 9 6 3 12 6c6-3 4 3 0 3','Under Garments':'M8 4l-5 4 3 4 2-1v9h8v-9l2 1 3-4-5-4c-1 3-7 3-8 0z',
+mMy:'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',mApp:'M12 4v11M8 11l4 4 4-4M5 20h14',mContact:'M5 4h4l2 5-2.500 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2'};
+var links=[].slice.call(m.querySelectorAll('a'));
+links.forEach(function(a){var k=a.id||a.getAttribute('data-cat'),t=a.textContent.replace(/^[^A-Za-z]+/,'');a.innerHTML=(I[k]?icon(I[k]):'')+'<span>'+t+'</span>'});
+var head=el('div','mh');head.appendChild(el('b','','SULTANA\u2019S'));head.appendChild(document.getElementById('menuX'));
+m.insertBefore(head,m.firstChild);
+m.appendChild(el('div','ml','Shop'));
+links.forEach(function(a){if(!a.id)m.appendChild(a)});
+m.appendChild(el('div','ml','Help & orders'));
+links.forEach(function(a){if(a.id)m.appendChild(a)});
+var set=el('div','mset'),btns=[].slice.call(m.querySelectorAll('button.replay')),skins=m.querySelector('.skins');
+var snd=btns.filter(function(b){return /^Sounds/.test(b.textContent)})[0];
+if(snd){var sync=function(){var on=true;try{on=localStorage.getItem('sultana_sfx')!=='off'}catch(e){}snd.innerHTML='<span>Sounds</span><i class="sw"></i>';snd.setAttribute('role','switch');snd.setAttribute('aria-checked',on)};
+ var old=snd.onclick;snd.onclick=function(){old();sync()};sync();set.appendChild(snd)}
+if(skins){set.appendChild(el('small','','Theme'));set.appendChild(skins)}
+btns.forEach(function(b){if(b!==snd)set.appendChild(b)});
+m.appendChild(set);
+})();
+</script>
+<script id="srch-close">
+(function(){var s=document.getElementById('srch'),i=document.getElementById('sIn');if(!s||!i)return;
+var b=document.createElement('button');b.type='button';b.id='sX';b.textContent='\u2715';b.setAttribute('aria-label','Close search');
+b.style.cssText='position:absolute;right:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;font-size:16px';
+i.style.paddingRight='48px';s.appendChild(b);
+b.onclick=function(){i.value='';i.dispatchEvent(new Event('input'));closeAll()};})();
 </script>
 </body>
 </html>
