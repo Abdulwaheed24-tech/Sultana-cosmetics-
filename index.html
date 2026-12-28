@@ -142,7 +142,6 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--pape
 .rev{position:relative;max-width:420px;margin:0 auto}
 .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px}.rv::-webkit-scrollbar{display:none}
 .rc{min-width:100%;scroll-snap-align:center;border:1px solid var(--line);background:var(--paper)}.rc img{width:100%;display:block}
-.rc.t{padding:30px 24px;text-align:center;font-family:var(--hf);font-size:22px;line-height:1.4}.rc.t small{display:block;margin-top:14px;font-family:Jost;font-size:12px;letter-spacing:2px;color:var(--gold)}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--paper);border:1px solid var(--line);z-index:2;font-size:14px}.arr.l{left:-10px}.arr.r{right:-10px}
 footer{background:var(--foot);color:#bfb3a2;padding:48px 28px 100px}
 footer h4{font-family:var(--hf);color:#fff;font-size:20px;font-weight:600;margin:0 0 10px}
@@ -512,8 +511,6 @@ header{background:var(--paper);backdrop-filter:none;padding:8px 14px;border-bott
 
 /* reviews */
 .rc{border-radius:var(--rc);background:var(--ivory);border-color:transparent}
-.rc.t{text-align:left;font-size:24px}
-.rc.t small{letter-spacing:.02em;font-size:13px}
 .arr{border-radius:50%;background:var(--ink);color:var(--onink);border:0}
 
 /* story */
@@ -540,7 +537,6 @@ footer a:hover{color:#fff}
 .cp{border-top-color:rgba(255,255,255,.14)}
 
 /* motion: keep content calm */
-.rc.t{padding:30px 44px}
 body:not([data-anim="off"]) .rev-el{transform:none;transition:opacity .5s}
 @media(prefers-reduced-motion:reduce){.tk{animation:none}.track{transition:none}html{scroll-behavior:auto}}
 
@@ -1054,9 +1050,10 @@ $('faq').innerHTML=faqs.map(([a,b])=>`<div class="fq"><button aria-expanded="fal
 $('faq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 
 /* reviews: admin key reviewImgs = JSON array of image urls */
-const defRev=[];
-function renderReviews(){const im=readJSON('reviewImgs',[]).filter(Boolean);
-  $('rv').innerHTML=im.length?im.map(u=>`<div class="rc"><img src="${esc(u)}" alt="Customer review" loading="lazy"></div>`).join(''):defRev.map(([t,a])=>`<div class="rc t">“${esc(t)}”<small>${esc(a.toUpperCase())}</small></div>`).join('')}
+let rvSig=null;
+function renderReviews(){const im=readJSON('reviewImgs',[]).filter(Boolean),sig=JSON.stringify(im);if(sig===rvSig)return;rvSig=sig;
+  $('rv').closest('.sec').hidden=!im.length;
+  $('rv').innerHTML=im.map(u=>`<div class="rc"><img src="${esc(u)}" alt="Customer review" loading="lazy" decoding="async"></div>`).join('')}
 $('rNext').onclick=()=>$('rv').scrollBy({left:$('rv').clientWidth,behavior:'smooth'});
 $('rPrev').onclick=()=>$('rv').scrollBy({left:-$('rv').clientWidth,behavior:'smooth'});
 
@@ -1297,40 +1294,24 @@ addEventListener('pointermove',function(e){sp.style.transform='translate('+e.cli
 </script>
 <style id="list-css">
 .dcb-i{display:inline-block;width:52px;flex:none}.dcb-i .van{width:100%;display:block}
-.rc.t .st{display:block;color:var(--gold);letter-spacing:3px;font-size:16px;margin-bottom:8px}
 </style>
 <script id="rev-js">
 (function(){
-var rows=[],base=renderReviews,rv=$('rv'),hold=false;
-function show(){rows.forEach(function(r){var n=Math.max(1,Math.min(5,Math.round(r.stars)||5)),d=document.createElement('div');d.className='rc t';
- d.innerHTML='<span class="st" aria-label="'+n+' stars">'+'★★★★★'.slice(0,n)+'</span>“'+esc(r.comment)+'”<small>'+esc(r.name)+'</small>';rv.appendChild(d)})}
-renderReviews=function(){base();show()};
-if(sbOn())fetch(SB_URL+'/rest/v1/reviews?select=name,stars,comment&order=created_at.desc&limit=12',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[]}).then(function(j){rows=j.filter(function(r){return r.comment});renderReviews()}).catch(function(){});
-['pointerenter','touchstart','focusin'].forEach(function(e){rv.addEventListener(e,function(){hold=true},{passive:true})});
-['pointerleave','touchend','focusout'].forEach(function(e){rv.addEventListener(e,function(){hold=false},{passive:true})});
-if(!reduceMo())setInterval(function(){if(hold||document.hidden)return;var end=rv.scrollLeft+rv.clientWidth>=rv.scrollWidth-4;rv.scrollTo({left:end?0:rv.scrollLeft+(rv.firstElementChild?rv.firstElementChild.offsetWidth:rv.clientWidth)+12,behavior:'smooth'})},4500);
-})();
-</script>
-<style id="my-css">.rc.shot{display:flex;align-items:center;justify-content:center}.rc.shot img{width:100%;max-width:400px;max-height:600px;object-fit:contain}</style>
-<style id="rvanim-css">
-.rv .rc.in{animation:rvIn .7s cubic-bezier(.16,1,.3,1) both}
-.rv .rc.in>*{animation:rvUp .6s .15s ease-out both}
-@keyframes rvIn{from{opacity:0;transform:translateX(50px) scale(.9) rotate(2deg)}}
-@keyframes rvUp{from{opacity:0;transform:translateY(18px)}}
-@media(prefers-reduced-motion:reduce){.rv .rc,.rv .rc>*{animation:none!important}}
-</style>
-<script id="rvanim-js">
-(function(){
+var rv=$('rv'),until=0,touching=false,seen=false;
+function wait(){until=Date.now()+6000}
+rv.addEventListener('touchstart',function(){touching=true},{passive:true});
+['touchend','touchcancel'].forEach(function(e){rv.addEventListener(e,function(){touching=false;wait()},{passive:true})});
+['pointermove','wheel','focusin'].forEach(function(e){rv.addEventListener(e,wait,{passive:true})});
+['rPrev','rNext'].forEach(function(id){$(id).addEventListener('click',wait)});
+var still=reduceMo()||document.body.dataset.anim==='off';
 if(!('IntersectionObserver' in window))return;
-var rv=$('rv'),io=new IntersectionObserver(function(a){a.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.35});
-function watch(){io.disconnect();[].forEach.call(rv.children,function(c){io.observe(c)})}
-new MutationObserver(watch).observe(rv,{childList:true});watch();
+if(!still)rv.classList.add('wait');
+new IntersectionObserver(function(a){seen=a[0].isIntersecting;if(seen&&!still){rv.classList.remove('wait');rv.classList.add('go')}},{threshold:.25}).observe(rv);
+if(!still)setInterval(function(){var c=rv.children;if(!seen||touching||document.hidden||Date.now()<until||c.length<2)return;
+ var step=c[1].offsetLeft-c[0].offsetLeft,end=rv.scrollLeft+rv.clientWidth>=rv.scrollWidth-4;
+ rv.scrollTo({left:end?0:rv.scrollLeft+step,behavior:'smooth'})},4500);
 })();
 </script>
-<style id="size-css">
-.rv .rc.shot img{width:auto;max-width:min(100%,340px);max-height:440px}
-.rv .rc{overflow:auto}
-</style>
 <style id="banner-css">
 
 
@@ -1345,10 +1326,11 @@ html #logo>img{display:block!important;filter:none!important}
 </style>
 <style id="rvsize-css">
 body::after,#spot{display:none!important}
-html .rv .rc{flex:0 0 min(78%,290px);overflow:auto;scroll-snap-align:center}
-html .rv .rc.shot{padding:8px;overflow:hidden}
-html .rv .rc.shot img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-html .rv .rc.t{display:flex;flex-direction:column;justify-content:safe center}
+.rv .rc{flex:0 0 min(78%,290px);min-width:0;aspect-ratio:3/4;box-sizing:border-box;padding:8px;overflow:hidden;scroll-snap-align:center}
+.rv .rc img{width:100%;height:100%;object-fit:contain;display:block}
+.rv.wait .rc{opacity:0}
+.rv.go .rc{animation:rvIn .6s ease-out both}
+@keyframes rvIn{from{opacity:0;transform:translateY(14px)}}
 </style>
 <style id="psize-css">
 </style>
@@ -1382,8 +1364,6 @@ html .story img{object-fit:cover}
 </style>
 <style id="store-css">
 @media(max-width:899px){}
-html .rv .rc.q{height:auto;min-height:250px;text-align:left;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 6px 20px rgba(36,18,43,.07)}
-.rc.q .st{color:var(--gold);letter-spacing:3px}.rc.q p{margin:0;font-size:17px;line-height:1.55}.rc.q p[dir=rtl]{line-height:2.1;text-align:right}.rc.q small{opacity:.65;font-size:12px}
 .pchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pchips span{border:1px solid rgba(36,18,43,.14);border-radius:8px;padding:7px 11px;font-size:13px}
 .pacc details{border-bottom:1px solid rgba(36,18,43,.12);padding:12px 0}.pacc summary{font-weight:600;cursor:pointer}.pacc p{margin:8px 0 0;font-size:14px;line-height:1.7}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}.stats div{background:var(--ivory);border-radius:12px;padding:18px}.stats b{display:block;font:600 30px 'Cormorant Garamond',serif}.stats span{font-size:13px;opacity:.7}
@@ -1391,12 +1371,6 @@ html .rv .rc.q{height:auto;min-height:250px;text-align:left;padding:22px 20px;di
 </style>
 <script id="store-js">
 (function(){
-var Q=[["I have been using sultana's hair oil for a few weeks… In 3weeks mein mera hairfall kafi had tk km hua hai and my frizzy & dry hair has become so much shiny, soft and manageable. Meri taraf se yeh 10/10 hai.",5,'Customer message on WhatsApp'],
-["sister g ye dakhy bal mri beti k… ap k shampoo ka kmal",0,'Customer message on WhatsApp'],
-["آپکا آئل اور شیمپو استعمال کیا… ختم ہوا تو انشاءاللہ پھر آرڈر کرونگی",0,'WhatsApp message, shared for our lucky draw',1]];
-var rr=renderReviews;renderReviews=function(){rr();var rv=$('rv');[].slice.call(rv.children).forEach(function(c){if(!c.classList.contains('t')&&!c.querySelector('img'))c.remove()});
- rv.insertAdjacentHTML('afterbegin',Q.map(function(q){return '<div class="rc t q">'+(q[1]?'<span class="st" aria-label="10 out of 10">★★★★★</span>':'')+'<p'+(q[3]?' dir="rtl" lang="ur"':'')+'>“'+esc(q[0])+'”</p><small>'+q[2]+'</small></div>'}).join(''))};
-renderReviews();
 var box=document.createElement('div');document.querySelector('#modal .mbt').after(box);
 var om=openModal;openModal=function(i){om(i);var x=products[i];if(!x)return;var n=x.name+' '+x.cat,lice=/lice/i.test(n),combo=x.cat==='Combo',gel=x.cat==='Shower Gel',oil=!lice&&!combo&&/oil/i.test(n),sh=!combo&&!gel&&!oil&&!lice&&/shampoo/i.test(n);
  var chips=lice?['For age 3 and above','Patch test first','Use a fine comb']:gel?['Gentle cleansing','Soft, smooth skin','Floral fragrance']:['100% Herbal','Natural shine','Stronger hair'],acc=[];
@@ -1425,23 +1399,16 @@ var st=document.querySelector('.stats'),io=new IntersectionObserver(function(e){
 io.observe(st);
 })();
 </script>
-<style id="rvpic-css">
-html .rv .rc.pic{flex:0 0 100%;height:auto;max-height:none;padding:0;overflow:hidden}
-.rc.pic img{width:100%;height:auto;display:block}
-</style>
 <script>document.body.appendChild(document.getElementById('srch'));</script>
 <style id="final-fix">
 #chips .chip{z-index:1}#chips #pill{z-index:0}
 .sec>.rule{margin-left:auto;margin-right:auto}
 .sec>.lead,.sec>.cmp,.sec>.faq,.cta{margin-left:auto;margin-right:auto}
-html .rc.q small{opacity:1;color:#6d5220}
-html.dk .rc.q small{color:var(--gold)}
 @media(min-width:900px){
  html header .hr{margin-left:auto}
  html .rev{max-width:1040px;padding:0 48px}
  html .rv{scroll-snap-type:x proximity}
- html .rv .rc,html .rv .rc.q{min-width:0;flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start}
- html .rv .rc.pic{flex-basis:calc((100% - 24px)/3)}
+ html .rv .rc{min-width:0;flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start}
  html .rev .arr.l{left:0}html .rev .arr.r{right:0}
 }
 </style>
